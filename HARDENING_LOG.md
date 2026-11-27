@@ -11,7 +11,7 @@ Complete line-by-line, token-by-token audit trail executed across **3 full foren
 | **`v1.0.0` Cycles 1–3** | Initial whole-repo structural, Lean performance, ABI, YAML, LaTeX, template hygiene, and live 6-kernel CI audit | 27 | 27 | 0 | 100.0% (72/72, Core 30/30) |
 | **`v1.1.0` Cycle 1** | Deep mathematical proof-sketch audit (`main.tex` vs Lean), exhaustive 742-decl axiom sweep, 7 NV + 6 Adv targets, real 8-mutant `mutate.py`, strict Rust Clippy, native `eshkol-run -r`, OpenSSL X.509 `ts -verify`, citation title-Jaccard, real `gitleaks`, Draft 2020-12 `jsonschema`, expanded `cbmc_harness`, and archive errata discovery | 22 | 22 | 0 | 100.0% (72/72, Core 30/30) |
 | **`v1.1.0` Cycle 2** | Live 6/6 native engine + 3/3 companion cross-language certification, Tectonic zero-overfull typography & clean-room arXiv rebuild, X.509 TSA & OTS re-stamp, full `pytest`/`ruff`/`mypy`/`mutate` sweep | 2 | 2 | 0 | 100.0% (72/72, Core 30/30) |
-| **`v1.1.0` Cycle 3** | Whole-repo token/link/SPDX/hygiene forensic sweep, live 9/9 GitHub Actions CI + 6-kernel comparator + dual tamper tests, Software Heritage `v1.1.0` archival, and `0TH-2026-026` archive metadata correction | 0 | 0 | 0 | **100.0% (72/72, Core 30/30)** |
+| **`v1.1.0` Cycle 3** | Whole-repo token/link/SPDX/hygiene forensic sweep, live 9/9 GitHub Actions CI + full-project `lake check --paranoid` + 6-kernel comparator + dual tamper tests, LF-manifest cross-OS catch, Software Heritage `v1.1.0` archival, and `0TH-2026-026` archive metadata correction | 2 | 2 | 0 | **100.0% (72/72, Core 30/30)** |
 
 ---
 
@@ -50,6 +50,13 @@ Complete line-by-line, token-by-token audit trail executed across **3 full foren
 | --- | --- | --- | --- | --- |
 | F2-01 | `gap` | `results/cross_language_verification.json` & Zig build command | Running `generate_data.py` before compiling native engines recorded only `2/6` engines; PowerShell split `-femit-bin=schur_verifier_zig.exe`. | Built all 4 native binaries (`--name schur_verifier_zig`), ran `generate_data.py`, certified `exact_engines_count: 6` (all `ba16da52...`) + all 3 companions (`eshkol-run v1.3.6-evolve`, Moonlab 1.2.1 WASM, QGTL/QRNG), and cleaned temporary executables. |
 | F2-02 | `issue` | `paper/main.tex` (lines 320, 384) | New `v1.1.0` text (`lake comparator ...` and 50-char SWHID inside unbreakable `\code`) introduced two Overfull `\hbox`es (`20.29pt` and `12.56pt`). | Added `\usepackage{xurl}`, used `\nolinkurl` for SWHID, and broke clause cleanly on line 320; verified `TECTONIC_BAD_WARN_COUNT=0` and `CLEAN_ROOM_ARXIV_EXIT=0`. |
+
+### `v1.1.0` Cycle 3 — Whole-Repo Forensic Sweep & Live Cross-OS CI Catch (`F3-01`..`F3-02`)
+
+| ID | Class | Location | Finding | Resolution & Verification |
+| --- | --- | --- | --- | --- |
+| F3-01 | `issue` | `AGENTS.md`, `docs/index.md`, `llms.txt` | Residual `v1.0.0`, `30 targets`, and `1,900` tokens missed during Cycle 1 doc sync. | Synchronized all three files to `v1.1.0`, `33` named + `742` exhaustive declarations, and `0 / 2,000` Mega-Atlas; confirmed `0` stale hits across 163 tracked files. |
+| F3-02 | `bug` | `lean/SchurClifford/Pillar5Galois.lean`, `scripts/generate_manifests.py` | Live Ubuntu CI `sha256sum -c MANIFEST.sha256` passed 47/48 files and caught Windows CRLF bytes on `Pillar5Galois.lean` (checked out as LF on Linux). | Normalized `Pillar5Galois.lean` and `requirements.lock.txt` to pure LF, added an explicit CRLF guard in `scripts/generate_manifests.py`, re-generated all 3 manifests, re-stamped X.509 `.tsr`/`.ots`, and re-verified all 9/9 live CI jobs green. |
 
 ---
 

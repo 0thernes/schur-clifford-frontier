@@ -14,8 +14,16 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
+BINARY_SUFFIXES = {".pdf", ".gz", ".png", ".wasm", ".tsr", ".ots"}
+
+
 def sha256_file(path: pathlib.Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    raw = path.read_bytes()
+    if path.suffix.lower() not in BINARY_SUFFIXES and b"\r\n" in raw:
+        raise RuntimeError(
+            f"CRLF detected in manifest target {path}; normalize to LF before generating manifests."
+        )
+    return hashlib.sha256(raw).hexdigest()
 
 
 def write_manifest(out_path: pathlib.Path, paths: list[pathlib.Path], rel_to: pathlib.Path) -> None:
