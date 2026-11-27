@@ -15,7 +15,7 @@ SITE = ROOT / "site"
 BP = SITE / "blueprint"
 
 NODES = [
-    ("Core", "Core.lean", "CRing, CField, checkPow2, countPow2, IsDegLe2, IsDegLe3, diff3/diff4", 0, 2, []),
+    ("Core", "Core.lean", "CRing, CField, checkPow2, countPow2, StrictCSSPreserving, IsDegLe2, diff3", 0, 2, []),
     ("T1a", "Pillar1HGP.lean", "t1a_hgp_block1_basis_saturation (Universal Block-1 basis)", 1, 0, ["Core"]),
     ("T1b", "Pillar1HGP.lean", "t1b_hgp_full_schur_saturation (Universal HGP saturation)", 2, 0, ["T1a"]),
     ("T1c", "Pillar1HGP.lean", "t1c_hgp_rep3_13_1_3_saturated (HGP [[13,1,3]]_5)", 3, 0, ["T1b"]),
@@ -36,8 +36,8 @@ NODES = [
     ("T5b", "Pillar5Galois.lean", "t5b_quartic_universal_full_rank_14 (7/7 quartic rank 14)", 2, 5, ["T5a"]),
     ("T5c", "Pillar5Galois.lean", "t5c_rank2_stabilizer_hyperplane (Arbitrary n codim-1)", 1, 6, ["Core"]),
     ("T5d", "Pillar5Galois.lean", "t5d_e6_sp6_f2_irreducibility (0/135 Lagrangians)", 2, 6, ["Core"]),
-    ("NV", "NonVacuity.lean", "5 explicit hypothesis-inhabitation witnesses (Pillars I-V)", 4, 2, ["T1b", "T2b", "T3a", "T4Q3", "T5c"]),
-    ("ADV", "AdversarialTests.lean", "5 explicit false-variant refutations (Pillars I-V)", 4, 4, ["T1d", "T2c", "T3b", "T4c", "T5d"]),
+    ("NV", "NonVacuity.lean", "7 explicit hypothesis-inhabitation witnesses (every universal bundle)", 4, 2, ["T1b", "T2b", "T3a", "T3d", "T4Q3", "T4c", "T5c"]),
+    ("ADV", "AdversarialTests.lean", "6 explicit false-variant refutations (Pillars I-V)", 4, 4, ["T1d", "T2c", "T3b", "T4c", "T5d"]),
 ]
 
 
@@ -151,7 +151,7 @@ def main() -> int:
   </section>
 
   <section aria-label="Key Certified Metrics" class="grid">
-    <div class="card"><div class="kpi">20 + 10</div><div>20 Headline Theorems + 5 Non-Vacuity + 5 Adversarial Refutations (Lean 4.35.0)</div></div>
+    <div class="card"><div class="kpi">20 + 13</div><div>20 Headline Theorems + 7 Non-Vacuity + 6 Adversarial Refutations (Lean 4.35.0)</div></div>
     <div class="card"><div class="kpi">6 / 6</div><div>Exact Engines Matching Bit-for-Bit (C11+ASM, C++20, Safe Rust, Zig 0.17, Python, Oracle)</div></div>
     <div class="card"><div class="kpi">{certs['pillar3_prime_power']['gf8_12_4_2_css_violations']} / {certs['pillar3_prime_power']['gf8_12_4_2_css_transitions_checked']:,}</div><div>CSS Violations on Refutation #1 [[12,4,2]]₈ (Classical Rank 12, Frobenius Rank 11)</div></div>
     <div class="card"><div class="kpi">{certs['pillar4_two_local']['q3_star_modes_escaping_2local']} / {certs['pillar4_two_local']['q3_star_logical_modes']}</div><div>Addressable Logical Modes Escaping via 2-Local Gates on Q₃* = [[64,56,3]]₅</div></div>
@@ -209,7 +209,7 @@ def main() -> int:
   <label for="bp-search"><strong>Filter theorems &amp; modules:</strong></label><br/>
   <input id="bp-search" type="search" placeholder="Search e.g. T3b, Frobenius, AGL, NonVacuity, Pillar4..." aria-label="Filter blueprint nodes"/>
   <div class="bp-wrap" style="margin-top:1rem;">{build_svg()}</div>
-  <h2>Declaration Inventory (20 Headline Theorems + 5 Non-Vacuity + 5 Adversarial Refutations)</h2>
+  <h2>Declaration Inventory (20 Headline Theorems + 7 Non-Vacuity + 6 Adversarial Refutations)</h2>
   <table>
     <thead><tr><th>ID</th><th>Module</th><th>Formal Statement Summary</th><th>Status</th></tr></thead>
     <tbody id="bp-tbody">{bp_rows}</tbody>
@@ -231,8 +231,8 @@ input.addEventListener('input', () => {{
 </html>
 """
 
-    (SITE / "index.html").write_text(index_html, encoding="utf-8", newline="\n")
-    (BP / "index.html").write_text(bp_html, encoding="utf-8", newline="\n")
+    (SITE / "index.html").write_bytes(index_html.encode("utf-8"))
+    (BP / "index.html").write_bytes(bp_html.encode("utf-8"))
     print("Built site/index.html and site/blueprint/index.html")
     return 0
 

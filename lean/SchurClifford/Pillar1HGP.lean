@@ -7,7 +7,7 @@ public import SchurClifford.Core
 /-!
 # Pillar I: Exact Schur Saturation of Hypergraph-Product & Lifted-Product LDPC CSS Codes
 
-Resolves Open Problem 1(a) of Guzmán-Vega & Jiménez-Cervantes (`arXiv:2611.31953v1`, 2026):
+Resolves Open Problem 1(a) of Guzmán-Vega, Jiménez-Cervantes, & Sarmiento-Rosales (`arXiv:2611.31953v1`, 2026):
 proves that for **every** finite field `F` and **every** Tillich–Zémor hypergraph-product
 CSS code `HGP(H₁, H₂)` whose first seed has no zero column (`supp(row H₁) = [n₁]`), whose
 second seed has full row rank and unfrozen kernel (`supp(ker H₂) = [n₂]`), the dual space

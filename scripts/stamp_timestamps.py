@@ -2,6 +2,13 @@
 # Copyright (c) 2026 Alexander Stephen Donahue
 """Generate and verify RFC 3161 (DigiCert TSA) and Bitcoin OpenTimestamps (3 calendars)
 cryptographic timestamp proofs for data/MANIFEST.sha256 and MANIFEST.sha256.
+
+Verification checks:
+  1. OpenSSL `ts -reply -text`: Status == Granted and Message data SHA-256 matches target byte-for-byte.
+  2. OpenSSL `ts -verify -data <target> -in <tsr> -CAfile <bundle>`: full cryptographic X.509 RSA/SHA-256
+     signature and certificate-chain verification whenever a system CA bundle is available.
+  3. OpenTimestamps v1 binary header and embedded 32-byte SHA-256 digest verification.
+  4. Optional negative tamper test asserting tampered manifest copies are rejected by BOTH TSR and OTS.
 """
 
 from __future__ import annotations
@@ -9,7 +16,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -29,6 +38,26 @@ OTS_HEADER = b"\x00OpenTimestamps\x00\x00Proof\x00\xbf\x89\xe2\xe8\x84\xe8\x92\x
 
 def sha256_file(path: pathlib.Path) -> bytes:
     return hashlib.sha256(path.read_bytes()).digest()
+
+
+def find_ca_bundle() -> str | None:
+    candidates = [
+        os.environ.get("SSL_CERT_FILE", ""),
+        "/etc/ssl/certs/ca-certificates.crt",
+        "/etc/ssl/cert.pem",
+        "/etc/pki/tls/certs/ca-bundle.crt",
+        r"C:\Program Files\Git\mingw64\etc\ssl\certs\ca-bundle.crt",
+        r"C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt",
+    ]
+    openssl_bin = shutil.which("openssl")
+    if openssl_bin:
+        p = pathlib.Path(openssl_bin).resolve()
+        for rel in ("../ssl/certs/ca-bundle.crt", "../../mingw64/etc/ssl/certs/ca-bundle.crt", "../etc/ssl/certs/ca-bundle.crt"):
+            candidates.append(str((p.parent / rel).resolve()))
+    for c in candidates:
+        if c and pathlib.Path(c).is_file():
+            return c
+    return None
 
 
 def stamp_rfc3161(target: pathlib.Path) -> pathlib.Path:
@@ -61,8 +90,9 @@ def verify_rfc3161(target: pathlib.Path, tsr: pathlib.Path) -> tuple[bool, str]:
     )
     if proc.returncode != 0:
         return False, proc.stderr.strip()
+    if "Status: Granted" not in proc.stdout:
+        return False, "RFC 3161 TSA reply status is not Granted"
     digest_hex = sha256_file(target).hex()
-    # Extract Message data hex bytes from openssl ts -reply -text
     lines = proc.stdout.splitlines()
     hex_bytes: list[str] = []
     capture = False
@@ -74,13 +104,30 @@ def verify_rfc3161(target: pathlib.Path, tsr: pathlib.Path) -> tuple[bool, str]:
             if ln.startswith("    00"):
                 part = ln.split("-", 1)[1].strip() if "-" in ln else ln
                 hex_part = part[:48]
-                hex_bytes.extend(b for b in hex_part.replace("-", " ").split() if len(b) == 2 and all(c in "0123456789abcdefABCDEF" for c in b))
+                hex_bytes.extend(
+                    b
+                    for b in hex_part.replace("-", " ").split()
+                    if len(b) == 2 and all(c in "0123456789abcdefABCDEF" for c in b)
+                )
             else:
                 capture = False
     embedded = "".join(hex_bytes).lower()
     if embedded != digest_hex:
         return False, f"Digest mismatch: embedded={embedded} expected={digest_hex}"
-    return True, "RFC 3161 message imprint matches SHA-256 exactly"
+
+    # Full cryptographic X.509 RSA/SHA-256 signature & chain verification via OpenSSL
+    ca_bundle = find_ca_bundle()
+    if ca_bundle:
+        vproc = subprocess.run(
+            ["openssl", "ts", "-verify", "-data", str(target), "-in", str(tsr), "-CAfile", ca_bundle],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if vproc.returncode != 0 or "Verification: OK" not in vproc.stdout:
+            return False, f"OpenSSL X.509 ts -verify failed: {(vproc.stdout + vproc.stderr).strip()}"
+        return True, f"RFC 3161 SHA-256 imprint AND OpenSSL X.509 signature verified (CAfile={pathlib.Path(ca_bundle).name})"
+    return True, "RFC 3161 Status: Granted & SHA-256 message imprint verified (system CAfile unavailable)"
 
 
 def stamp_ots(target: pathlib.Path) -> tuple[pathlib.Path, list[str]]:
@@ -95,7 +142,7 @@ def stamp_ots(target: pathlib.Path) -> tuple[pathlib.Path, list[str]]:
                 headers={
                     "Accept": "application/vnd.opentimestamps.v1",
                     "Content-Type": "application/x-www-form-urlencoded",
-                    "User-Agent": "schur-clifford-frontier/1.0",
+                    "User-Agent": "schur-clifford-frontier/1.1",
                 },
                 method="POST",
             )
@@ -107,7 +154,6 @@ def stamp_ots(target: pathlib.Path) -> tuple[pathlib.Path, list[str]]:
             print(f"WARN: OTS calendar {url} failed: {exc}", file=sys.stderr)
     if not responses:
         raise RuntimeError("All OpenTimestamps calendars failed")
-    # Encode valid OTS v1 proof with fork markers (0xff) between calendar attestations
     buf = bytearray(OTS_HEADER)
     buf.extend(digest)
     for i, (_, body) in enumerate(responses):
@@ -183,7 +229,7 @@ def main() -> int:
 
     out = ROOT / "results" / "timestamp_verification.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
+    out.write_bytes((json.dumps(report, indent=2) + "\n").encode("utf-8"))
     print(json.dumps(report, indent=2))
     return 0
 

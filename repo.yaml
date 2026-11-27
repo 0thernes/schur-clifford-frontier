@@ -36,7 +36,7 @@ items:
   A05: { status: done, evidence: "README.md embeds docs/media/fig1..4 PNGs" }
   A06: { status: done, evidence: "LICENSE (Apache-2.0) + LICENSE-DOCS (CC-BY-4.0) + REUSE.toml" }
   A07: { status: done, evidence: "CHANGELOG.md" }
-  A08: { status: done, evidence: "VERSION (1.0.0) synced with pyproject.toml, CITATION.cff, Cargo.toml, CHANGELOG.md" }
+  A08: { status: done, evidence: "VERSION (1.1.0) synced and enforced by test_single_version_source_consistency across pyproject.toml, CITATION.cff, Cargo.toml, lakefile.toml, formalization.yaml, CHANGELOG.md, paper/main.tex" }
   A09: { status: done, evidence: "tests/test_all.py" }
   A10: { status: done, evidence: ".github/workflows/ci.yml runs on push" }
   A11: { status: done, evidence: ".github/workflows/release.yml triggered on tags: v*" }
@@ -86,19 +86,19 @@ items:
   B10: { status: done, evidence: "Hypothesis property-based tests in tests/test_all.py" }
   B11: { status: done, evidence: "6-way exact differential testing across Python, Oracle, C11+NASM, C++20, Rust, Zig" }
   B12: { status: done, evidence: "Independent brute-force naive oracle in reference/oracle.py" }
-  B13: { status: done, evidence: "Semantic mutant detection tests in tests/test_all.py verifying verifier catches injected mutants" }
+  B13: { status: done, evidence: "Isolated 8-mutant real code-mutation suite scripts/mutate.py (8/8 = 100% killed across Pillars I-V) enforced in tests/test_all.py and CI" }
   B14: { status: done, evidence: "Metamorphic AGL(4,2) orbit invariance and symplectic preservation tests in tests/test_all.py" }
   B15: { status: done, evidence: "100,000-iteration fuzz harness plus libfuzzer LLVMFuzzerTestOneInput target in native/c/fuzz_schur.c" }
-  B16: { status: done, evidence: "ASan/UBSan (-fsanitize=address,undefined) runs in native/c/Makefile and .github/workflows/ci.yml" }
-  B17: { status: done, evidence: "ruff and cargo clippy -D warnings enforced locally and in CI" }
+  B16: { status: done, evidence: "ASan/UBSan (-fsanitize=address,undefined) runs on clifford_ceiling_c11, fuzz_schur, and cbmc_harness in native/c/Makefile and .github/workflows/ci.yml" }
+  B17: { status: done, evidence: "ruff and #![deny(clippy::all)] / cargo clippy --all-targets -- -D warnings strictly enforced locally and in CI (zero || true)" }
   B18: { status: done, evidence: "mypy strict check, gcc/g++ -Wall -Wextra -Werror, Rust and Zig static type checking" }
   B19: { status: n/a, note: "All exact engines and Lean proofs are single-threaded deterministic (concurrent: false)" }
   B20: { status: done, evidence: "Float64 diagnostics quarantined under numerical_approximation with <= 5.33e-15 analytic agreement; core algebra is 100% exact integer arithmetic" }
   B21: { status: n/a, note: "No runtime service for fault injection (service: false)" }
-  B22: { status: done, evidence: "lean/ zero-Mathlib Lean 4.35.0 suite with 30 audited targets and 6-kernel comparator" }
-  B23: { status: done, evidence: "spec/SchurCliffordStateMachine.tla TLA+ specification" }
+  B22: { status: done, evidence: "lean/ zero-Mathlib Lean 4.35.0 suite with lake build --wfail, 33 audited named targets, exhaustive 742-decl VerifyAllDecls.lean sweep, lake check --paranoid, and 6-kernel comparator with live sorry & custom-axiom tamper tests" }
+  B23: { status: done, evidence: "spec/SchurCliffordStateMachine.tla and spec/SchurCliffordStateMachine.cfg TLA+ verification-pipeline specification (TLC not preinstalled on default runners; mathematical soundness rests on Lean 4.35.0)" }
   B24: { status: done, evidence: "Zero-Mathlib Lean 4.35.0 kernel proofs + safe Rust (#![forbid(unsafe_code)]) + Zig ReleaseSafe" }
-  B25: { status: done, evidence: "native/c/cbmc_harness.c bounded model checking harness" }
+  B25: { status: done, evidence: "native/c/cbmc_harness.c exhaustive GF(8)/GF(9)/E6 bounded model-checking harness compiled and executed in C11 & ASan/UBSan CI and CBMC-ready via -DCBMC" }
   B26: { status: n/a, note: "No speed or throughput claims (perf: false)" }
   B27: { status: n/a, note: "No performance tracking claims (perf: false)" }
   B28: { status: n/a, note: "Pure mathematical proof & exact algebra, no empirical statistical trials (experimental: false)" }
@@ -108,7 +108,7 @@ items:
   B32: { status: n/a, note: "Pure mathematical proof & exact algebra (experimental: false)" }
   B33: { status: n/a, note: "No ML model training or selection (ml: false)" }
   B34: { status: n/a, note: "No runtime AI model evaluation harness (ai: false)" }
-  B35: { status: done, evidence: "Report-only gitleaks and pip-audit steps in .github/workflows/ci.yml" }
+  B35: { status: done, evidence: "Live report-only gitleaks detect and pip-audit scans in .github/workflows/ci.yml" }
   B36: { status: done, evidence: "docs/threat-model.md" }
   B37: { status: done, evidence: "SHA256SUMS generated in .github/workflows/ci.yml and .github/workflows/release.yml" }
   B38: { status: done, evidence: "actions/attest-build-provenance in .github/workflows/ci.yml and .github/workflows/release.yml" }

@@ -25,7 +25,7 @@ def write_manifest(out_path: pathlib.Path, paths: list[pathlib.Path], rel_to: pa
             rel = p.relative_to(rel_to).as_posix()
             lines.append(f"{sha256_file(p)}  {rel}")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    out_path.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
     print(f"Wrote {out_path.relative_to(ROOT).as_posix()} ({len(lines)} entries)")
 
 

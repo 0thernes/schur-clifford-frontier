@@ -11,6 +11,7 @@
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage[margin=1in]{geometry}
+\usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
 
 \emergencystretch=3em
@@ -62,7 +63,7 @@
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{November 26, 2026}
+\date{Version 1.1.0 (November 27, 2026)}
 
 \subjclass[2020]{Primary 81P73, 94B05; Secondary 11T71, 20G40, 68V20}
 \keywords{quantum error correction, CSS codes, Clifford hierarchy, Schur saturation, hypergraph-product codes, Frobenius twist, two-local diagonal gates, generalized semi-Clifford gates, Lean 4 formal verification}
@@ -72,7 +73,7 @@
 \begin{abstract}
 Two recent 2026 frontier studies exposed sharp algebraic boundaries governing non-Clifford resources in fault-tolerant quantum computation: Guzm\'an-Vega, Jim\'enez-Cervantes, and Sarmiento-Rosales (\href{https://arxiv.org/abs/2611.31953}{arXiv:2611.31953v1}) proved that Schur saturation $D \schur D = \FF_p^n$ of the $Z$-dual code $D = C_Z^\perp$ collapses all strictly CSS-preserving local-diagonal gates to Clifford level $\le 2$ (the \emph{Clifford ceiling}) and posed four open problems; concurrently, Wang and Zhang (\href{https://arxiv.org/abs/2610.06402}{arXiv:2610.06402v1}) and de Silva and Lautsch (\href{https://arxiv.org/abs/2609.11903}{arXiv:2609.11903v1}) mapped the generalized semi-Clifford ($\GSC$) boundary of the qubit Clifford hierarchy, leaving the $n=4$ conductor-descent step open across $32{,}768$ Galois cocycles.
 
-We resolve all four open problem clusters of Guzm\'an-Vega et al.\ and deliver a machine-verified structural reduction for the $n=4$ and $n=5$ $\GSC$ frontier across five linked algebraic pillars, all formalized from first principles in zero-Mathlib Lean~4.35.0 (20 headline theorems, 5 non-vacuity witnesses, and 5 adversarial sharpness refutations, audited within standard axioms only) and cross-checked bit-for-bit across six independent implementations (C11 with x86-64 NASM assembly, C++20, safe Rust, Zig~0.17, Python, and an independent naive oracle; identical SHA-256 digest \code{ba16da522768c0c2...}):
+We resolve all four open problem clusters of Guzm\'an-Vega et al.\ and deliver a machine-verified structural reduction for the $n=4$ and $n=5$ $\GSC$ frontier across five linked algebraic pillars, all formalized from first principles in zero-Mathlib Lean~4.35.0 (20 headline theorems, 7 non-vacuity witnesses, and 6 adversarial sharpness refutations---33 named audited targets plus an exhaustive \code{Lean.collectAxioms} environment sweep strictly within standard axioms only) and cross-checked bit-for-bit across six independent implementations (C11 with x86-64 NASM assembly, C++20, safe Rust, Zig~0.17, Python, and an independent naive oracle; identical SHA-256 digest \code{ba16da522768c0c2...}):
 \begin{enumerate}[leftmargin=*,nosep]
   \item \textbf{Pillar I (Universal HGP Saturation).} Every hypergraph-product CSS code over \emph{any} field $F$ whose factor matrices satisfy full support of $H_1$, full kernel support of $H_2$, and full row rank of $H_2$ is unconditionally Schur-saturated ($D \schur D = F^{n_1 n_2 + r_1 r_2}$), with sharp counterexamples whenever any single hypothesis is dropped; lifted-product and bivariate bicycle instances saturate identically.
   \item \textbf{Pillar II (Schur-Defect Promotion).} For any CSS pair $C_X \subseteq D$ over a commutative ring $R$, every vector $\alpha \in A_d(C_X,D) := (C_X \schur D^{\schur(d-1)})^\perp$ automatically induces a strictly CSS-preserving local power phase $F_\alpha^{(d)}$; for $d=3$, non-vanishing of $6 F_\alpha^{(3)}(r)$ on $D$ certifies strict non-Cliffordness, sharply separating logically trivial defect ($\kappa_3 = 2$, $\dim Q_3 = 0$ on $[[4,1,2]]_5$) from genuine cubic promotion ($\kappa_3 = 4$, $\dim Q_3 = 1$ on Reed--Solomon $[[10,1,3]]_{11}$).
@@ -106,7 +107,7 @@ In parallel, two 2026 works investigated the global structure of the qubit Cliff
 \subsection*{Contributions and Verification Architecture}
 This paper links both frontiers into a unified five-pillar mathematical investigation with full mechanical certification:
 \begin{enumerate}[leftmargin=*,nosep]
-  \item \textbf{Zero-Mathlib Lean 4.35.0 Formalization.} All 20 headline theorems (\code{T1a}--\code{T5d}), 5 non-vacuity witnesses, and 5 adversarial sharpness/counterexample refutations (30 audited targets) are proved in pure Lean~4.35.0 with zero Mathlib dependencies, zero \code{sorry}/\code{admit}/\code{native_decide}, and strict Palomar \code{module} isolation verified across six independent kernels (\code{lean}, \code{leanchecker-paranoid}, \code{lean4lean}, \code{nanoda}, \code{con-leche}, \code{con-ron}).
+  \item \textbf{Zero-Mathlib Lean 4.35.0 Formalization.} All 20 headline theorems (\code{T1a}--\code{T5d}), 7 non-vacuity witnesses, and 6 adversarial sharpness/counterexample refutations (33 named audited targets plus an exhaustive \code{Lean.collectAxioms} sweep of every \code{SchurClifford.*} declaration) are proved in pure Lean~4.35.0 with zero Mathlib dependencies, zero warnings under \code{lake build --wfail}, zero \code{sorry}/\code{admit}/\code{native_decide}, and strict Palomar \code{module} isolation verified across six independent kernels (\code{lean}, \code{leanchecker-paranoid}, \code{lean4lean}, \code{nanoda}, \code{con-leche}, \code{con-ron}).
   \item \textbf{Six-Language Exact Differential Verification.} All finite-field ranks, exhaustive $262{,}144$-transition checks, $56$-mode addressability certificates, $32{,}768$-cocycle $\AGL(4,2)$ orbit decompositions, and $135$-Lagrangian $\Sp(6,\FF_2)$ scans are independently computed by six zero-float implementations---ISO C11 linked with an x86-64 NASM branchless $\FF_8$ kernel, ISO C++20, safe Rust (\code{#![forbid(unsafe_code)]}), Zig~0.17.0, Python, and an independent naive oracle---all producing the exact same SHA-256 canonical JSON digest:
   \[
     \code{ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439}.
@@ -125,7 +126,7 @@ For any additive monoid $(G, 0, +)$ and function $f : G \to R$, the $k$-th discr
   (\Delta^3 f)(u,v,w) &:= f(u+v+w) - f(u+v) - f(u+w) - f(v+w) + f(u) + f(v) + f(w) - f(0), \\
   (\Delta^4 f)(u,v,w,z) &:= (\Delta^3 f)(u+z,v,w) - (\Delta^3 f)(u,v,w).
 \end{align}
-We define $f$ to have \emph{degree $\le 2$} (\code{IsDegLe2})---the algebraic characterization of diagonal gates at Clifford hierarchy level $\le 2$~\cite{cui2017}---if $f(x) = c_0 + L(x) + B(x,x)$ for an additive map $L$ and bi-additive form $B$. In Lean~4 (\code{Core.lean}), we prove the universal obstruction lemmas \code{not_degLe2_of_diff3_ne_zero} (if $(\Delta^3 f)(u,v,w) \ne 0$, then $\neg\code{IsDegLe2}\ f$) and \code{not_degLe3_of_diff4_ne_zero} (if $(\Delta^4 f)(u,v,w,z) \ne 0$, then $\neg\code{IsDegLe3}\ f$).
+We define $f$ to have \emph{degree $\le 2$} (\code{IsDegLe2})---the characteristic-free algebraic characterization of diagonal gates at Clifford hierarchy level $\le 2$~\cite{cui2017} valid even in characteristic $2$---if $f(x) = c_0 + L(x) + Q(x)$ with $L(0)=Q(0)=0$, $L$ additive, and $Q(x+y) = Q(x)+Q(y)+B(x,y)$ for a left-additive polarization form $B$. We define $f$ to have \emph{degree $\le 3$} (\code{IsDegLe3}) if every first difference $x \mapsto f(x+z) - f(x)$ satisfies \code{IsDegLe2}. In Lean~4, we prove the universal obstruction lemmas \code{not_degLe2_of_diff3_ne_zero} (\code{Core.lean}: $(\Delta^3 f)(u,v,w) \ne 0 \implies \neg\code{IsDegLe2}\ f$) and \code{not_degLe3_of_diff4_ne_zero} (\code{Pillar4TwoLocal.lean}: $(\Delta^4 f)(u,v,w,z) \ne 0 \implies \neg\code{IsDegLe3}\ f$).
 
 \section{Pillar I: Universal Hypergraph-Product Schur Saturation}\label{sec:pillar1}
 
@@ -150,7 +151,7 @@ Then the $Z$-dual space $D = \ker(H_Z)$ is universally Schur-saturated:
 \begin{proof}[Proof structure (verified in \code{Pillar1HGP.lean})]
 We exhibit every standard basis vector $e_\ell \in F^N$ inside $D \schur D$ using rank-1 product witnesses:
 \begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Block 1 (\code{T1a}):} Fix $(i_1, j_2)$ and choose $k \in \ker(H_2)$ with $k(j_2) \ne 0$ and $d_1$ with $H_1(d_1, i_1) \ne 0$. Consider $u = (e_{i_1} \otimes k, 0) \in D$ (pure Block-1 kernel element) paired with a dual-block right-inverse witness $w(i_1, d_1, t) \in D$ whose Block-1 $(i_1,\cdot)$ slice is $H_1(d_1, i_1)\, e_{i_1} \otimes y_t$ and Block-2 slice is $e_{d_1} \otimes e_t$ (with $H_2 y_t = e_t$). Because the $H_1$-rows and $H_2$-rows cancel identically, $w \in D$, and taking the Schur product of $(e_{i_1} \otimes k, 0)$ with an explicit dual-block pairing isolates $e_{(i_1, j_2)}$ in Block~1.
+  \item \textbf{Block 1 (\code{T1a}):} Fix $(i_1, j_2)$ and choose $k \in \ker(H_2)$ with $k(j_2) \ne 0$ and $d_1 \in [r_1]$ with $H_1(d_1, i_1) \ne 0$ (using only hypotheses \textnormal{(i)}--\textnormal{(ii)}). Pair the Type-1 pure Block-1 kernel element $w_1 = (e_{i_1} \otimes k, 0) \in D$ with the Type-3 codeword $w_3 = (H_1^\top e_{d_1} \otimes e_{j_2},\, e_{d_1} \otimes H_2 e_{j_2}) \in D$ obtained by evaluating the universal Type-3 family at $y = e_{j_2}$. Their Schur product is $w_1 \schur w_3 = \bigl(k(j_2) H_1(d_1, i_1)\, e_{i_1} \otimes e_{j_2},\, 0\bigr)$; scaling by $\bigl(k(j_2) H_1(d_1, i_1)\bigr)^{-1}$ isolates $e_{(i_1, j_2)} \in D \schur D$.
   \item \textbf{Block 2 (\code{T1b}):} For any $(d_1, t) \in [r_1] \times [r_2]$, let $v = (H_1(d_1, \cdot) \otimes y_t,\, e_{d_1} \otimes e_t) \in D$ where $H_2 y_t = e_t$. Then $v \schur v$ has Block-2 component equal to $e_{(d_1, t)}$ and Block-1 component already spanned by Block-1 basis vectors from \code{T1a}; subtracting the Block-1 projection isolates $e_{(d_1, t)} \in D \schur D$.
 \end{itemize}
 Since every basis vector of $F^N$ lies in the linear span $D \schur D$, saturation holds unconditionally over every field $F$ (including characteristic $2$ and arbitrary prime powers).
@@ -212,7 +213,7 @@ Then every strictly CSS-preserving local polynomial phase $F(x) = \sum_{j=1}^n \
 \end{theorem}
 
 \begin{proof}[Proof idea (verified in \code{Pillar3PrimePower.lean})]
-In characteristic $2$, $x \mapsto x^2$ and $x \mapsto x^4$ are $\FF_2$-additive, so $x^3 = x \cdot x^2$, $x^5 = x \cdot x^4$, and $x^6 = (x^3)^2$ all have additive degree $\le 2$; the \emph{unique} monomial of additive degree $3$ in $\FF_8[x]/(x^8 - x)$ is $x^7$ (binary weight $3$). Expanding the strict CSS shift $F(r + c) - F(r) = 0$ along $r \mapsto \lambda r$ ($\lambda \in \FF_8$) isolates the weight-$6$ homogeneous component $\sum_j \alpha_{j,7} c_j r_j^6 = 0$. Polarizing $r \mapsto u + v$ yields $\sum_j \alpha_{j,7} c_j (u_j^2 v_j^4 + u_j^4 v_j^2) = 0$, and extracting the Frobenius-bilinear term forces $\alpha_{\cdot, 7} \schur c \in (D \schur D^{(2)})^\perp = \{0\}$; full coordinate support of $C_X$ forces $\alpha_{j,7} = 0$ for every $j$.
+In characteristic $2$, $x \mapsto x^2$ and $x \mapsto x^4$ are $\FF_2$-additive, so $x^3 = x \cdot x^2$, $x^5 = x \cdot x^4$, and $x^6 = (x^3)^2$ all satisfy \code{IsDegLe2}; the \emph{unique} monomial of additive degree $3$ in $\FF_8[x]/(x^8 - x)$ is $x^7$ (binary weight $3$). Fixing $c \in C_X$ and applying the Vandermonde extractor $\Phi(r) := \sum_{\lambda \in \FF_8^*} \lambda^3\bigl(F(r + \lambda c) + F(r)\bigr) = 0$ (valid for all $r \in D$ by strict CSS preservation) isolates the terms $k \ge 4$: $\Phi(r) = \sum_j \sum_{k=4}^7 \alpha_{j,k} c_j^4 r_j^{k-4}$. Forming the twisted second difference $a^2 (\Delta^2 \Phi)(u,v) + (\Delta^2 \Phi)(au, v) = 0$ for $u,v \in D$ (with primitive $a = 2 \in \FF_8$) annihilates $k \in \{4,5,6\}$ identically and yields $6 \sum_j \alpha_{j,7} c_j^4 u_j v_j^2 = 0$, forcing $\alpha_{\cdot, 7} \schur c^{(4)} \in (D \schur D^{(2)})^\perp = \{0\}$; full coordinate support of $C_X$ then forces $\alpha_{j,7} = 0$ for every $j$.
 \end{proof}
 
 \begin{theorem}[{Refutation \#1 on $[[12,4,2]]_8$ and Reverse Separation --- \code{T3b}, \code{T3c}}]\label{thm:t3bc}
@@ -314,9 +315,10 @@ Theorem~\ref{thm:t5ab} reduces the $32{,}768$-cocycle four-qubit Galois problem 
 \subsection{Zero-Mathlib Lean 4.35.0 and Six-Kernel Palomar Comparator}
 Every theorem in Sections~\ref{sec:pillar1}--\ref{sec:pillar5} is formally proved in zero-Mathlib Lean~4.35.0 (\code{lean/SchurClifford/*.lean}) using \code{module} headers throughout, zero \code{sorry}/\code{admit}/\code{native_decide}, and zero custom axioms. To prevent subtle vacuity or specification drift, we provide:
 \begin{itemize}[leftmargin=*,nosep]
-  \item \code{lean/SchurClifford/NonVacuity.lean}: 5 explicit witness theorems inhabiting the hypothesis bundles of every universal theorem (\code{T1a/b}, \code{T2a/b}, \code{T3a}, \code{T4a/b}, \code{T5c});
-  \item \code{lean/SchurClifford/AdversarialTests.lean}: 5 explicit negative refutations verifying that weakening any key hypothesis breaks the conclusion;
-  \item \code{lean/PalomarChallenge.lean} vs.\ \code{lean/PalomarSolution.lean}: checked in CI via \code{lake comparator} \code{--config} \code{comparator.json} \code{--paranoid} across six independent kernels (\code{lean}, \code{leanchecker-paranoid}, \code{lean4lean}, \code{nanoda}, \code{con-leche}, \code{con-ron}), plus an automated live tamper test injecting a \code{sorry} and asserting comparator rejection.
+  \item \code{lean/SchurClifford/NonVacuity.lean}: 7 explicit witness theorems inhabiting every universal hypothesis bundle (\code{T1a/b}, \code{T2a/b}, \code{T3a}, \code{T3d}, \code{T4a/b}, \code{T4c}, \code{T5c});
+  \item \code{lean/SchurClifford/AdversarialTests.lean}: 6 explicit negative refutations verifying that weakening any key hypothesis breaks the conclusion;
+  \item \code{lean/VerifyAllDecls.lean}: exhaustive \code{Lean.collectAxioms} environment sweep auditing all 742 \code{SchurClifford.*} declarations;
+  \item {\small\nolinkurl{lean/PalomarChallenge.lean}} vs.\ {\small\nolinkurl{lean/PalomarSolution.lean}}: checked in CI via \code{lake check --paranoid} and \code{lake comparator} (\code{comparator.json}, \code{--paranoid}) across six independent kernels (\code{lean}, \code{leanchecker-paranoid}, \code{lean4lean}, \code{nanoda}, \code{con-leche}, \code{con-ron}), plus dual live tamper tests injecting \code{sorry} and a custom \code{axiom} into exported {\small\nolinkurl{t5d_e6_irreducibility}} and asserting rejection.
 \end{itemize}
 
 Table~\ref{tab:fidelity} summarizes the statement-fidelity mapping and epistemic classification of all headline claims.
@@ -363,7 +365,7 @@ In addition, three auxiliary continuous / state-vector diagnostics---explicitly 
 \begin{enumerate}[leftmargin=*,nosep]
   \item \textbf{QGTL \& Quantum RNG:} Linking vendored \code{tsotchke/quantum_geometric_tensor} (commit \code{770994aa}) on the continuous 2-local phase-escape family $|\psi(\theta,\phi)\rangle$ at $(\theta,\phi)=(1.15,0.73)$ gives Fubini--Study components $g_{00}=0.25$, $g_{11}=5.336457085777$, and Berry curvature $F_{01} = -0.912763940261$ (max analytic discrepancy $1.11 \times 10^{-16}$); $10{,}000$ seeded deterministic trials from vendored \code{tsotchke/quantum_rng} yield $0$ $\FF_8$ CSS violations and $0$ $E_6$ symplectic failures.
   \item \textbf{Moonlab WASM:} Executing explicit 9-gate and 8-gate 3-qubit Clifford circuits for $A$ and $B$ inside vendored \code{tsotchke/moonlab} v1.2.1 WASM confirms unitarity to $2.22 \times 10^{-16}$, exact Pauli conjugation matching $E_6$ columns to $2.22 \times 10^{-16}$, projective orders $(12, 24, 9)$ for $(U_A, U_B, U_M)$ (with $U_B^{12} \in \PA_3$ giving symplectic order $12$ to $5.33 \times 10^{-15}$).
-  \item \textbf{Eshkol / R7RS Dual-Number AD:} Forward-mode dual-number differentiation of $g_{11}(\theta)$ in \code{eshkol/clifford_ceiling_ad.esk} yields $\partial_\theta g_{11}(1.15) = 5.76590688360958$ vs.\ closed-form $5.76590688360959$ (error $8.88 \times 10^{-16}$).
+  \item \textbf{Eshkol / R7RS Dual-Number AD:} Forward-mode dual-number differentiation of $g_{11}(\theta)$ in \code{eshkol/clifford_ceiling_ad.esk}---executed natively via the LLVM JIT \code{eshkol-run v1.3.6-evolve -r} compiler locally (with a deterministic embedded R7RS fallback in \code{eshkol/run_eshkol_ad.mjs} on CI runners lacking \code{eshkol-run})---yields $\partial_\theta g_{11}(1.15) = 5.765906883609585$ vs.\ closed-form $5.765906883609586$ (error $8.88 \times 10^{-16}$).
 \end{enumerate}
 
 \section{Limitations, Threats to Validity, and Epistemic Boundaries}\label{sec:limitations}
@@ -371,7 +373,7 @@ In addition, three auxiliary continuous / state-vector diagnostics---explicitly 
 In accordance with open, defensible independent research standards, we record explicit boundaries:
 \begin{itemize}[leftmargin=*,nosep]
   \item \textbf{Review Status:} This manuscript is an independent research preprint and has \emph{not} undergone external journal peer review.
-  \item \textbf{Unresolved Grand Open Problems:} Conjecture~2 of~\cite{wang2026} ($\CL_k(4) \subseteq \GSC(4)$) remains open (Open Problem~\ref{op:gsc4}), and this work retires $0$ of the $1{,}900$ canonical grand open problems in the cross-archive Mega-Atlas (our formalizations address the 2026 arXiv frontier problems of~\cite{guzmanvega2026,wang2026,desilva2026}).
+  \item \textbf{Unresolved Grand Open Problems:} Conjecture~2 of~\cite{wang2026} ($\CL_k(4) \subseteq \GSC(4)$) remains open (Open Problem~\ref{op:gsc4}), and this work retires $0$ of the $2{,}000$ canonical grand open problems in the cross-archive Mega-Atlas (our formalizations address the 2026 arXiv frontier problems of~\cite{guzmanvega2026,wang2026,desilva2026}).
   \item \textbf{Fault-Tolerance Caveat for Two-Local Gates:} Two-local diagonal gates $F_\chi(x) = Q_\Unif(x)\langle\chi,x\rangle$ break the 1-local Clifford ceiling and preserve the CSS codespace strictly, but couple pairs of physical qudits within a single code block and therefore are \emph{not} single-site transversal; fault-tolerant deployment requires flag-gadget or multi-block compilation beyond the algebraic scope of Pillar~IV.
   \item \textbf{Prime-Power Scope:} Pillar~III settles $\FF_8$ and $\FF_9$ completely; classifying the exact minimal Frobenius-saturation ideal for arbitrary prime powers $\FF_{p^r}$ ($r \ge 3$, $p \ge 3$) remains an attractive avenue for future work.
   \item \textbf{Numerical Quarantine:} Float64 outputs from QGTL, Moonlab WASM, and Eshkol/R7RS AD are explicitly labeled \code{numerical_approximation} and play zero role in any Lean~4 proof.
@@ -380,13 +382,13 @@ In accordance with open, defensible independent research standards, we record ex
 \section*{Reproducibility, Declarations, and Provenance}
 
 \subsection*{Reproducibility}
-All Lean~4 proofs, six exact implementations, tests, figures, and manuscript sources are archived openly at \url{https://github.com/0thernes/schur-clifford-frontier}. Running \code{just reproduce} builds the Lean~4.35.0 suite, compiles all native engines, verifies the six-way SHA-256 canonical digest, executes \code{pytest} (including Hypothesis and mutant tests), and validates the LF-normalized SHA-256 manifests (\code{MANIFEST.sha256}, \code{data/MANIFEST.sha256}) together with their DigiCert RFC~3161 (\code{.tsr}) and Bitcoin OpenTimestamps (\code{.ots}) cryptographic timestamp proofs.
+All Lean~4 proofs, six exact implementations, tests, figures, and manuscript sources are archived openly at \url{https://github.com/0thernes/schur-clifford-frontier} (interactive observatory and Lean Blueprint: \url{https://0thernes.github.io/schur-clifford-frontier/}; Software Heritage archival baseline {\small\nolinkurl{swh:1:snp:1e58851ad4961ba1ea57bb6a9c0705bfadf12bad}}). Running \code{just reproduce} builds the Lean~4.35.0 suite (\code{--wfail}), compiles all native engines, verifies the six-way SHA-256 canonical digest, executes \code{pytest} and the isolated 8-mutant code-mutation harness (\code{scripts/mutate.py}, $8/8$ killed), and validates the LF-normalized SHA-256 manifests (\code{MANIFEST.sha256}, \code{data/MANIFEST.sha256}) together with their OpenSSL X.509-verified DigiCert RFC~3161 (\code{.tsr}) and 3-calendar Bitcoin OpenTimestamps (\code{.ots}) cryptographic timestamp proofs.
 
 \subsection*{CRediT Author Contributions}
 \textbf{Alexander Stephen Donahue:} Conceptualization, Methodology, Project administration, Resources, Supervision, Validation.
 
 \subsection*{AI-Assistance Disclosure}
-This work was produced under human direction with substantial AI assistance (Google Gemini / Antigravity) across algebraic proof discovery, zero-Mathlib Lean~4.35.0 formalization, six-language exact software verification, forensic hardening passes, and manuscript drafting. All mathematical claims in Pillars~I--V are independently machine-checked by the Lean~4.35.0 kernel (and configured 6-kernel comparator CI) and cross-verified across six independent implementations; no AI system is listed as an author.
+This work was produced under human direction with substantial AI assistance (Google Gemini / Antigravity) across algebraic proof discovery, zero-Mathlib Lean~4.35.0 formalization, six-language exact software verification, forensic hardening passes, and manuscript drafting. All mathematical claims in Pillars~I--V are independently machine-checked by all six Lean~4.35.0 proof kernels via \code{lake comparator --paranoid} in public GitHub Actions CI and cross-verified bit-for-bit across six independent implementations; no AI system is listed as an author.
 
 \subsection*{Competing Interests}
 The author is an independent researcher in Spokane, WA, USA and declares no competing financial or non-financial interests and no corporate affiliation.

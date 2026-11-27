@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Alexander Stephen Donahue
 [package]
 name = "schur-clifford-rs"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 license = "Apache-2.0"
 description = "Safe Rust exact algebraic verifier for Schur-Clifford Frontier (Pillars I-V)"

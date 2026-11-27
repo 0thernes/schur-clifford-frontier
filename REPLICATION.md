@@ -25,14 +25,15 @@ pip install --no-deps -e .
 ### 2. Verify Zero-Mathlib Lean 4.35.0 Proofs & Axioms (5-Second Check)
 ```bash
 cd lean
-lake build
+lake build --wfail
 lake build PalomarChallenge
 lake env lean VerifyAxioms.lean > ../results/lean_axioms_local.txt
+lake env lean VerifyAllDecls.lean
 lake env leanchecker --fresh PalomarSolution
 cd ..
 python scripts/check_readme_axioms.py
 ```
-Expected result: zero errors, zero `sorryAx`, zero `Lean.ofReduceBool`, all 30 targets within `[propext, Classical.choice, Quot.sound]`, and byte-for-byte match against `README.md`.
+Expected result: zero warnings, zero errors, zero `sorryAx`, zero `Lean.ofReduceBool`, all 33 named targets and all 742 `SchurClifford.*` declarations strictly within `[propext, Classical.choice, Quot.sound]`, and byte-for-byte match against `README.md`.
 
 ### 3. Verify 6-Engine Bit-for-Bit Canonical SHA-256 Digest
 ```bash
@@ -54,9 +55,10 @@ node scripts/run_moonlab_e6.mjs
 node eshkol/run_eshkol_ad.mjs
 ```
 
-### 5. Run Full Test Suite, Static Analysis & Clean-Room Manuscript Build
+### 5. Run Full Test Suite, Mutation Suite, Static Analysis & Clean-Room Manuscript Build
 ```bash
 pytest -v
+python scripts/mutate.py
 ruff check src reference scripts tests
 mypy --explicit-package-bases src reference scripts tests
 python scripts/generate_figures.py

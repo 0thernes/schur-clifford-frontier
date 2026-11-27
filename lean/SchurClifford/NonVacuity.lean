@@ -12,7 +12,8 @@ public import SchurClifford.Pillar5Galois
 /-!
 # Non-Vacuity Witnesses (Playbook v1.3 Gold Standard Checklist Item #8)
 
-Every universal theorem in Pillars I–V has its hypothesis bundle explicitly inhabited
+Every universal theorem in Pillars I–V (`T1a`/`T1b`, `T2a`/`T2b`, `T3a`, `T3d`,
+`T4a`/`T4b`, `T4c`, and `T5c`) has its exact hypothesis bundle explicitly inhabited
 by a concrete, machine-checked witness below, proving no universal theorem is vacuously true.
 -/
 
@@ -25,7 +26,7 @@ open SchurClifford.Pillar3
 open SchurClifford.Pillar4
 open SchurClifford.Pillar5
 
-/-- Non-vacuity witness for **T1a / T1b**: `H_rep3` over `𝔽₅` inhabits all three hypotheses
+/-- Non-vacuity witness 1 (**T1a / T1b**): `H_rep3` over `𝔽₅` inhabits all three hypotheses
 (`hSuppH1`, `hSuppK2`, and `hFullRowH2`). -/
 public theorem nv_pillar1_hgp_hypotheses_inhabited :
     (∀ i1 : Fin 3, ∃ d1 : Fin 2, H_rep3 d1 i1 ≠ (0 : Fin 5)) ∧
@@ -62,7 +63,7 @@ public theorem nv_pillar1_hgp_hypotheses_inhabited :
       have h' : tv' = 0 ∨ tv' = 1 := by omega
       rcases h' with rfl | rfl <;> decide +revert
 
-/-- Non-vacuity witness for **T2a / T2b**: `RS [[10,1,3]]₁₁` inhabits `hCSS`, `InSchurDefect CX D 3 α`,
+/-- Non-vacuity witness 2 (**T2a / T2b**): `RS [[10,1,3]]₁₁` inhabits `hCSS`, `InSchurDefect CX D 3 α`,
 `D.mem r`, and `6 * localPowerPhase α 3 r ≠ 0`. -/
 public theorem nv_pillar2_defect_hypotheses_inhabited :
     (∀ {x}, rs10_CX.mem x → rs10_D.mem x) ∧
@@ -78,7 +79,7 @@ public theorem nv_pillar2_defect_hypotheses_inhabited :
       rw [rZero_mul, rAdd_zero, rOne_mul, rZero_add]⟩
   · rw [t2c_defect_trivial_vs_nontrivial_separation.2.2.1]; decide
 
-/-- Non-vacuity witness for **T3a**: `f8_cyc7` inhabits `hSuppCX` and `hFrobSat` over `𝔽₈`. -/
+/-- Non-vacuity witness 3 (**T3a**): `f8_cyc7` inhabits `hSuppCX` and `hFrobSat` over `𝔽₈`. -/
 public theorem nv_pillar3_gf8_hypotheses_inhabited :
     (∀ j : Fin 7, ∃ c : Fin 7 → GF8, f8_cyc7_CX.mem c ∧ c j ≠ rZero) ∧
     (∀ w : Fin 7 → GF8, InSchurProd f8_cyc7_D.mem (frob2Img f8_cyc7_D.mem) w) := by
@@ -87,16 +88,86 @@ public theorem nv_pillar3_gf8_hypotheses_inhabited :
   refine ⟨fun _ => rOne, ?_, by decide +revert⟩
   exact ⟨rOne, rfl⟩
 
-/-- Non-vacuity witness for **T4a / T4b**: `Q₃* = [[64,56,3]]₅` inhabits `StrictCSSPreserving q3_CX q3_D unifQuad`
-and logical mode `γ = 0` satisfies `isLogicalMode 0 = true` and orthogonality to `q3_CX`. -/
-public theorem nv_pillar4_2local_hypotheses_inhabited :
-    isLogicalMode (0 : Fin 64) = true ∧
-    StrictCSSPreserving q3_CX q3_D (twoLocalEscape (charVec (gNeg (0 : Fin 64)))) ∧
-    StrictCSSPreserving q3_CX q3_D (twoLocalQuartic (R := Fin 5)) := by
-  have h0 : isLogicalMode (0 : Fin 64) = true := by decide
-  exact ⟨h0, (t4a_q3_star_all_56_modes_escape.2.1 0 h0).1, t4a_q3_star_all_56_modes_escape.2.2.1⟩
+/-- Non-vacuity witness 4 (**T3d**): `f9_cyc8_D` over `𝔽₉` directly inhabits `hSuppCX` (using `CX = f9_cyc8_D`,
+containing the all-ones generator `k = 0`) and the Frobenius disjunct `D * D^(3) = 𝔽₉⁸`. -/
+public theorem nv_pillar3_gf9_hypotheses_inhabited :
+    (∀ j : Fin 8, ∃ c : Fin 8 → GF9, f9_cyc8_D.mem c ∧ c j ≠ rZero) ∧
+    ((∀ w : Fin 8 → GF9, InSchurProd f9_cyc8_D.mem f9_cyc8_D.mem w) ∨
+     (∀ w : Fin 8 → GF9, InSchurProd f9_cyc8_D.mem (frob3Img f9_cyc8_D.mem) w)) := by
+  refine ⟨?_, Or.inr t3d_gf9_disjunction_ceiling_and_separation.2.2.2⟩
+  intro j
+  refine ⟨f9_cyc8_gen 0, ?_, ?_⟩
+  · refine ⟨fun k => if k = (0 : Fin 3) then rOne else rZero, ?_⟩
+    funext i
+    rw [finSum_single (0 : Fin 3)]
+    · simp [rOne_mul]
+    · intro k hk; simp [hk, rZero_mul]
+  · change f9_cyc8_gen 0 j ≠ rZero
+    rcases j with ⟨jv, hjv⟩
+    have hjv' : jv = 0 ∨ jv = 1 ∨ jv = 2 ∨ jv = 3 ∨ jv = 4 ∨ jv = 5 ∨ jv = 6 ∨ jv = 7 := by omega
+    rcases hjv' with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +revert
 
-/-- Non-vacuity witness for **T5c**: explicit distinct 3-bit strings `(true, false, false)` vs `(false, false, false)`
+/-- Non-vacuity witness 5 (**T4a / T4b**): `Q₃* = [[64,56,3]]₅` directly inhabits EVERY universal
+hypothesis of `t4a` and `t4b`: `StrictCSSPreserving q3_CX q3_D unifQuad`, orthogonality
+`∀ c ∈ q3_CX, ⟨χ₀, c⟩ = 0`, `charVec 0 ∈ q3_D`, and non-vanishing `24 * Q_unif(charVec 0)² ≠ 0`. -/
+public theorem nv_pillar4_2local_hypotheses_inhabited :
+    StrictCSSPreserving q3_CX q3_D (unifQuad (R := Fin 5)) ∧
+    (∀ c, q3_CX.mem c → dot (charVec (gNeg (0 : Fin 64))) c = rZero) ∧
+    q3_D.mem (charVec (0 : Fin 64)) ∧
+    rNatMul (R := Fin 5) 24 (twoLocalQuartic (charVec (0 : Fin 64))) ≠ rZero := by
+  refine ⟨q3_unifQuad_preserving, ?_, ?_, ?_⟩
+  · intro c ⟨coeff, hc⟩
+    rw [hc]
+    have hEq : dot (charVec (gNeg (0 : Fin 64)))
+        (fun g => finSum (fun t : Fin 4 => rMul (coeff t) (charVec (q3_A t) g))) =
+        finSum (fun t : Fin 4 => rMul (coeff t) (dot (charVec (gNeg (0 : Fin 64))) (charVec (q3_A t)))) := by
+      unfold dot
+      have h1 : (fun g => rMul (charVec (gNeg (0 : Fin 64)) g)
+          (finSum (fun t : Fin 4 => rMul (coeff t) (charVec (q3_A t) g)))) =
+          (fun g => finSum (fun t : Fin 4 => rMul (coeff t) (rMul (charVec (gNeg (0 : Fin 64)) g) (charVec (q3_A t) g)))) := by
+        funext g
+        rw [← finSum_mul_left]
+        apply finSum_congr; intro t
+        rw [← rMul_assoc, rMul_comm (charVec (gNeg (0 : Fin 64)) g) (coeff t), rMul_assoc]
+      rw [h1, finSum_comm]
+      apply finSum_congr; intro t
+      rw [finSum_mul_left]
+    rw [hEq]
+    apply finSum_eq_zero; intro t
+    have hne : gAdd (gNeg (0 : Fin 64)) (q3_A t) ≠ (0 : Fin 64) := by
+      rcases t with ⟨tv, htv⟩
+      have htv' : tv = 0 ∨ tv = 1 ∨ tv = 2 ∨ tv = 3 := by omega
+      rcases htv' with rfl | rfl | rfl | rfl <;> decide +revert
+    have horth := q3_char_orth_full (gNeg (0 : Fin 64)) (q3_A t)
+    simp only [hne, ↓reduceIte] at horth
+    rw [horth, rMul_zero]
+  · intro t
+    have hne : gAdd (q3_A t) (0 : Fin 64) ≠ (0 : Fin 64) := by
+      rcases t with ⟨tv, htv⟩
+      have htv' : tv = 0 ∨ tv = 1 ∨ tv = 2 ∨ tv = 3 := by omega
+      rcases htv' with rfl | rfl | rfl | rfl <;> decide +revert
+    have horth := q3_char_orth_full (q3_A t) (0 : Fin 64)
+    simp only [hne, ↓reduceIte] at horth
+    exact horth
+  · have hdot : dot (charVec (0 : Fin 64)) (charVec (0 : Fin 64)) = (4 : Fin 5) := by
+      have horth := q3_char_orth_full (0 : Fin 64) (0 : Fin 64)
+      have hz : gAdd (0 : Fin 64) (0 : Fin 64) = (0 : Fin 64) := by decide
+      simp only [hz, ↓reduceIte] at horth
+      exact horth
+    unfold twoLocalQuartic
+    rw [hdot]
+    decide
+
+/-- Non-vacuity witness 6 (**T4c**, 3-copy CCZ no-go): `[[12,4,2]]₈` over `CField GF8` directly inhabits
+full `C_X`-support and classical Schur saturation `D * D = 𝔽₈¹²`. -/
+public theorem nv_pillar4_3copy_nogo_hypotheses_inhabited :
+    (∀ j : Fin 12, ∃ c : Fin 12 → GF8, f8_12_CX.mem c ∧ c j ≠ rZero) ∧
+    (∀ w : Fin 12 → GF8, InSchurProd f8_12_D.mem f8_12_D.mem w) := by
+  refine ⟨?_, t3b_gf8_classical_saturated_nonclifford_refutation.1⟩
+  intro j
+  exact ⟨fun _ => rOne, ⟨rOne, rfl⟩, by decide +revert⟩
+
+/-- Non-vacuity witness 7 (**T5c**): explicit distinct 3-bit strings `(true, false, false)` vs `(false, false, false)`
 inhabit `u1 i0 ≠ u2 i0` for `t5c_rank2_stabilizer_hyperplane`. -/
 public theorem nv_pillar5_rank2_hypotheses_inhabited :
     ∃ (u1 u2 : Fin 3 → Bool) (i0 : Fin 3), u1 i0 ≠ u2 i0 :=

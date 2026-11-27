@@ -17,7 +17,8 @@ Machine-checked negative / adversarial tests verifying that:
 2. Dropping the non-triviality hypothesis of T2b (`6 * F_α(r) ≠ 0`) breaks non-Cliffordness (`adv_defect_false_variant_refuted`).
 3. Replacing Frobenius saturation by classical Schur saturation in T3a is FALSE over `𝔽₈` (`adv_gf8_naive_classical_ceiling_refuted`).
 4. Replacing 2-local by 1-local in T4a fails partial addressability on `Q₃*` (`adv_q3_1local_addressability_refuted`).
-5. Claiming `E₆` preserves a Lagrangian subspace of `𝔽₂⁶` is FALSE (`adv_e6_lagrangian_invariance_refuted`).
+5. Dropping orthogonality `χ ∈ C_X^⊥` in T4a breaks strict CSS preservation on `Q₃*` (`adv_2local_nonorth_chi_refuted`).
+6. Claiming `E₆` preserves a Lagrangian subspace of `𝔽₂⁶` is FALSE (`adv_e6_lagrangian_invariance_refuted`).
 -/
 
 namespace SchurClifford.AdversarialTests
@@ -75,7 +76,53 @@ public theorem adv_q3_1local_addressability_refuted :
   rintro ⟨α, hPres, hNe⟩
   exact hNe (t4c_1local_addressability_and_3copy_ccz_nogo.2 α hPres (1 : Fin 64))
 
-/-- Adversarial Refutation 5: No proper nonzero subspace (in particular, no 3-dim Lagrangian) is `E₆`-invariant. -/
+/-- Adversarial Refutation 5: Dropping orthogonality `χ ∈ C_X^⊥` from T4a breaks strict CSS preservation
+of `twoLocalEscape χ` on `Q₃* = [[64,56,3]]₅` (explicit witness `χ = χ_{-a₀}`, `r = χ₀`, `c = χ_{a₀}`). -/
+public theorem adv_2local_nonorth_chi_refuted :
+    ¬ StrictCSSPreserving q3_CX q3_D (twoLocalEscape (charVec (gNeg (q3_A 0)))) := by
+  intro hPres
+  let r : Fin 64 → Fin 5 := charVec (0 : Fin 64)
+  let c : Fin 64 → Fin 5 := charVec (q3_A 0)
+  let χ : Fin 64 → Fin 5 := charVec (gNeg (q3_A 0))
+  have hr : q3_D.mem r := by
+    intro t
+    have hne : gAdd (q3_A t) (0 : Fin 64) ≠ (0 : Fin 64) := by
+      rcases t with ⟨tv, htv⟩
+      have htv' : tv = 0 ∨ tv = 1 ∨ tv = 2 ∨ tv = 3 := by omega
+      rcases htv' with rfl | rfl | rfl | rfl <;> decide +revert
+    have horth := q3_char_orth_full (q3_A t) (0 : Fin 64)
+    simp only [hne, ↓reduceIte] at horth
+    exact horth
+  have hc : q3_CX.mem c := by
+    refine ⟨fun t => if t = (0 : Fin 4) then rOne else rZero, ?_⟩
+    funext g
+    rw [finSum_single (0 : Fin 4)]
+    · simp [c, rOne_mul]
+    · intro t ht; simp [ht, rZero_mul]
+  have hEq := hPres r c hr hc
+  have hQ := q3_unifQuad_preserving r c hr hc
+  unfold twoLocalEscape at hEq
+  unfold unifQuad at hQ
+  rw [hQ, dot_add_right] at hEq
+  have hrr : dot r r = (4 : Fin 5) := by
+    have horth := q3_char_orth_full (0 : Fin 64) (0 : Fin 64)
+    have hz : gAdd (0 : Fin 64) (0 : Fin 64) = (0 : Fin 64) := by decide
+    simp only [hz, ↓reduceIte] at horth
+    exact horth
+  have hχr : dot χ r = rZero := by
+    have horth := q3_char_orth_full (gNeg (q3_A 0)) (0 : Fin 64)
+    have hne : gAdd (gNeg (q3_A 0)) (0 : Fin 64) ≠ (0 : Fin 64) := by decide
+    simp only [hne, ↓reduceIte] at horth
+    exact horth
+  have hχc : dot χ c = (4 : Fin 5) := by
+    have horth := q3_char_orth_full (gNeg (q3_A 0)) (q3_A 0)
+    have hz : gAdd (gNeg (q3_A 0)) (q3_A 0) = (0 : Fin 64) := by decide
+    simp only [hz, ↓reduceIte] at horth
+    exact horth
+  rw [hrr, hχr, hχc] at hEq
+  exact absurd hEq (by decide)
+
+/-- Adversarial Refutation 6: No proper nonzero subspace (in particular, no 3-dim Lagrangian) is `E₆`-invariant. -/
 public theorem adv_e6_lagrangian_invariance_refuted :
     ¬ (∃ L : Nat → Prop,
         L 0 ∧

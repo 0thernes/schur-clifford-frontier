@@ -3,8 +3,8 @@
 # Honest AI/human provenance record (NOT a claim of Palomar registration or external peer review)
 title: "Breaking and Mapping the Clifford Ceiling: Universal HGP Schur Saturation, Frobenius Obstructions over Prime-Power Fields, Two-Local Escape, and the Exact 21-Orbit AGL(4,2) Reduction"
 repository: "https://github.com/0thernes/schur-clifford-frontier"
-version: "1.0.0"
-date: "2026-11-26"
+version: "1.1.0"
+date: "2026-11-27"
 rfc3161_timestamp: "MANIFEST.sha256.tsr"
 opentimestamps_proof: "MANIFEST.sha256.ots"
 license:
@@ -26,11 +26,12 @@ mathlib_dependencies: none
 lake_package_dir: "lean"
 libraries:
   - name: "SchurClifford"
-    summary: "Zero-Mathlib Lean 4.35.0 formalization (module-header Palomar specification across all files) proving 20 headline theorems across five linked pillars resolving open problems from Guzmán-Vega et al. (arXiv:2611.31953v1, Nov 2026) and advancing Wang & Zhang (arXiv:2610.06402v1, Oct 2026) and de Silva & Lautsch (arXiv:2609.11903v1, Sep 2026), together with 5 explicit non-vacuity witnesses and 5 adversarial sharpness/counterexample refutations (30 audited targets total)."
+    summary: "Zero-Mathlib Lean 4.35.0 formalization (module-header Palomar specification across all files, zero warnings under lake build --wfail) proving 20 headline theorems across five linked pillars resolving open problems from Guzmán-Vega, Jiménez-Cervantes, & Sarmiento-Rosales (arXiv:2611.31953v1, Nov 2026) and advancing Wang & Zhang (arXiv:2610.06402v1, Oct 2026) and de Silva & Lautsch (arXiv:2609.11903v1, Sep 2026), together with 7 explicit non-vacuity witnesses (inhabiting every universal hypothesis bundle) and 6 adversarial sharpness/counterexample refutations (33 named audited targets plus exhaustive Lean.collectAxioms sweep across all 742 SchurClifford.* declarations)."
 challenge_module: "PalomarChallenge"
 solution_module: "PalomarSolution"
 comparator_config: "lean/comparator.json"
 axiom_audit_file: "lean/VerifyAxioms.lean"
+exhaustive_axiom_audit_file: "lean/VerifyAllDecls.lean"
 permitted_axioms:
   - "propext"
   - "Classical.choice"

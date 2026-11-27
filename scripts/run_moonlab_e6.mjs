@@ -54,13 +54,6 @@ function applyCircuit(mod, statePtr, circuit) {
   }
 }
 
-function applyPauliMask(mod, statePtr, mask) {
-  for (let q = 0; q < 3; q++) {
-    if ((mask >> q) & 1) mod._gate_pauli_x(statePtr, q);
-    if ((mask >> (q + 3)) & 1) mod._gate_pauli_z(statePtr, q);
-  }
-}
-
 function readAmplitudes(mod, statePtr, dim) {
   // Per third_party/moonlab/PROVENANCE.md: WASM32 struct quantum_state_t has
   // uint32 num_qubits (+0), uint32 state_dim (+4), ptr amplitudes (+8).

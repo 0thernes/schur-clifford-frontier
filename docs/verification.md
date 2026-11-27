@@ -6,15 +6,15 @@
 
 - **Zero-Mathlib Footprint:** No external Lean packages or Mathlib imports (`lean/lakefile.toml` has zero dependencies). Every ring, field, CSS space, finite difference, and finite-field identity is defined from Lean core primitives.
 - **Zero Shortcuts:** Static and test assertions enforce zero `sorry`, zero `admit`, zero `native_decide`, zero `Lean.ofReduceBool`, zero `unsafe`, and zero custom `axiom` declarations.
-- **Axiom Audit:** `lean/VerifyAxioms.lean` runs `#print axioms` on all 30 targets (20 headline theorems, 5 non-vacuity witnesses, 5 adversarial refutations). Output is captured in `results/lean_axioms.txt` and embedded verbatim in `README.md` (checked byte-for-byte in CI by `scripts/check_readme_axioms.py`).
-- **Six Independent Kernels (CI):** GitHub Actions runs `lake comparator --config comparator.json --paranoid` inside `bubblewrap`, checking `PalomarChallenge.lean` against `PalomarSolution.lean` via:
+- **Axiom Audit:** `lean/VerifyAxioms.lean` runs `#print axioms` on all 33 named targets (20 headline theorems, 7 non-vacuity witnesses, 6 adversarial refutations), and `lean/VerifyAllDecls.lean` exhaustively sweeps all **742** `SchurClifford.*` declarations via `Lean.collectAxioms`. Output is captured in `results/lean_axioms.txt` and embedded verbatim in `README.md` (checked byte-for-byte in CI by `scripts/check_readme_axioms.py`). `lake build --wfail` enforces zero compiler warnings.
+- **Six Independent Kernels (CI):** GitHub Actions runs `lake check --paranoid` and `lake comparator --config comparator.json --paranoid` inside `bubblewrap`, checking `PalomarChallenge.lean` against `PalomarSolution.lean` via:
   1. `lean` (4.35.0)
   2. `leanchecker-paranoid` (`--fresh`)
   3. `lean4lean`
   4. `nanoda`
   5. `con-leche`
   6. `con-ron`
-- **Live Tamper Rejection Test:** CI injects a temporary `sorry` into a copy of `PalomarSolution.lean` and asserts that `lake comparator` exits non-zero.
+- **Dual Live Tamper Rejection Tests:** CI injects both (a) a temporary `sorry` and (b) a temporary custom `axiom` into exported `t5d_e6_irreducibility` in copies of `PalomarSolution.lean` and asserts that `lake comparator` rejects both with non-zero exit codes.
 
 ## 2. Six-Language Exact Differential Verification
 
@@ -32,12 +32,12 @@ Every implementation must match the golden SHA-256 digest:
 ## 3. Property, Metamorphic, Mutation, Fuzz, Sanitizer & Bounded Checks
 
 - **Property & Metamorphic Testing (`B10`, `B14`):** `tests/test_all.py` uses `hypothesis` to verify algebraic ring/field identities, Schur-product commutativity/associativity, $\mathrm{AGL}(4,2)$ orbit invariance under random affine transformations, and symplectic form preservation.
-- **Mutation Testing (`B13`):** `tests/test_all.py` executes live semantic mutant checks (mutating a field polynomial bit, a Schur weight, and an $E_6$ column entry) and verifies that the exact verifier catches 100% of mutants.
-- **Fuzzing & Sanitizers (`B15`, `B16`):** `native/c/fuzz_schur.c` runs 100,000 deterministic iterations verifying $\mathbb{F}_8$/$\mathbb{F}_9$ Frobenius/distributivity laws, NASM assembly equivalence, and Boolean derivative linearity, plus an optional `LLVMFuzzerTestOneInput` (`libfuzzer`) entry point; CI runs under `-fsanitize=address,undefined`.
-- **Bounded Model Checking & TLA+ (`B23`, `B25`):** `native/c/cbmc_harness.c` verifies memory/overflow safety for bounded C algebraic loops with `cbmc`; `spec/SchurCliffordStateMachine.tla` models the verification state machine for `tlc`.
-- **Static Analysis & Strict Typing (`B17`, `B18`):** `ruff check`, `mypy --explicit-package-bases`, `gcc/g++ -Wall -Wextra -Werror`, and `cargo clippy --all-targets -- -D warnings`.
+- **Mutation Testing (`B13`):** `scripts/mutate.py` executes 8 isolated real code mutations against copies of `src/schur_clifford/engine.py` across Pillars I–V (mutating HGP block formulas, Schur-defect exponents, GF(8)/GF(9) arithmetic, Q3* uniform quadratic, AGL(4,2) orbits, and $E_6$ matrices) and asserts `8 / 8` (100%) killed. Enforced in `tests/test_all.py` and CI.
+- **Fuzzing & Sanitizers (`B15`, `B16`):** `native/c/fuzz_schur.c` runs 100,000 deterministic iterations verifying $\mathbb{F}_8$/$\mathbb{F}_9$ Frobenius/distributivity laws, NASM assembly equivalence, and Boolean derivative linearity, plus an optional `LLVMFuzzerTestOneInput` (`libfuzzer`) entry point; CI runs `clifford_ceiling_c11`, `fuzz_schur`, and `cbmc_harness` under `-fsanitize=address,undefined` on Linux and tests C11+Win64 NASM+CBMC+C++20 on Windows.
+- **Bounded Model Checking & TLA+ (`B23`, `B25`):** `native/c/cbmc_harness.c` exhaustively checks GF(8) (512 triples), GF(9) (729 triples), and $E_6$ symplectic invariance (4,096 pairs) under C11 & ASan/UBSan and supports `cbmc -DCBMC`; `spec/SchurCliffordStateMachine.tla` + `.cfg` models the verification state machine (TLC is not preinstalled on default runners).
+- **Static Analysis & Strict Typing (`B17`, `B18`):** `ruff check`, `mypy --explicit-package-bases`, `gcc/g++ -Wall -Wextra -Werror`, and `#![deny(clippy::all)]` + `cargo clippy --all-targets -- -D warnings` (zero `|| true`).
 
 ## 4. Citation & Provenance Verification
 
-- `scripts/check_citations.py` queries Crossref and arXiv live for all 17 references in `paper/references.bib`, confirming 17/17 exist and 0 are retracted (`results/citation_audit.json`).
-- `scripts/generate_manifests.py` and `scripts/stamp_timestamps.py` verify LF-normalized SHA-256 manifests (`MANIFEST.sha256`, `data/MANIFEST.sha256`, `CHECKSUMS.sha256`) and DigiCert RFC 3161 (`.tsr`) + 3-calendar Bitcoin OpenTimestamps (`.ots`) proofs including a negative tamper test.
+- `scripts/check_citations.py` queries Crossref and arXiv live for all 17 references in `paper/references.bib`, confirming 17/17 HTTP 200, 0 retractions, and token-Jaccard title overlap $\ge 0.70$ on every entry (`results/citation_audit.json`).
+- `scripts/generate_manifests.py` and `scripts/stamp_timestamps.py` verify LF-normalized SHA-256 manifests (`MANIFEST.sha256`, `data/MANIFEST.sha256`, `CHECKSUMS.sha256`), DigiCert RFC 3161 (`.tsr`) with real cryptographic OpenSSL `ts -verify` X.509 certificate-chain verification, and 3-calendar Bitcoin OpenTimestamps (`.ots`) proofs including an automated negative tamper test.

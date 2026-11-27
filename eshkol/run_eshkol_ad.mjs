@@ -13,10 +13,19 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const eskPath = path.join(__dirname, "clifford_ceiling_ad.esk");
 
 function tryNativeEshkol() {
-  for (const bin of ["eshkol", "eshkol-run", "guile", "gosh", "csi"]) {
-    const res = spawnSync(bin, [eskPath], { encoding: "utf8", timeout: 10000 });
+  const candidates = [
+    ["eshkol-run", ["-r", eskPath]],
+    ["eshkol", [eskPath]],
+    ["guile", [eskPath]],
+    ["gosh", [eskPath]],
+    ["csi", ["-s", eskPath]],
+  ];
+  for (const [bin, args] of candidates) {
+    const res = spawnSync(bin, args, { encoding: "utf8", timeout: 15000 });
     if (!res.error && res.status === 0 && res.stdout.trim().startsWith("{")) {
-      return { runtime: bin, output: res.stdout.trim() };
+      const verRes = spawnSync(bin, ["--version"], { encoding: "utf8", timeout: 5000 });
+      const ver = (!verRes.error && verRes.stdout.trim()) ? verRes.stdout.trim().split(/\r?\n/)[0] : bin;
+      return { runtime: `${bin} (${ver})`, output: res.stdout.trim() };
     }
   }
   return null;

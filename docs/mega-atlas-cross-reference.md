@@ -1,10 +1,10 @@
 # Mega-Atlas Cross-Reference (`docs/mega-atlas-cross-reference.md`)
 
-To maintain strict epistemic transparency across the `0thernes-research-archive` ecosystem, this document cross-references `schur-clifford-frontier` against the 1,900-problem cross-archive Mega-Atlas of canonical open problems in mathematics, physics, and theoretical computer science.
+To maintain strict epistemic transparency across the `0thernes-research-archive` ecosystem, this document cross-references `schur-clifford-frontier` against the 2,000-problem cross-archive Mega-Atlas of canonical open problems in mathematics, physics, and theoretical computer science.
 
 ## Explicit Retirement Count
 
-- **Mega-Atlas grand open problems retired by this work:** **`0 / 1,900`**
+- **Mega-Atlas grand open problems retired by this work:** **`0 / 2,000`**
 - **2026 arXiv frontier open problems addressed:**
   - Guzmán-Vega, Jiménez-Cervantes, & Sarmiento-Rosales (`arXiv:2611.31953v1`, Section 6.1): **4 / 4 open problem clusters resolved** (OP1a HGP saturation, OP1b Schur-defect promotion, OP2 prime-power $\mathbb{F}_8$/$\mathbb{F}_9$ refutation & Frobenius ceiling, OP3/4 2-local escape & 56/56 mode addressability on $Q_3^*$).
   - Wang & Zhang (`arXiv:2610.06402v1`): Exact 21-orbit $\mathrm{AGL}(4,2)$ reduction of all 32,768 four-qubit Galois cocycles + universal quartic full-rank-14 theorem + arbitrary-$n$ rank-2 stabilizer hyperplane. **Conjecture 2 ($\mathcal{C}_k(4) \subseteq \mathsf{GSC}(4)$) remains OPEN.**

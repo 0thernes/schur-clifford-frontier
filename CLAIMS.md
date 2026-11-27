@@ -4,9 +4,9 @@ Every mathematical and computational claim in `schur-clifford-frontier` is liste
 
 ## Epistemic Tier Definitions
 
-- **Kernel-checked:** Machine-checked by the Lean 4.35.0 kernel (zero Mathlib, zero `sorry`/`admit`/`native_decide`, standard axioms only) and audited by six independent Lean kernels (`lean`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`) via `lake comparator --config comparator.json --paranoid`.
+- **Kernel-checked:** Machine-checked by the Lean 4.35.0 kernel (`lake build --wfail`, zero Mathlib, zero `sorry`/`admit`/`native_decide`, standard axioms only across all 33 named targets and an exhaustive `VerifyAllDecls.lean` sweep of all 742 `SchurClifford.*` declarations) and audited by six independent Lean kernels (`lean`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`) via `lake comparator --config comparator.json --paranoid`.
 - **Exact computational certificate:** Computed with zero floating-point arithmetic across six independent implementations (Python, independent naive oracle, ISO C11 + x86-64 NASM, ISO C++20, safe Rust `#![forbid(unsafe_code)]`, Zig 0.17) sharing the identical canonical SHA-256 digest `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439`.
-- **Numerical approximation (`numerical_approximation`):** Float64 diagnostics via vendored QGTL, Quantum RNG, Moonlab 1.2.1 WASM, and Eshkol/R7RS dual-number AD; never imported into any proof.
+- **Numerical approximation (`numerical_approximation`):** Float64 diagnostics via vendored QGTL, Quantum RNG, Moonlab 1.2.1 WASM, and native LLVM JIT Eshkol (`eshkol-run v1.3.6-evolve -r`) / R7RS dual-number AD; never imported into any proof.
 - **Open problem:** Explicitly unproved frontier question.
 
 ## Falsifiable Claims Table

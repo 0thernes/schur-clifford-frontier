@@ -52,26 +52,26 @@ def main() -> int:
         raise RuntimeError(f"Python vs Oracle digest mismatch: {py_sha} != {oracle_sha}")
 
     # Write canonical certificate payload
-    (ROOT / "data" / "canonical_certificates.json").write_text(
-        json.dumps(py_res, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+    (ROOT / "data" / "canonical_certificates.json").write_bytes(
+        (json.dumps(py_res, indent=2, sort_keys=True) + "\n").encode("utf-8")
     )
-    (ROOT / "results" / "canonical_digest.json").write_text(
-        json.dumps(
-            {
-                "epistemic_tier": "exact_finite_algebraic_computation",
-                "canonical_sha256": py_sha,
-                "canonical_bytes_len": len(py_bytes),
-                "engines_verified": {
-                    "python_engine": py_sha,
-                    "independent_naive_oracle": oracle_sha,
+    (ROOT / "results" / "canonical_digest.json").write_bytes(
+        (
+            json.dumps(
+                {
+                    "epistemic_tier": "exact_finite_algebraic_computation",
+                    "canonical_sha256": py_sha,
+                    "canonical_bytes_len": len(py_bytes),
+                    "engines_verified": {
+                        "python_engine": py_sha,
+                        "independent_naive_oracle": oracle_sha,
+                    },
                 },
-            },
-            indent=2,
-            sort_keys=True,
-        )
-        + "\n",
-        encoding="utf-8",
-        newline="\n",
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n"
+        ).encode("utf-8")
     )
 
     # Run native engines if built
@@ -116,8 +116,8 @@ def main() -> int:
         "exact_engine_digests": digest_map,
         "auxiliary_numerical_checks": aux,
     }
-    (ROOT / "results" / "cross_language_verification.json").write_text(
-        json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+    (ROOT / "results" / "cross_language_verification.json").write_bytes(
+        (json.dumps(summary, indent=2, sort_keys=True) + "\n").encode("utf-8")
     )
     print(json.dumps(summary, indent=2, sort_keys=True))
     return 0

@@ -5,7 +5,7 @@ module
 public import SchurClifford
 public import PalomarSolution
 
--- Exhaustive #print axioms audit across all 20 headline theorems + 5 non-vacuity witnesses + 5 adversarial refutations (30 audited targets).
+-- Exhaustive #print axioms audit across all 20 headline theorems + 7 non-vacuity witnesses + 6 adversarial refutations (33 audited targets).
 #print axioms SchurClifford.Palomar.t1a_hgp_block1_saturation
 #print axioms SchurClifford.Palomar.t1b_hgp_full_saturation
 #print axioms SchurClifford.Palomar.t1c_hgp_rep3_saturated
@@ -29,10 +29,13 @@ public import PalomarSolution
 #print axioms SchurClifford.NonVacuity.nv_pillar1_hgp_hypotheses_inhabited
 #print axioms SchurClifford.NonVacuity.nv_pillar2_defect_hypotheses_inhabited
 #print axioms SchurClifford.NonVacuity.nv_pillar3_gf8_hypotheses_inhabited
+#print axioms SchurClifford.NonVacuity.nv_pillar3_gf9_hypotheses_inhabited
 #print axioms SchurClifford.NonVacuity.nv_pillar4_2local_hypotheses_inhabited
+#print axioms SchurClifford.NonVacuity.nv_pillar4_3copy_nogo_hypotheses_inhabited
 #print axioms SchurClifford.NonVacuity.nv_pillar5_rank2_hypotheses_inhabited
 #print axioms SchurClifford.AdversarialTests.adv_hgp_false_variant_refuted
 #print axioms SchurClifford.AdversarialTests.adv_defect_false_variant_refuted
 #print axioms SchurClifford.AdversarialTests.adv_gf8_naive_classical_ceiling_refuted
 #print axioms SchurClifford.AdversarialTests.adv_q3_1local_addressability_refuted
+#print axioms SchurClifford.AdversarialTests.adv_2local_nonorth_chi_refuted
 #print axioms SchurClifford.AdversarialTests.adv_e6_lagrangian_invariance_refuted

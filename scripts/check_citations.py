@@ -1,14 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
-"""Live bibliographic & retraction audit for paper/references.bib.
+"""Live bibliographic, title-Jaccard, and retraction audit for paper/references.bib.
 
-Verifies every DOI against api.crossref.org and every arXiv ID against export.arxiv.org,
-confirming zero retracted/corrigendum entries and recording results in results/citation_audit.json.
+Verifies every DOI against api.crossref.org and every arXiv ID against arxiv.org,
+asserting token-Jaccard title overlap >= 0.70, zero retracted/withdrawn entries,
+and recording full results in results/citation_audit.json.
 """
 
 from __future__ import annotations
 
 import argparse
+import html as html_lib
 import json
 import pathlib
 import re
@@ -21,7 +23,25 @@ from typing import Any
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BIB_PATH = ROOT / "paper" / "references.bib"
 OUT_PATH = ROOT / "results" / "citation_audit.json"
-USER_AGENT = "schur-clifford-frontier-citation-audit/1.0 (mailto:0_0@0thernes.art)"
+USER_AGENT = "schur-clifford-frontier-citation-audit/1.1 (mailto:0_0@0thernes.art)"
+MIN_TITLE_JACCARD = 0.70
+
+
+def normalize_title_tokens(title: str) -> set[str]:
+    clean = html_lib.unescape(title)
+    clean = re.sub(r"<[^>]+>", " ", clean)
+    clean = re.sub(r"\$[^$]*\$", " ", clean)
+    clean = re.sub(r"\\[A-Za-z]+", " ", clean)
+    clean = clean.replace("{", "").replace("}", "")
+    return {t for t in re.findall(r"[a-z0-9]+", clean.lower()) if len(t) >= 2}
+
+
+def title_jaccard(bib_title: str, remote_title: str) -> float:
+    a = normalize_title_tokens(bib_title)
+    b = normalize_title_tokens(remote_title)
+    if not a or not b:
+        return 0.0
+    return round(len(a & b) / len(a | b), 4)
 
 
 def extract_braced_field(chunk: str, field: str) -> str:
@@ -90,6 +110,7 @@ def audit_entry(entry: dict[str, str], offline: bool) -> dict[str, Any]:
         "status": "unchecked",
         "retracted": False,
         "correction_notices": [],
+        "title_jaccard": None,
     }
     if offline:
         rec["status"] = "offline_format_ok"
@@ -111,7 +132,14 @@ def audit_entry(entry: dict[str, str], offline: bool) -> dict[str, Any]:
                 if any(w in utype for w in ("retract", "corrig", "errat", "withdr")):
                     rec["correction_notices"].append(utype)
             rec["crossref_title"] = cr_title
-            rec["status"] = "retracted" if rec["retracted"] else "verified_crossref"
+            jacc = title_jaccard(entry.get("title", ""), cr_title)
+            rec["title_jaccard"] = jacc
+            if rec["retracted"]:
+                rec["status"] = "retracted"
+            elif jacc < MIN_TITLE_JACCARD:
+                rec["status"] = f"title_mismatch_crossref:{jacc}"
+            else:
+                rec["status"] = "verified_crossref"
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
             rec["status"] = f"crossref_error:{type(exc).__name__}"
     elif eprint:
@@ -120,10 +148,15 @@ def audit_entry(entry: dict[str, str], offline: bool) -> dict[str, Any]:
             html = fetch_text(f"https://arxiv.org/abs/{clean_id}")
             m_t = re.search(r'<meta\s+name="citation_title"\s+content="([^"]+)"', html, re.I)
             if m_t:
-                rec["arxiv_title"] = m_t.group(1).strip()
+                arx_title = html_lib.unescape(m_t.group(1).strip())
+                rec["arxiv_title"] = arx_title
+                jacc = title_jaccard(entry.get("title", ""), arx_title)
+                rec["title_jaccard"] = jacc
                 if "this paper has been withdrawn" in html.lower():
                     rec["retracted"] = True
                     rec["status"] = "withdrawn_arxiv"
+                elif jacc < MIN_TITLE_JACCARD:
+                    rec["status"] = f"title_mismatch_arxiv:{jacc}"
                 else:
                     rec["status"] = "verified_arxiv"
             else:
@@ -148,8 +181,12 @@ def main() -> int:
     results = [audit_entry(e, args.offline) for e in entries]
     retracted_count = sum(1 for r in results if r["retracted"])
     error_count = sum(
-        1 for r in results if r["status"].startswith(("crossref_error", "arxiv_error", "arxiv_not_found"))
+        1
+        for r in results
+        if r["status"].startswith(("crossref_error", "arxiv_error", "arxiv_not_found", "title_mismatch"))
     )
+    jaccards = [float(r["title_jaccard"]) for r in results if r["title_jaccard"] is not None]
+    min_jaccard = min(jaccards) if jaccards else None
 
     report = {
         "audited_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -157,12 +194,17 @@ def main() -> int:
         "total_entries": len(results),
         "retracted_count": retracted_count,
         "lookup_errors": error_count,
+        "min_title_jaccard": min_jaccard,
+        "title_jaccard_threshold": MIN_TITLE_JACCARD,
         "offline_mode": args.offline,
         "entries": results,
     }
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
-    print(f"Citation audit complete: {len(results)} entries, {retracted_count} retracted, {error_count} errors")
+    OUT_PATH.write_bytes((json.dumps(report, indent=2) + "\n").encode("utf-8"))
+    print(
+        f"Citation audit complete: {len(results)} entries, {retracted_count} retracted, "
+        f"{error_count} errors, min_title_jaccard={min_jaccard}"
+    )
     return 1 if (retracted_count > 0 or error_count > 0) else 0
 
 

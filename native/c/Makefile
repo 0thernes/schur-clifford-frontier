@@ -30,7 +30,7 @@ ASM_OBJ = gf8_schur_kernel$(OBJ_EXT)
 
 .PHONY: all portable fuzz fuzz-san tsotchke clean test
 
-all: clifford_ceiling_c11$(EXE_EXT) fuzz_schur$(EXE_EXT) tsotchke_quantum_bridge$(EXE_EXT)
+all: clifford_ceiling_c11$(EXE_EXT) fuzz_schur$(EXE_EXT) cbmc_harness$(EXE_EXT) tsotchke_quantum_bridge$(EXE_EXT)
 
 tsotchke_quantum_bridge$(EXE_EXT): tsotchke_quantum_bridge.c
 	$(CC) $(CFLAGS_BASE) -D_POSIX_C_SOURCE=200809L -c -I../../third_party/qgtl/include -I../../third_party/qgtl/stub -I../../third_party/quantum_rng/src tsotchke_quantum_bridge.c -o tsotchke_quantum_bridge.o
@@ -51,17 +51,23 @@ portable: clifford_ceiling_c11.c
 fuzz_schur$(EXE_EXT): fuzz_schur.c $(ASM_OBJ)
 	$(CC) $(CFLAGS_BASE) -DUSE_ASM_KERNEL fuzz_schur.c $(ASM_OBJ) -o $@
 
-fuzz-san: clifford_ceiling_c11.c fuzz_schur.c
+cbmc_harness$(EXE_EXT): cbmc_harness.c
+	$(CC) $(CFLAGS_BASE) cbmc_harness.c -o $@
+
+fuzz-san: clifford_ceiling_c11.c fuzz_schur.c cbmc_harness.c
 	$(CC) -O1 -g -std=c11 -Wall -Wextra -Werror $(SAN_FLAGS) clifford_ceiling_c11.c -o clifford_ceiling_c11_san$(EXE_EXT)
 	$(CC) -O1 -g -std=c11 -Wall -Wextra -Werror $(SAN_FLAGS) fuzz_schur.c -o fuzz_schur_san$(EXE_EXT)
+	$(CC) -O1 -g -std=c11 -Wall -Wextra -Werror $(SAN_FLAGS) cbmc_harness.c -o cbmc_harness_san$(EXE_EXT)
 	./clifford_ceiling_c11_san$(EXE_EXT) --json > /dev/null
 	./fuzz_schur_san$(EXE_EXT) 100000
+	./cbmc_harness_san$(EXE_EXT)
 
 test: all
 	./clifford_ceiling_c11$(EXE_EXT) --json
 	./fuzz_schur$(EXE_EXT) 100000
+	./cbmc_harness$(EXE_EXT)
 
 clean:
 	rm -f $(ASM_OBJ) clifford_ceiling_c11$(EXE_EXT) clifford_ceiling_c11_portable$(EXE_EXT) \
 	      clifford_ceiling_c11_san$(EXE_EXT) fuzz_schur$(EXE_EXT) fuzz_schur_san$(EXE_EXT) \
-	      tsotchke_quantum_bridge$(EXE_EXT)
+	      cbmc_harness$(EXE_EXT) cbmc_harness_san$(EXE_EXT) tsotchke_quantum_bridge$(EXE_EXT)

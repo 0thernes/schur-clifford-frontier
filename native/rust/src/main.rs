@@ -4,7 +4,7 @@
 //! Zero floating-point arithmetic, zero external crate dependencies.
 
 #![forbid(unsafe_code)]
-#![warn(clippy::all)]
+#![deny(clippy::all)]
 
 use std::collections::{BTreeSet, VecDeque};
 
@@ -431,10 +431,10 @@ fn compute_canonical_json() -> String {
     let mut codewords = vec![[0u8; 12]];
     for row in &f8_12_d {
         let mut next_cw = Vec::with_capacity(codewords.len() * 8);
-        for s in 0..8usize {
+        for mul_s in &gf8.mul[..8] {
             let mut srow = [0u8; 12];
             for i in 0..12 {
-                srow[i] = gf8.mul[s][row[i] as usize];
+                srow[i] = mul_s[row[i] as usize];
             }
             for cw in &codewords {
                 let mut nw = [0u8; 12];

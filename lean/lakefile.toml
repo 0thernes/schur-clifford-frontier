@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
 name = "SchurClifford"
-version = "1.0.0"
+version = "1.1.0"
 defaultTargets = ["SchurClifford", "Challenge", "Solution", "PalomarSolution"]
 
 [leanOptions]

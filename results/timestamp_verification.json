@@ -1,41 +1,27 @@
 {
-  "timestamp_utc": "2026-11-27T14:57:24Z",
+  "timestamp_utc": "2026-11-27T18:10:51Z",
   "targets": {
     "data/MANIFEST.sha256": {
-      "sha256": "c82c7b19dce46b873f843225f8e445b6153c5e314344bb1569954d365e6e5103",
-      "tsr": "data/MANIFEST.sha256.tsr",
-      "ots": "data/MANIFEST.sha256.ots",
-      "ots_calendars": [
-        "https://a.pool.opentimestamps.org/digest",
-        "https://b.pool.opentimestamps.org/digest",
-        "https://a.pool.eternitywall.com/digest"
-      ],
+      "sha256": "86af832f7de755171a5f2620883c90480f950e3a87edfc301450f0b20fb5f782",
       "verify_tsr": {
         "ok": true,
-        "detail": "RFC 3161 message imprint matches SHA-256 exactly"
+        "detail": "RFC 3161 SHA-256 imprint AND OpenSSL X.509 signature verified (CAfile=ca-bundle.crt)"
       },
       "verify_ots": {
         "ok": true,
-        "detail": "OTS v1 digest matches SHA-256 (950 bytes)"
+        "detail": "OTS v1 digest matches SHA-256 (845 bytes)"
       },
       "negative_tamper_rejected": true
     },
     "MANIFEST.sha256": {
-      "sha256": "6e3c551793fd69c6cbc087b022373541c094965f705de62a4b1489fd9b90b069",
-      "tsr": "MANIFEST.sha256.tsr",
-      "ots": "MANIFEST.sha256.ots",
-      "ots_calendars": [
-        "https://a.pool.opentimestamps.org/digest",
-        "https://b.pool.opentimestamps.org/digest",
-        "https://a.pool.eternitywall.com/digest"
-      ],
+      "sha256": "0903917b406f86be12454f85fb61913a2a11d6646313f7974515b11849a29c4d",
       "verify_tsr": {
         "ok": true,
-        "detail": "RFC 3161 message imprint matches SHA-256 exactly"
+        "detail": "RFC 3161 SHA-256 imprint AND OpenSSL X.509 signature verified (CAfile=ca-bundle.crt)"
       },
       "verify_ots": {
         "ok": true,
-        "detail": "OTS v1 digest matches SHA-256 (670 bytes)"
+        "detail": "OTS v1 digest matches SHA-256 (810 bytes)"
       },
       "negative_tamper_rejected": true
     }

@@ -27,18 +27,27 @@ Every headline theorem, non-vacuity witness, adversarial sharpness refutation, a
 | Thm 7.2(a) | `T5c` | `t5c_rank2_hyperplane` | `Pillar5.t5c_rank2_stabilizer_hyperplane` | Arbitrary `n : Nat`, arbitrary distinct `u1 != u2 : Fin n -> Bool`, linear hyperplane + involutive complement bijection |
 | Thm 7.2(b) | `T5d` | `t5d_e6_irreducibility` | `Pillar5.t5d_e6_sp6_f2_irreducibility` | Explicit `e6A`, `e6B in Sp(6, F2)`: `ord(B)=12`, `M^6+M^3+I=0`, `z^6+z^3+1` irreducible, NO proper nonzero invariant subspace |
 
-## Non-Vacuity & Adversarial Refutation Targets (10 Targets)
+## Non-Vacuity & Adversarial Refutation Targets (13 Targets + Exhaustive 742-Decl Sweep)
 
-- `SchurClifford.NonVacuity.nv_pillar1_hgp_hypotheses_inhabited`
-- `SchurClifford.NonVacuity.nv_pillar2_defect_hypotheses_inhabited`
-- `SchurClifford.NonVacuity.nv_pillar3_gf8_hypotheses_inhabited`
-- `SchurClifford.NonVacuity.nv_pillar4_2local_hypotheses_inhabited`
-- `SchurClifford.NonVacuity.nv_pillar5_rank2_hypotheses_inhabited`
+### Non-Vacuity Witnesses (7 Targets — `SchurClifford.NonVacuity.*`)
+- `SchurClifford.NonVacuity.nv_pillar1_hgp_hypotheses_inhabited` (Pillar I: HGP hypotheses (i)–(iii) inhabited)
+- `SchurClifford.NonVacuity.nv_pillar2_defect_hypotheses_inhabited` (Pillar II: Schur-defect hypotheses inhabited)
+- `SchurClifford.NonVacuity.nv_pillar3_gf8_hypotheses_inhabited` (Pillar III: $\mathbb{F}_8$ Frobenius ceiling hypotheses inhabited)
+- `SchurClifford.NonVacuity.nv_pillar3_gf9_hypotheses_inhabited` (Pillar III: $\mathbb{F}_9$ disjunction ceiling hypotheses inhabited)
+- `SchurClifford.NonVacuity.nv_pillar4_2local_hypotheses_inhabited` (Pillar IV: `T4a` & `T4b` hypotheses strictly inhabited with `StrictCSSPreserving unifQuad`, `chi ∈ C_X^⊥`, `u ∈ D`, and `24 · Q_unif(u)^2 ≠ 0`)
+- `SchurClifford.NonVacuity.nv_pillar4_3copy_nogo_hypotheses_inhabited` (Pillar IV: 3-copy CCZ no-go hypotheses inhabited)
+- `SchurClifford.NonVacuity.nv_pillar5_rank2_hypotheses_inhabited` (Pillar V: arbitrary-$n$ rank-2 hyperplane hypotheses inhabited)
+
+### Adversarial Hypothesis-Sharpness Refutations (6 Targets — `SchurClifford.AdversarialTests.*`)
 - `SchurClifford.AdversarialTests.adv_hgp_false_variant_refuted`
 - `SchurClifford.AdversarialTests.adv_defect_false_variant_refuted`
 - `SchurClifford.AdversarialTests.adv_gf8_naive_classical_ceiling_refuted`
 - `SchurClifford.AdversarialTests.adv_q3_1local_addressability_refuted`
+- `SchurClifford.AdversarialTests.adv_2local_nonorth_chi_refuted` (proves dropping $\chi \in C_X^\perp$ breaks strict CSS preservation of $Q_{\mathrm{unif}}\langle \chi, x\rangle$ on $Q_3^*$)
 - `SchurClifford.AdversarialTests.adv_e6_lagrangian_invariance_refuted`
+
+### Exhaustive Environment Sweep (`lean/VerifyAllDecls.lean`)
+- `Lean.collectAxioms` verifies all **742** `SchurClifford.*` declarations in the compiled environment strictly within `[propext, Classical.choice, Quot.sound]`.
 
 ## Non-Proof / Open Boundaries
 

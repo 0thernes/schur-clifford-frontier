@@ -27,51 +27,59 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           cd lean && "$HOME/.elan/bin/elan" show
 
-      - name: Build zero-Mathlib Lean 4.35.0 suite & PalomarChallenge
+      - name: Build zero-Mathlib Lean 4.35.0 suite (--wfail) & PalomarChallenge
         working-directory: lean
         run: |
-          lake build
+          lake build --wfail
           lake build PalomarChallenge
 
-      - name: Audit axioms & verify byte-for-byte README match
+      - name: Audit 33 named axioms, exhaustive Lean.collectAxioms sweep, & README match
         run: |
           cd lean
           lake env lean VerifyAxioms.lean > /tmp/ci_lean_axioms.txt
           cat /tmp/ci_lean_axioms.txt
-          ! grep -E "sorryAx|Lean\.ofReduceBool" /tmp/ci_lean_axioms.txt
+          ! grep -E "sorryAx|Lean\.ofReduceBool|_native" /tmp/ci_lean_axioms.txt
           diff -u ../results/lean_axioms.txt /tmp/ci_lean_axioms.txt
+          lake env lean VerifyAllDecls.lean
           cd ..
           python3 scripts/check_readme_axioms.py
 
-      - name: Fresh leanchecker & paranoid check
+      - name: Fresh leanchecker & full-project lake check --paranoid
         working-directory: lean
         run: |
           lake env leanchecker --fresh SchurClifford
           lake env leanchecker --fresh PalomarSolution
-          if command -v leanchecker-paranoid >/dev/null 2>&1; then
-            lake env leanchecker-paranoid --fresh PalomarSolution
+          if lake check --help >/dev/null 2>&1; then
+            lake check --paranoid
           fi
 
-      - name: Six-kernel Palomar Comparator (paranoid) + live tamper rejection test
+      - name: Six-kernel Palomar Comparator (paranoid) + live sorry & custom-axiom tamper rejection
         working-directory: lean
         run: |
-          if lake comparator --help >/dev/null 2>&1; then
-            lake comparator --config comparator.json --paranoid
-            cp PalomarSolution.lean PalomarSolution.lean.bak
-            sed -i 's/SchurClifford.Solution.t5d_e6_irreducibility/by sorry/' PalomarSolution.lean
-            if lake comparator --config comparator.json --paranoid; then
-              mv PalomarSolution.lean.bak PalomarSolution.lean
-              echo "ERROR: comparator failed to reject sorry tamper!"
-              exit 1
-            fi
+          lake comparator --config comparator.json --paranoid
+
+          echo "=== Live Tamper Test 1: sorry injection on exported theorem ==="
+          cp PalomarSolution.lean PalomarSolution.lean.bak
+          sed -i 's/SchurClifford.Solution.t5d_e6_irreducibility/by sorry/' PalomarSolution.lean
+          if lake comparator --config comparator.json --paranoid; then
             mv PalomarSolution.lean.bak PalomarSolution.lean
-            echo "Live tamper rejection test PASSED."
-          else
-            echo "lake comparator subcommand not bundled in this elan release; checking via lake check/leanchecker."
-            if lake check --help >/dev/null 2>&1; then
-              lake check --paranoid PalomarSolution
-            fi
+            echo "ERROR: comparator failed to reject sorry tamper!"
+            exit 1
           fi
+          mv PalomarSolution.lean.bak PalomarSolution.lean
+          echo "Live sorry tamper rejection PASSED."
+
+          echo "=== Live Tamper Test 2: custom axiom injection on exported theorem ==="
+          cp PalomarSolution.lean PalomarSolution.lean.bak
+          sed -i 's/public theorem t5d_e6_irreducibility : T5d_E6Irreducibility :=/axiom forged_e6_axiom : T5d_E6Irreducibility\npublic theorem t5d_e6_irreducibility : T5d_E6Irreducibility :=/' PalomarSolution.lean
+          sed -i 's/SchurClifford.Solution.t5d_e6_irreducibility/forged_e6_axiom/' PalomarSolution.lean
+          if lake comparator --config comparator.json --paranoid; then
+            mv PalomarSolution.lean.bak PalomarSolution.lean
+            echo "ERROR: comparator failed to reject custom axiom tamper!"
+            exit 1
+          fi
+          mv PalomarSolution.lean.bak PalomarSolution.lean
+          echo "Live custom-axiom tamper rejection PASSED."
 
   native-and-differential:
     name: Six-Engine Native & Sanitizers (${{ matrix.os }})
@@ -108,14 +116,13 @@ jobs:
         shell: pwsh
         run: choco install nasm -y --no-progress
 
-      - name: Verify C11+NASM, C++20, safe Rust, Zig, Tsotchke, Moonlab, Eshkol (Linux)
+      - name: Verify C11+NASM, CBMC harness, C++20, safe Rust, Zig, Tsotchke, Moonlab, Eshkol (Linux)
         if: runner.os == 'Linux'
         run: |
           GOLDEN="ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439"
           cd native/c
           make test
           make fuzz-san
-          make tsotchke_quantum_bridge
           ./tsotchke_quantum_bridge
           C_HASH=$(./clifford_ceiling_c11 --json | tr -d '\r\n' | sha256sum | awk '{print $1}')
           cd ../..
@@ -123,7 +130,7 @@ jobs:
           CPP_HASH=$(/tmp/schur_cpp20 --json | tr -d '\r\n' | sha256sum | awk '{print $1}')
           cd native/rust
           cargo test
-          cargo clippy --all-targets || true
+          cargo clippy --all-targets -- -D warnings
           RUST_HASH=$(cargo run --release --quiet -- --json | tr -d '\r\n' | sha256sum | awk '{print $1}')
           cd ../zig
           zig test schur_verifier.zig
@@ -140,31 +147,47 @@ jobs:
           node scripts/run_moonlab_e6.mjs
           node eshkol/run_eshkol_ad.mjs
 
-      - name: Verify safe Rust, Zig, Moonlab, Eshkol (Windows)
+      - name: Verify C11+Win64 NASM, C++20, safe Rust, Zig, Moonlab, Eshkol (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           $golden = "ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439"
+          $env:PATH = "C:\Program Files\NASM;C:\ProgramData\chocolatey\bin;$env:PATH"
+          Push-Location native/c
+          nasm -f win64 -DWIN64 ../asm/gf8_schur_kernel.asm -o gf8_schur_kernel.obj
+          gcc -O2 -std=c11 -Wall -Wextra -Werror -DUSE_ASM_KERNEL clifford_ceiling_c11.c gf8_schur_kernel.obj -o clifford_ceiling_c11.exe
+          gcc -O2 -std=c11 -Wall -Wextra -Werror -DUSE_ASM_KERNEL fuzz_schur.c gf8_schur_kernel.obj -o fuzz_schur.exe
+          gcc -O2 -std=c11 -Wall -Wextra -Werror cbmc_harness.c -o cbmc_harness.exe
+          $cJson = .\clifford_ceiling_c11.exe --json
+          $cHash = [BitConverter]::ToString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($cJson -join "`n").Trim()))).Replace("-","").ToLower()
+          .\fuzz_schur.exe 100000
+          .\cbmc_harness.exe
+          Pop-Location
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror native/cpp/schur_tensor_cpp20.cpp -o $env:TEMP\schur_cpp20.exe
+          $cppJson = & "$env:TEMP\schur_cpp20.exe" --json
+          $cppHash = [BitConverter]::ToString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($cppJson -join "`n").Trim()))).Replace("-","").ToLower()
           Push-Location native/rust
           cargo test
           cargo clippy --all-targets -- -D warnings
           $rustJson = cargo run --release --quiet -- --json
-          $rustHash = [BitConverter]::ToString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($rustJson -join "`n")))).Replace("-","").ToLower()
+          $rustHash = [BitConverter]::ToString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($rustJson -join "`n").Trim()))).Replace("-","").ToLower()
           Pop-Location
           Push-Location native/zig
           zig test schur_verifier.zig
           zig build-exe -O ReleaseSafe schur_verifier.zig
           $zigJson = .\schur_verifier.exe --json
-          $zigHash = [BitConverter]::ToString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($zigJson -join "`n")))).Replace("-","").ToLower()
+          $zigHash = [BitConverter]::ToString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($zigJson -join "`n").Trim()))).Replace("-","").ToLower()
           Pop-Location
-          Write-Host "RUST=$rustHash ZIG=$zigHash"
+          Write-Host "C=$cHash CPP=$cppHash RUST=$rustHash ZIG=$zigHash"
+          if ($cHash -ne $golden) { throw "C11+Win64 NASM digest mismatch: $cHash" }
+          if ($cppHash -ne $golden) { throw "C++20 digest mismatch: $cppHash" }
           if ($rustHash -ne $golden) { throw "Rust digest mismatch: $rustHash" }
           if ($zigHash -ne $golden) { throw "Zig digest mismatch: $zigHash" }
           node scripts/run_moonlab_e6.mjs
           node eshkol/run_eshkol_ad.mjs
 
   python-cross-os:
-    name: Python Tests & Static Analysis (${{ matrix.os }})
+    name: Python Tests, Mutation Harness & Static Analysis (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -184,16 +207,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
 
-      - name: Run pytest, ruff, mypy, examples, and axiom/timestamp checks
+      - name: Run pytest, mutation harness, ruff, mypy, examples, and axiom/timestamp checks
         run: |
           pytest -v
+          python scripts/mutate.py
           ruff check src reference scripts tests
           mypy --explicit-package-bases src reference scripts tests
           python examples/quickstart.py
           python scripts/check_readme_axioms.py
 
   paper-and-provenance:
-    name: Clean-Room arXiv Build, Security Scan & Provenance
+    name: Clean-Room arXiv Build, Manifests, X.509 TSA, Security Scan & Provenance
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -212,17 +236,27 @@ jobs:
           tectonic -X compile main.tex
           ls -lh main.pdf
 
+      - name: Verify SHA-256 manifests & cryptographic DigiCert RFC 3161 X.509 + OTS proofs
+        run: |
+          sha256sum -c data/MANIFEST.sha256
+          sha256sum -c MANIFEST.sha256
+          sha256sum -c CHECKSUMS.sha256
+          python3 scripts/stamp_timestamps.py --verify --negative-test
+
       - name: Generate SHA256SUMS for release artifacts
         run: |
           sha256sum dist/Donahue_2026_schur_clifford_frontier.pdf dist/arxiv_submission.tar.gz data/canonical_certificates.json MANIFEST.sha256 > SHA256SUMS
           cat SHA256SUMS
 
-      - name: Report-only security & secret audit (pip-audit / gitleaks)
+      - name: Report-only security & secret audit (pip-audit & gitleaks)
         continue-on-error: true
         run: |
           python3 -m pip install pip-audit
           pip-audit || true
-          echo "Security scan complete (report-only)."
+          GITLEAKS_VER="8.21.2"
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VER}/gitleaks_${GITLEAKS_VER}_linux_x64.tar.gz" | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --no-git --verbose || true
+          echo "Report-only pip-audit & gitleaks scan complete."
 
       - name: Attest build provenance (SLSA)
         uses: actions/attest-build-provenance@v2
@@ -230,4 +264,5 @@ jobs:
           subject-path: |
             dist/Donahue_2026_schur_clifford_frontier.pdf
             dist/arxiv_submission.tar.gz
+            MANIFEST.sha256
             SHA256SUMS

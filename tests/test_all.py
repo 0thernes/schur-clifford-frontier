@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
-"""Comprehensive verification test suite (Build Standard B03-B14, B17-B18):
+"""Comprehensive verification test suite (Build Standard B03-B14, B17-B18, A08, A23):
   - 6-way differential cross-check (Python, Naive Oracle, C11+x86-64 ASM, C++20, Safe Rust, Zig 0.17)
   - Property-based & metamorphic tests via Hypothesis
   - Negative / falsifiability / boundary tests (each Pillar I-V theorem fails when hypotheses drop)
-  - Surgical mutant-killing tests (verifying mutations to GF(8), Schur rank, and E6 are caught)
+  - Surgical mutant-killing tests + isolated engine.py mutation harness (scripts/mutate.py)
   - Auxiliary numerical checks (QGTL Fubini-Study/Berry, QRNG, Moonlab WASM, Eshkol AD)
-  - Artifact, citation, schema, and Lean hygiene checks
+  - Draft 2020-12 repo.yaml schema validation, single-source VERSION parity, citation Jaccard audit,
+    zero broken relative markdown links, and Lean hygiene checks
 """
 
 from __future__ import annotations
@@ -17,7 +18,9 @@ import pathlib
 import re
 import subprocess
 import sys
+from urllib.parse import unquote
 
+import jsonschema
 import pytest
 import yaml
 from hypothesis import given, settings
@@ -44,6 +47,7 @@ from schur_clifford.engine import (  # noqa: E402
 )
 
 GOLDEN_SHA256 = "ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439"
+MD_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 
 
 def canonical_bytes(obj: dict) -> bytes:
@@ -71,34 +75,39 @@ def test_determinism_repeated_runs() -> None:
 
 
 @pytest.mark.parametrize(
-    ("name", "rel_cmd"),
+    ("name", "candidates", "args"),
     [
-        ("c11_asm", ["native/c/clifford_ceiling_c11", "--json"]),
-        ("cpp20", ["native/cpp/schur_tensor_cpp20"]),
-        ("rust_safe", ["native/rust/target/release/schur-clifford-rs"]),
-        ("zig_0_17", ["native/zig/schur_verifier_zig"]),
+        ("c11_asm", ["native/c/clifford_ceiling_c11"], ["--json"]),
+        ("cpp20", ["native/cpp/schur_tensor_cpp20"], ["--json"]),
+        ("rust_safe", ["native/rust/target/release/schur-clifford-rs"], ["--json"]),
+        ("zig_0_17", ["native/zig/schur_verifier", "native/zig/schur_verifier_zig"], ["--json"]),
     ],
 )
-def test_native_engines_match_golden_digest(name: str, rel_cmd: list[str]) -> None:
+def test_native_engines_match_golden_digest(name: str, candidates: list[str], args: list[str]) -> None:
     ext = ".exe" if sys.platform == "win32" else ""
-    exe = ROOT / f"{rel_cmd[0]}{ext}"
-    if not exe.exists():
-        pytest.skip(f"Native binary {name} not built at {exe}")
-    cmd = [str(exe)] + rel_cmd[1:]
-    proc = subprocess.run(cmd, cwd=str(exe.parent), capture_output=True, text=True, check=True)
+    exe = next((ROOT / f"{c}{ext}" for c in candidates if (ROOT / f"{c}{ext}").exists()), None)
+    if exe is None:
+        pytest.skip(f"Native binary {name} not built locally")
+    proc = subprocess.run([str(exe)] + args, cwd=str(exe.parent), capture_output=True, text=True, check=True)
     digest = hashlib.sha256(proc.stdout.strip().encode("utf-8")).hexdigest()
     assert digest == GOLDEN_SHA256, f"{name} digest mismatch: {digest} != {GOLDEN_SHA256}"
 
 
-def test_c11_fuzzer_100k_passes() -> None:
+def test_c11_fuzzer_and_cbmc_harness_pass_if_built() -> None:
     ext = ".exe" if sys.platform == "win32" else ""
-    exe = ROOT / f"native/c/fuzz_schur{ext}"
-    if not exe.exists():
+    fuzz_exe = ROOT / f"native/c/fuzz_schur{ext}"
+    if not fuzz_exe.exists():
         pytest.skip("C11 fuzz_schur binary not built")
-    proc = subprocess.run([str(exe), "10000"], cwd=str(exe.parent), capture_output=True, text=True, check=True)
+    proc = subprocess.run([str(fuzz_exe), "10000"], cwd=str(fuzz_exe.parent), capture_output=True, text=True, check=True)
     payload = json.loads(proc.stdout.strip())
     assert payload["status"] == "ok"
     assert payload["fuzz_iterations"] == 10000
+
+    cbmc_exe = ROOT / f"native/c/cbmc_harness{ext}"
+    if cbmc_exe.exists():
+        cproc = subprocess.run([str(cbmc_exe)], cwd=str(cbmc_exe.parent), capture_output=True, text=True, check=True)
+        cpayload = json.loads(cproc.stdout.strip())
+        assert cpayload["cbmc_exhaustive_checks"]["status"] == "ok"
 
 
 # ---------------------------------------------------------------------------
@@ -209,14 +218,12 @@ def test_metamorphic_gf9_separation_invariant(perm: list[int], scales: list[int]
 def test_negative_empty_matrix_and_zero_column_obstruction() -> None:
     assert matrix_rank([], GF5) == 0
     assert nullspace([], GF5) == []
-    # Dropping full support (zero column in H1) MUST break Schur saturation on HGP
     h_zcol = [[0, 1, 4], [0, 1, 1]]
     assert schur_rank(h_zcol, h_zcol, GF5) < 3
 
 
 def test_mutant_gf8_wrong_irreducible_polynomial_is_killed() -> None:
-    """Surgical mutant test (B13): mutating GF(8) reduction poly 0x0B -> 0x0D (x^3+x^2+1)
-    still yields a field, whereas reducible 0x0F (x^3+x^2+x+1) MUST fail field-inverse axiom."""
+    """Surgical negative check: reducible 0x0F (x^3+x^2+x+1) has zero-divisors (3 * 5 == 0)."""
     def mutant_gf8_mul(a: int, b: int) -> int:
         acc = 0
         for _ in range(3):
@@ -225,23 +232,38 @@ def test_mutant_gf8_wrong_irreducible_polynomial_is_killed() -> None:
             b >>= 1
             a <<= 1
             if a & 8:
-                a ^= 0x0F  # Reducible mutant: (x+1)^3
+                a ^= 0x0F
         return acc & 7
 
-    # Mutant has zero-divisors: (x+1)*(x^2+1) = 0 -> 3 * 5 == 0
     assert mutant_gf8_mul(3, 5) == 0
     assert gf8_mul_raw(3, 5) != 0
 
 
 def test_mutant_corrupted_f8_codeword_breaks_css_preservation() -> None:
-    """Surgical mutant test (B13): perturbing a single entry of F8_12_D breaks the 0/262,144 CSS law."""
+    """Perturbing a single entry of F8_12_D lifts Frobenius rank from 11 to 12."""
     mutated = [row[:] for row in F8_12_D]
     mutated[1][0] ^= 1
-    assert schur_rank(mutated, frob_rows(mutated, GF8), GF8) == 12  # Frobenius rank jumps to 12!
+    assert schur_rank(mutated, frob_rows(mutated, GF8), GF8) == 12
+
+
+def test_isolated_code_mutation_harness_kills_all_mutants() -> None:
+    """B13 real code-mutation test: 8/8 surgical mutations of src/schur_clifford/engine.py MUST be killed."""
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "mutate.py")],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    report = json.loads(proc.stdout)
+    assert report["total_mutants"] == 8
+    assert report["killed"] == 8
+    assert report["survived"] == 0
 
 
 # ---------------------------------------------------------------------------
-# 5. Auxiliary Numerical Checks & Repository Integrity (B20, A01-B45)
+# 5. Auxiliary Numerical Checks, Governance, Schema, Version & Links (B20, A01-B45)
 # ---------------------------------------------------------------------------
 
 
@@ -266,7 +288,7 @@ def test_auxiliary_numerical_engines_verify() -> None:
         assert aux["eshkol_r7rs_ad"]["verified"] is True
 
 
-def test_citation_audit_zero_retractions() -> None:
+def test_citation_audit_zero_retractions_and_title_jaccard() -> None:
     audit = ROOT / "results" / "citation_audit.json"
     if not audit.exists():
         pytest.skip("citation_audit.json not generated yet")
@@ -274,6 +296,8 @@ def test_citation_audit_zero_retractions() -> None:
     assert data["retracted_count"] == 0
     assert data["lookup_errors"] == 0
     assert data["total_entries"] >= 17
+    if data.get("min_title_jaccard") is not None:
+        assert data["min_title_jaccard"] >= 0.70
 
 
 def test_no_forbidden_affiliation_or_sorry_in_lean_solution() -> None:
@@ -289,11 +313,47 @@ def test_no_forbidden_affiliation_or_sorry_in_lean_solution() -> None:
             assert not re.search(r"\bnative_decide\b", code), f"Found native_decide in {p}"
 
 
-def test_repo_yaml_valid_if_present() -> None:
-    ry = ROOT / "repo.yaml"
-    if not ry.exists():
-        pytest.skip("repo.yaml not authored yet")
-    doc = yaml.safe_load(ry.read_text(encoding="utf-8"))
+def test_repo_yaml_validates_against_draft2020_12_schema() -> None:
+    schema = json.loads((ROOT / "repo-standard.schema.json").read_text(encoding="utf-8"))
+    doc = yaml.safe_load((ROOT / "repo.yaml").read_text(encoding="utf-8"))
+    jsonschema.validate(instance=doc, schema=schema)
     assert doc["name"] == "schur-clifford-frontier"
     assert doc["owner"] == "0thernes"
     assert doc["standard"] == "1.2.0"
+
+
+def test_single_version_source_consistency() -> None:
+    """A08 & Playbook #39: VERSION must match pyproject.toml, CITATION.cff, Cargo.toml,
+    lean/lakefile.toml, formalization.yaml, CHANGELOG.md, and paper/main.tex."""
+    ver = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    assert re.fullmatch(r"\d+\.\d+\.\d+", ver)
+    assert f'version = "{ver}"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert f'version = "{ver}"' in (ROOT / "native" / "rust" / "Cargo.toml").read_text(encoding="utf-8")
+    assert f'version = "{ver}"' in (ROOT / "lean" / "lakefile.toml").read_text(encoding="utf-8")
+    cff = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+    assert str(cff["version"]) == ver
+    fyaml = yaml.safe_load((ROOT / "formalization.yaml").read_text(encoding="utf-8"))
+    assert str(fyaml["version"]) == ver
+    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert re.search(rf"^## \[?v?{re.escape(ver)}\]?", changelog, re.M)
+    tex = (ROOT / "paper" / "main.tex").read_text(encoding="utf-8")
+    assert f"Version {ver}" in tex
+
+
+def test_zero_broken_relative_markdown_links() -> None:
+    """Every relative markdown link across root & docs/ must resolve to an existing file or directory."""
+    broken: list[str] = []
+    md_files = list(ROOT.glob("*.md")) + list((ROOT / "docs").rglob("*.md")) + list((ROOT / "examples").glob("*.md"))
+    for md in md_files:
+        text = re.sub(r"```.*?```", "", md.read_text(encoding="utf-8"), flags=re.S)
+        for m in MD_LINK_RE.finditer(text):
+            href = m.group(1).strip()
+            if href.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            target_part = unquote(href.split("#", 1)[0])
+            if not target_part:
+                continue
+            resolved = (md.parent / target_part).resolve()
+            if not resolved.exists():
+                broken.append(f"{md.relative_to(ROOT).as_posix()} -> {href}")
+    assert broken == [], "\n".join(broken)

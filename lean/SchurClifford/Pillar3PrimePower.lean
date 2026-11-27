@@ -8,7 +8,7 @@ public import SchurClifford.Pillar1HGP
 /-!
 # Pillar III: Prime-Power Frobenius-Schur Rigidity & Classical Schur Saturation Refutation
 
-Resolves Open Problem 2 of Guzmán-Vega & Jiménez-Cervantes (`arXiv:2611.31953v1`, 2026)
+Resolves Open Problem 2 of Guzmán-Vega, Jiménez-Cervantes, & Sarmiento-Rosales (`arXiv:2611.31953v1`, 2026)
 for finite extension fields `𝔽_{p^m}` (`m ≥ 2`):
 
 1. **Universal Characteristic-2 Frobenius-Schur Ceiling (`t3a_gf8_frobenius_schur_ceiling`)**:
@@ -46,11 +46,6 @@ public abbrev GF8 : Type := Fin 8
 
 @[expose] public def gf8Add (a b : GF8) : GF8 :=
   ⟨(Nat.xor a.val b.val) % 8, Nat.mod_lt _ (by decide)⟩
-
-@[expose] public def gf8MulStep (acc a b : Nat) : Nat :=
-  let acc' := if b % 2 = 1 then Nat.xor acc a else acc
-  let a' := let s := (a * 2) % 8; if a ≥ 4 then Nat.xor s 3 else s
-  acc' + 0 * a' -- unused helper
 
 @[expose] public def gf8MulNat (a b : Nat) : Nat :=
   let a0 := a % 8

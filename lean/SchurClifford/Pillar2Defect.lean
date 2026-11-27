@@ -7,7 +7,7 @@ public import SchurClifford.Core
 /-!
 # Pillar II: Complete Schur Defect Promotion & Logical Non-Clifford Quotient
 
-Resolves Open Problem 1(b) of Guzmán-Vega & Jiménez-Cervantes (`arXiv:2611.31953v1`, 2026):
+Resolves Open Problem 1(b) of Guzmán-Vega, Jiménez-Cervantes, & Sarmiento-Rosales (`arXiv:2611.31953v1`, 2026):
 proves that for **every** commutative ring `R`, **every** CSS pair `C_X ⊆ D = C_Z^⊥`,
 and **every** degree `d ≥ 1`:
 

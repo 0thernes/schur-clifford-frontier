@@ -5,7 +5,7 @@ module
 public import Challenge
 
 /-!
-# Palomar Comparator Challenge Contract (`SchurClifford` v1.0.0)
+# Palomar Comparator Challenge Contract (`SchurClifford` v1.1.0)
 
 Statement contract for independent 6-kernel comparator verification
 (`lean/comparator.json` via `lake comparator --config comparator.json --paranoid`).

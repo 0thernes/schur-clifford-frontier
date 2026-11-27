@@ -6,7 +6,7 @@ public import Challenge
 public import Solution
 
 /-!
-# Palomar Comparator Verified Solution (`SchurClifford` v1.0.0)
+# Palomar Comparator Verified Solution (`SchurClifford` v1.1.0)
 
 Zero-`sorry`, zero-`native_decide`, zero-Mathlib implementation of every theorem declared
 in `lean/PalomarChallenge.lean`.

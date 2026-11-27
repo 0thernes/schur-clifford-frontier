@@ -1,12 +1,12 @@
 {
   "auxiliary_numerical_checks": {
     "eshkol_r7rs_ad": {
-      "abs_err": 8.88178419700125e-16,
-      "dg11_ad": 5.76590688360958,
-      "dg11_analytic": 5.76590688360959,
+      "abs_err": 8.881784197001252e-16,
+      "dg11_ad": 5.765906883609585,
+      "dg11_analytic": 5.765906883609586,
       "epistemic_tier": "numerical_approximation",
-      "g11": 5.33645708577705,
-      "runtime": "embedded_r7rs_evaluator_on_eshkol_source",
+      "g11": 5.336457085777048,
+      "runtime": "eshkol-run (Eshkol Compiler v1.3.6-evolve)",
       "theta": 1.15,
       "verified": true
     },

@@ -8,7 +8,7 @@ public import SchurClifford.Pillar1HGP
 /-!
 # Pillar IV: Universal 2-Local Clifford-Ceiling Escape, Individual Addressability, 1-Local / 3-Copy No-Go, and Sharp HGP 2-Local Contrast
 
-Resolves Open Problems 3(a) and 4 of Guzmán-Vega & Jiménez-Cervantes (`arXiv:2611.31953v1`, 2026):
+Resolves Open Problems 3(a) and 4 of Guzmán-Vega, Jiménez-Cervantes, & Sarmiento-Rosales (`arXiv:2611.31953v1`, 2026):
 
 1. **REFUTATION #2 — Universal 2-Local Level-3 Escape & Individual Qudit Addressability (`t4a_universal_2local_level3_escape_and_addressability`, `t4a_q3_star_all_56_modes_escape`)**:
    Whenever a CSS code `C_X ⊆ D` supports the uniform 1-local quadratic phase `Q_unif(x) = ∑_i x_i²`
@@ -506,7 +506,7 @@ private theorem finSum_mul4 {m : Nat} (f : Fin (4 * m) → Fin 5) :
       funext q; apply finSum_congr; intro r; exact congrArg f (Fin.ext (by dsimp; omega))
     rw [hSh]; repeat rw [rAdd_assoc]
 
-private theorem q3_char_orth_full (γ δ : Fin 64) :
+public theorem q3_char_orth_full (γ δ : Fin 64) :
     dot (charVec γ) (charVec δ) = if gAdd γ δ = (0 : Fin 64) then ⟨4, by decide⟩ else rZero := by
   -- Fast factorized proof over ℤ₄ × ℤ₄ × ℤ₄ (avoids 64×64×64 = 262k kernel steps!):
   let s1 : Fin 4 → Fin 5 := fun k => finSum (fun t : Fin 4 => rPow ⟨2, by decide⟩ ((k.val * t.val) % 4))
@@ -620,7 +620,7 @@ private theorem q3_CX_sub_D : ∀ {c}, q3_CX.mem c → q3_D.mem c := by
   have hNe : ∀ a b : Fin 4, gAdd (q3_A a) (q3_A b) ≠ (0 : Fin 64) := by decide
   simp [hNe t s, rMul_zero]
 
-private theorem q3_unifQuad_preserving : StrictCSSPreserving q3_CX q3_D (unifQuad (R := Fin 5)) := by
+public theorem q3_unifQuad_preserving : StrictCSSPreserving q3_CX q3_D (unifQuad (R := Fin 5)) := by
   intro r c hr hc
   unfold unifQuad
   have hrc : dot r c = rZero := by

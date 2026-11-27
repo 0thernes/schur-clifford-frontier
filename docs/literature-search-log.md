@@ -10,9 +10,9 @@ Before formalizing Pillars I–V, we surveyed the 2026 quantum error-correction 
 ## Live Automated Citation Verification (`results/citation_audit.json`)
 
 Executed via `python scripts/check_citations.py`:
-- **Total citations in `paper/references.bib`:** `17`
-- **Crossref DOI live-verified:** `13 / 13` (HTTP 200, metadata matched, `0` retractions / `0` expressions of concern)
-- **arXiv preprints live-verified:** `4 / 4` (`2609.11903`, `2610.06402`, `2611.31953`, `2206.07750` — all live HTTP 200 on `arxiv.org`, `0` withdrawn)
+- **Total citations in `paper/references.bib`:** `17` (`min_title_jaccard = 0.8333`, threshold `>= 0.70`)
+- **Crossref DOI live-verified:** `13 / 13` (HTTP 200, metadata & title-Jaccard $\ge 0.70$ matched, `0` retractions / `0` expressions of concern)
+- **arXiv preprints live-verified:** `4 / 4` (`2609.11903`, `2610.06402`, `2611.31953`, `0810.5108` — all live HTTP 200 on `arxiv.org`, title-Jaccard $\ge 0.70$, `0` withdrawn)
 - **Fabricated / unverified citations:** `0`
 
 ## Key Anchor Works

@@ -36,7 +36,7 @@ def main() -> int:
             chunks.append(f"\n\n================================================================================\nFILE: {rel}\n================================================================================\n\n")
             chunks.append(p.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n"))
     out = ROOT / "llms-full.txt"
-    out.write_text("".join(chunks), encoding="utf-8", newline="\n")
+    out.write_bytes("".join(chunks).encode("utf-8"))
     print(f"Wrote llms-full.txt ({out.stat().st_size} bytes)")
     return 0
 

@@ -7,7 +7,7 @@ public import SchurClifford
 /-!
 # Formal Challenge Specification (`T1a`–`T5d`, Non-Vacuity & Adversarial Refutations)
 
-Human-readable theorem contract (< 200 lines, < 15 KiB) for independent 6-kernel
+Human-readable theorem contract (253 lines, < 15 KiB — well within the Palomar 1,000-line / 100 KiB limit) for independent 6-kernel
 verification (`lean`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`,
 `con-ron`) via `lean/comparator.json` (`lake comparator --config comparator.json --paranoid`).
 All sorry-free proofs live in `Solution.lean`, `PalomarSolution.lean`, and `SchurClifford.*`.

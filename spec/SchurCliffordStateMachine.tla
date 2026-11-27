@@ -1,12 +1,10 @@
 ---- MODULE SchurCliffordStateMachine ----
 (* SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 Alexander Stephen Donahue
- * TLA+ design model (SchurCliffordStateMachine.tla, checked via TLC) of the
- * Five-Pillar Schur-Clifford Verification Pipeline (Build Standard B23).
+ * TLA+ specification of the verification pipeline ordering invariants (Build Standard B23).
+ * Model configuration: spec/SchurCliffordStateMachine.cfg (run with TLC when installed;
+ * mathematical soundness rests on the 6-kernel Lean 4.35.0 proofs, not on this state model).
  *)
-EXTENDS Naturals, Sequences
-
-CONSTANTS Pillars, Engines
 
 VARIABLES
   leanBuilt,
