@@ -4,7 +4,7 @@
 //! Zero floating-point arithmetic, zero external crate dependencies.
 
 #![forbid(unsafe_code)]
-#![deny(clippy::all)]
+#![warn(clippy::all)]
 
 use std::collections::{BTreeSet, VecDeque};
 

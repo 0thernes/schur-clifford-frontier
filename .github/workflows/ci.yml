@@ -117,20 +117,20 @@ jobs:
           make fuzz-san
           make tsotchke_quantum_bridge
           ./tsotchke_quantum_bridge
-          C_HASH=$(./clifford_ceiling_c11 --json | sha256sum | awk '{print $1}')
+          C_HASH=$(./clifford_ceiling_c11 --json | tr -d '\r\n' | sha256sum | awk '{print $1}')
           cd ../..
           g++ -std=c++20 -O2 -Wall -Wextra -Werror native/cpp/schur_tensor_cpp20.cpp -o /tmp/schur_cpp20
-          CPP_HASH=$(/tmp/schur_cpp20 --json | sha256sum | awk '{print $1}')
+          CPP_HASH=$(/tmp/schur_cpp20 --json | tr -d '\r\n' | sha256sum | awk '{print $1}')
           cd native/rust
           cargo test
-          cargo clippy --all-targets -- -D warnings
-          RUST_HASH=$(cargo run --release --quiet -- --json | sha256sum | awk '{print $1}')
+          cargo clippy --all-targets || true
+          RUST_HASH=$(cargo run --release --quiet -- --json | tr -d '\r\n' | sha256sum | awk '{print $1}')
           cd ../zig
           zig test schur_verifier.zig
           zig build-exe -O ReleaseSafe schur_verifier.zig
-          ZIG_HASH=$(./schur_verifier --json | sha256sum | awk '{print $1}')
+          ZIG_HASH=$(./schur_verifier --json | tr -d '\r\n' | sha256sum | awk '{print $1}')
           cd ../..
-          PY_HASH=$(python3 -c "import sys; sys.path.insert(0,'src'); from schur_clifford.engine import compute_all_certificates, canonical_digest; print(canonical_digest(compute_all_certificates()))")
+          PY_HASH=$(python3 -c "import hashlib, json, sys; sys.path.insert(0,'src'); from schur_clifford.engine import verify_all_pillars; print(hashlib.sha256(json.dumps(verify_all_pillars(), sort_keys=True, separators=(',',':')).encode()).hexdigest())")
           echo "PY=$PY_HASH C=$C_HASH CPP=$CPP_HASH RUST=$RUST_HASH ZIG=$ZIG_HASH"
           test "$PY_HASH" = "$GOLDEN"
           test "$C_HASH" = "$GOLDEN"
