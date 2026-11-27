@@ -1,0 +1,197 @@
+{
+  "audited_at_utc": "2026-11-27T06:05:50Z",
+  "bib_file": "paper/references.bib",
+  "total_entries": 17,
+  "retracted_count": 0,
+  "lookup_errors": 0,
+  "offline_mode": false,
+  "entries": [
+    {
+      "key": "guzmanvega2026",
+      "title": "Schur saturation and the Clifford ceiling in qudit {CSS} codes",
+      "year": "2026",
+      "doi": "",
+      "eprint": "2611.31953",
+      "status": "verified_arxiv",
+      "retracted": false,
+      "correction_notices": [],
+      "arxiv_title": "Schur saturation and the Clifford ceiling in qudit CSS codes"
+    },
+    {
+      "key": "wang2026",
+      "title": "When is the Clifford hierarchy generalized semi-Clifford?",
+      "year": "2026",
+      "doi": "",
+      "eprint": "2610.06402",
+      "status": "verified_arxiv",
+      "retracted": false,
+      "correction_notices": [],
+      "arxiv_title": "When is the Clifford hierarchy generalized semi-Clifford?"
+    },
+    {
+      "key": "desilva2026",
+      "title": "The generalised semi-Clifford conjecture is false",
+      "year": "2026",
+      "doi": "",
+      "eprint": "2609.11903",
+      "status": "verified_arxiv",
+      "retracted": false,
+      "correction_notices": [],
+      "arxiv_title": "The generalised semi-Clifford conjecture is false"
+    },
+    {
+      "key": "gottesman1999",
+      "title": "Demonstrating the viability of universal quantum computation using teleportation and single-qubit operations",
+      "year": "1999",
+      "doi": "10.1038/46503",
+      "eprint": "",
+      "status": "verified_crossref",
+      "retracted": false,
+      "correction_notices": [],
+      "crossref_title": "Demonstrating the viability of universal quantum computation using teleportation and single-qubit operations"
+    },
+    {
+      "key": "calderbank1996",
+      "title": "Good quantum error-correcting codes exist",
+      "year": "1996",
+      "doi": "10.1103/PhysRevA.54.1098",
+      "eprint": "",
+      "status": "verified_crossref",
+      "retracted": false,
+      "correction_notices": [],
+      "crossref_title": "Good quantum error-correcting codes exist"
+    },
+    {
+      "key": "steane1996",
+      "title": "Multiple-particle interference and quantum error correction",
+      "year": "1996",
+      "doi": "10.1098/rspa.1996.0136",
+      "eprint": "",
+      "status": "verified_crossref",
+      "retracted": false,
+      "correction_notices": [],
+      "crossref_title": "Multiple-particle interference and quantum error correction"
+    },
+    {
+      "key": "eastin2009",
+      "title": "Restrictions on Transversal Encoded Quantum Gate Sets",
+      "year": "2009",
+      "doi": "10.1103/PhysRevLett.102.110502",
+      "eprint": "",
+      "status": "verified_crossref",
+      "retracted": false,
+      "correction_notices": [],
+      "crossref_title": "Restrictions on Transversal Encoded Quantum Gate Sets"
+    },
+    {
+      "key": "bravyi2012",
+      "title": "Magic-state distillation with low overhead",
+      "year": "2012",
+      "doi": "10.1103/PhysRevA.86.052329",
+      "eprint": "",
+      "status": "verified_crossref",
+      "retracted": false,
+      "correction_notices": [],
+      "crossref_title": "Magic-state distillation with low overhead"
+    },
+    {
+      "key": "campbell2012",
+      "title": "Magic-State Distillation in All Prime Dimensions Using Quantum Reed-Muller Codes",
+      "year": "2012",
+      "doi": "10.1103/PhysRevX.2.041021",
+      "eprint": "",
+      "status": "verified_crossref",
+      "retracted": false,
+      "correction_notices": [],
+      "crossref_title": "Magic-State Distillation in All Prime Dimensions Using Quantum Reed-Muller Codes"
+    },
+    {
+      "key": "tillich2014",
+      "title": "Quantum {LDPC} Codes With Positive Rate and Minimum Distance Proportional to the Square Root of the Blocklength",
+      "year": "2014",
+      "doi": "10.1109/TIT.2013.2292061",
+      "eprint": "",
+      "status": "verified_crossref",
+      "retracted": false,
+      "correction_notices": [],
+      "crossref_title": "Quantum LDPC Codes With Positive Rate and Minimum Distance Proportional to the Square Root of the Blocklength"
+    },
+    {
+      "key": "panteleev2022",
+      "title": "Asymptotically good quantum and locally testable classical {LDPC} codes",
+      "year": "2022",
+      "doi": "10.1145/3519935.3520017",
+      "eprint": "",
+      "status": "verified_crossref",
+      "retracted": false,
+      "correction_notices": [],
+      "crossref_title": "Asymptotically good Quantum and locally testable classical LDPC codes"
+    },
+    {
+      "key": "bravyi2024",
+      "title": "High-threshold and low-overhead fault-tolerant quantum memory",
+      "year": "2024",
+      "doi": "10.1038/s41586-024-07107-7",
+      "eprint": "",
+      "status": "verified_crossref",
+      "retracted": false,
+      "correction_notices": [],
+      "crossref_title": "High-threshold and low-overhead fault-tolerant quantum memory"
+    },
+    {
+      "key": "cui2017",
+      "title": "Diagonal gates in the Clifford hierarchy",
+      "year": "2017",
+      "doi": "10.1103/PhysRevA.95.012329",
+      "eprint": "",
+      "status": "verified_crossref",
+      "retracted": false,
+      "correction_notices": [],
+      "crossref_title": "Diagonal gates in the Clifford hierarchy"
+    },
+    {
+      "key": "rengaswamy2020",
+      "title": "On Optimality of {CSS} Codes for Transversal {$T$}",
+      "year": "2020",
+      "doi": "10.1109/JSAIT.2020.3012914",
+      "eprint": "",
+      "status": "verified_crossref",
+      "retracted": false,
+      "correction_notices": [],
+      "crossref_title": "On Optimality of CSS Codes for Transversal\n                    <i>T</i>"
+    },
+    {
+      "key": "zeng2008",
+      "title": "Semi-Clifford operations, structure of {$\\mathcal{C}_k$} hierarchy, and gate complexity for fault-tolerant quantum computation",
+      "year": "2008",
+      "doi": "10.1103/PhysRevA.77.042313",
+      "eprint": "",
+      "status": "verified_crossref",
+      "retracted": false,
+      "correction_notices": [],
+      "crossref_title": "Semi-Clifford operations, structure of\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <mml:mrow>\n                        <mml:msub>\n                          <mml:mi mathvariant=\"script\">C</mml:mi>\n                          <mml:mi>k</mml:mi>\n                        </mml:msub>\n                      </mml:mrow>\n                    </mml:math>\n                    hierarchy, and gate complexity for fault-tolerant quantum computation"
+    },
+    {
+      "key": "beigi2010",
+      "title": "{$\\mathcal{C}_3$}, semi-Clifford and generalized semi-Clifford operations",
+      "year": "2010",
+      "doi": "",
+      "eprint": "0810.5108",
+      "status": "verified_arxiv",
+      "retracted": false,
+      "correction_notices": [],
+      "arxiv_title": "C3, Semi-Clifford and Generalized Semi-Clifford Operations"
+    },
+    {
+      "key": "provost1980",
+      "title": "Riemannian structure on manifolds of quantum states",
+      "year": "1980",
+      "doi": "10.1007/BF02193559",
+      "eprint": "",
+      "status": "verified_crossref",
+      "retracted": false,
+      "correction_notices": [],
+      "crossref_title": "Riemannian structure on manifolds of quantum states"
+    }
+  ]
+}

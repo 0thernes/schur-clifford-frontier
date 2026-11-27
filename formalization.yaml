@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Palomar-compatible formalization metadata & epistemic disclosure
+# Honest AI/human provenance record (NOT a claim of Palomar registration or external peer review)
+title: "Breaking and Mapping the Clifford Ceiling: Universal HGP Schur Saturation, Frobenius Obstructions over Prime-Power Fields, Two-Local Escape, and the Exact 21-Orbit AGL(4,2) Reduction"
+repository: "https://github.com/0thernes/schur-clifford-frontier"
+version: "1.0.0"
+date: "2026-11-26"
+rfc3161_timestamp: "MANIFEST.sha256.tsr"
+opentimestamps_proof: "MANIFEST.sha256.ots"
+license:
+  code: "Apache-2.0"
+  documentation_and_papers: "CC-BY-4.0"
+authors:
+  - name: "Alexander Stephen Donahue"
+    orcid: "0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    credit_roles:
+      - "Conceptualization"
+      - "Methodology"
+      - "Project administration"
+      - "Resources"
+      - "Supervision"
+      - "Validation"
+lean_toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependencies: none
+lake_package_dir: "lean"
+libraries:
+  - name: "SchurClifford"
+    summary: "Zero-Mathlib Lean 4.35.0 formalization (module-header Palomar specification across all files) proving 20 headline theorems across five linked pillars resolving open problems from Guzmán-Vega et al. (arXiv:2611.31953v1, Nov 2026) and advancing Wang & Zhang (arXiv:2610.06402v1, Oct 2026) and de Silva & Lautsch (arXiv:2609.11903v1, Sep 2026), together with 5 explicit non-vacuity witnesses and 5 adversarial sharpness/counterexample refutations (30 audited targets total)."
+challenge_module: "PalomarChallenge"
+solution_module: "PalomarSolution"
+comparator_config: "lean/comparator.json"
+axiom_audit_file: "lean/VerifyAxioms.lean"
+permitted_axioms:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+kernels_configured:
+  - "Lean 4.35.0 official C++ kernel"
+  - "leanchecker-paranoid (v4.35.0)"
+  - "lean4lean (v4.35.0)"
+  - "nanoda (0.4.19)"
+  - "con-leche (v4.35.0)"
+  - "con-ron (v4.35.0)"
+automation:
+  origin: "AI-assisted mathematical derivation, zero-Mathlib Lean 4.35.0 formalization, six-language independent exact verification, and manuscript drafting under human direction"
+  models_used:
+    - "Google Gemini / Antigravity: algebraic proof discovery, Lean 4.35.0 formalization, multi-language exact verification engines (C11+x86-64 NASM, C++20, safe Rust, Zig 0.17, Python, Naive Oracle), Tsotchke QGTL/QRNG/Moonlab/Eshkol numerical diagnostics, and Build Standard v1.2.0 / Playbook v1.3 hardening"
+  human_line_by_line_review_recorded: false
+  statement_fidelity_table: "docs/statement-fidelity.md"
+review_status: "Research preprint; NOT externally peer reviewed; NOT yet submitted to arXiv, Zenodo, or the Palomar Registry."
+limitations: "See LIMITATIONS.md and CLAIMS.md. In particular, Pillar V proves the exact 21-orbit AGL(4,2) collapse, universal quartic full-rank-14 theorem, universal rank-2 stabilizer hyperplane theorem, and independent E6 Sp(6,F2) irreducibility certificate, while Conjecture 2 of Wang & Zhang (whether every 4-qubit Clifford-hierarchy gate is generalized semi-Clifford) remains OPEN. Continuous QGTL/Moonlab/Eshkol checks are float64 numerical approximations and are strictly separated from kernel-checked theorems."

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Breaking and Mapping the Clifford Ceiling — Verified Observatory</title>
+<style>
+    :root { --bg:#0b1220; --card:#131c31; --fg:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#10b981; --border:#24324d; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.6; }
+    a { color:var(--accent); }
+    header, main, footer { max-width:1120px; margin:0 auto; padding:1.25rem 1.5rem; }
+    .hero { background:linear-gradient(135deg,#0f172a,#1e293b); border:1px solid var(--border); border-radius:16px; padding:2rem; margin-top:1rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin:1.5rem 0; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.1rem; }
+    .kpi { font-size:1.75rem; font-weight:700; color:var(--accent); font-family:monospace; }
+    .badge { display:inline-block; padding:0.18rem 0.55rem; border-radius:999px; font-size:0.78rem; font-weight:600; }
+    .badge.ok { background:#064e3b; color:#a7f3d0; }
+    .badge.num { background:#451a03; color:#fde68a; }
+    table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:0.92rem; }
+    th, td { border-bottom:1px solid var(--border); padding:0.65rem 0.75rem; text-align:left; vertical-align:top; }
+    th { background:#0f172a; color:#cbd5e1; }
+    img.fig { max-width:100%; height:auto; border-radius:8px; background:#ffffff; padding:8px; border:1px solid var(--border); }
+    input[type=search] { width:100%; max-width:460px; padding:0.6rem 0.9rem; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--fg); font-size:0.95rem; }
+    nav a { margin-right:1.25rem; font-weight:600; text-decoration:none; }
+    .skip { position:absolute; left:-9999px; } .skip:focus { left:1rem; top:1rem; background:#0284c7; color:#fff; padding:0.5rem 1rem; border-radius:6px; }
+    </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <nav aria-label="Primary">
+    <a href="./index.html">Observatory</a>
+    <a href="./blueprint/index.html">Lean 4 Blueprint</a>
+    <a href="https://github.com/0thernes/schur-clifford-frontier">GitHub Repository</a>
+    <a href="https://orcid.org/0009-0006-8168-9648">ORCID 0009-0006-8168-9648</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <span class="badge ok">Zero-Mathlib Lean 4.35.0</span>
+    <span class="badge ok">6-Engine Bit-for-Bit SHA-256 Verified</span>
+    <span class="badge num">Research Preprint (Unrefereed)</span>
+    <h1>Breaking and Mapping the Clifford Ceiling</h1>
+    <p>Universal HGP Schur Saturation, Prime-Power Frobenius Obstructions, Two-Local Escape (56/56 Logical Modes), and the Exact 21-Orbit AGL(4,2) Galois Reduction.</p>
+    <p><strong>Author:</strong> Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA)</p>
+    <p><strong>Golden 6-Engine Canonical SHA-256:</strong> <code>ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439</code></p>
+  </section>
+
+  <section aria-label="Key Certified Metrics" class="grid">
+    <div class="card"><div class="kpi">20 + 10</div><div>20 Headline Theorems + 5 Non-Vacuity + 5 Adversarial Refutations (Lean 4.35.0)</div></div>
+    <div class="card"><div class="kpi">6 / 6</div><div>Exact Engines Matching Bit-for-Bit (C11+ASM, C++20, Safe Rust, Zig 0.17, Python, Oracle)</div></div>
+    <div class="card"><div class="kpi">0 / 262,144</div><div>CSS Violations on Refutation #1 [[12,4,2]]₈ (Classical Rank 12, Frobenius Rank 11)</div></div>
+    <div class="card"><div class="kpi">56 / 56</div><div>Addressable Logical Modes Escaping via 2-Local Gates on Q₃* = [[64,56,3]]₅</div></div>
+    <div class="card"><div class="kpi">21 Orbits</div><div>Exact AGL(4,2) Partition of all 32,768 Cocycles (7/7 Quartic Rank 14)</div></div>
+    <div class="card"><div class="kpi">0 / 135</div><div>E₆-Invariant Lagrangians in Sp(6, F₂) (z⁶+z³+1 Irreducible)</div></div>
+  </section>
+
+  <section>
+    <h2>Publication Figures (Generated Directly from Canonical Data)</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr));">
+      <figure class="card"><img class="fig" src="figures/fig1_hgp_schur_map.png" alt="Pillar I HGP/LP/BB Schur Saturation and Pillar II Defect Separation"/><figcaption><strong>Fig. 1:</strong> Pillar I universal qLDPC saturation &amp; Pillar II defect separation.</figcaption></figure>
+      <figure class="card"><img class="fig" src="figures/fig2_f8_f9_separation.png" alt="Pillar III GF(8) and GF(9) Classical vs Frobenius Schur Rank Separation"/><figcaption><strong>Fig. 2:</strong> Pillar III prime-power Refutation #1 &amp; two-way separation.</figcaption></figure>
+      <figure class="card"><img class="fig" src="figures/fig3_2local_escape_addressability.png" alt="Pillar IV 56 of 56 Q3* Logical Modes Escaping via Two-Local Gates"/><figcaption><strong>Fig. 3:</strong> Pillar IV 56/56 escaping modes on Q₃* vs HGP13 rigidity.</figcaption></figure>
+      <figure class="card"><img class="fig" src="figures/fig4_agl42_21orbits.png" alt="Pillar V Exact 21-Orbit AGL(4,2) Cardinality Spectrum"/><figcaption><strong>Fig. 4:</strong> Pillar V 21-orbit AGL(4,2) decomposition (sum = 32,768).</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Epistemic Boundaries &amp; Honest Status</h2>
+    <p>All 20 headline theorems are kernel-checked in zero-Mathlib Lean 4.35.0. Auxiliary continuous checks (QGTL Fubini-Study/Berry curvature, Moonlab 1.2.1 WASM 3-qubit Clifford simulation, and Eshkol/R7RS dual-number AD) are quarantined under <code>numerical_approximation</code>. Wang &amp; Zhang Conjecture 2 (4-qubit GSC) remains <strong>open</strong>, and this preprint has not yet undergone external peer review.</p>
+    <p><a href="./blueprint/index.html">Explore the Interactive Lean 4 Blueprint Dependency Graph &rarr;</a></p>
+  </section>
+</main>
+<footer>
+  <p>Code: Apache-2.0 · Docs &amp; Manuscript: CC-BY-4.0 · Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)</p>
+</footer>
+</body>
+</html>

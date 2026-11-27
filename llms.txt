@@ -1,0 +1,26 @@
+# schur-clifford-frontier
+
+> Breaking and Mapping the Clifford Ceiling: Universal HGP Schur Saturation, Prime-Power Frobenius Obstructions, Two-Local Escape, and the Exact 21-Orbit AGL(4,2) Reduction — verified in zero-Mathlib Lean 4.35.0 and six bit-for-bit identical exact implementations (SHA-256 `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439`).
+
+## Start Here
+- [README.md](README.md): Overview, quickstart, verbatim Lean `#print axioms` output, and verification summary
+- [AGENTS.md](AGENTS.md): Canonical instructions and epistemic rules for AI agents
+- [CLAIMS.md](CLAIMS.md): Complete falsifiable claims ledger and refutation criteria
+- [LIMITATIONS.md](LIMITATIONS.md): Scope boundaries, open conjectures, and real-vs-metaphor disclosures
+- [REPLICATION.md](REPLICATION.md): Step-by-step clean-clone replication protocol and verification log
+
+## Formal Proofs (Zero-Mathlib Lean 4.35.0)
+- [lean/PalomarChallenge.lean](lean/PalomarChallenge.lean): Frozen public theorem statements (`module` isolated)
+- [lean/PalomarSolution.lean](lean/PalomarSolution.lean): Solution export audited by 6-kernel `lake comparator --paranoid`
+- [lean/VerifyAxioms.lean](lean/VerifyAxioms.lean): Exhaustive `#print axioms` audit across all 30 targets
+- [results/lean_axioms.txt](results/lean_axioms.txt): Captured verbatim kernel axiom audit
+
+## Manuscript & Documentation
+- [paper/main.tex](paper/main.tex): Full AMS-LaTeX preprint
+- [docs/index.md](docs/index.md): Documentation hub
+- [docs/architecture.md](docs/architecture.md): Six-engine + Lean + Tsotchke/Eshkol architecture
+- [docs/statement-fidelity.md](docs/statement-fidelity.md): Line-by-line Paper-to-Lean fidelity table
+- [docs/verification.md](docs/verification.md): Differential, fuzz, sanitizer, CBMC, TLA+, and 6-kernel verification protocol
+
+## Optional Full Context
+- [llms-full.txt](llms-full.txt): Concatenated single-file summary of core documentation and manifests

@@ -1,0 +1,47 @@
+{
+  "pillar1_hgp": {
+    "bb_1x1_n12_schur_rank": 12,
+    "hgp_rep3_13_1_3_dim_d": 7,
+    "hgp_rep3_13_1_3_saturated": true,
+    "hgp_rep3_13_1_3_schur_rank": 13,
+    "lp_1x2_n15_schur_rank": 15,
+    "lp_2x3_n26_schur_rank": 26
+  },
+  "pillar2_defect": {
+    "rs_10_1_3_gf11_dim_q3": 1,
+    "rs_10_1_3_gf11_kappa3": 4,
+    "trivial_4_1_2_gf5_dim_q3": 0,
+    "trivial_4_1_2_gf5_kappa3": 2
+  },
+  "pillar3_prime_power": {
+    "gf8_12_4_2_classical_rank": 12,
+    "gf8_12_4_2_css_transitions_checked": 262144,
+    "gf8_12_4_2_css_violations": 0,
+    "gf8_12_4_2_diff3_nonzero": true,
+    "gf8_12_4_2_frob2_rank": 11,
+    "gf8_cyc7_classical_rank": 5,
+    "gf8_cyc7_frob2_rank": 7,
+    "gf9_cyc8_classical_rank": 5,
+    "gf9_cyc8_frob3_rank": 8,
+    "gf9_d6_classical_rank": 6,
+    "gf9_d6_frob3_rank": 5
+  },
+  "pillar4_two_local": {
+    "hgp13_2local_cubic_quotient_dim": 0,
+    "q3_star_1local_quad_dim": 1,
+    "q3_star_level4_diff4_nonzero": true,
+    "q3_star_logical_modes": 56,
+    "q3_star_modes_escaping_2local": 56
+  },
+  "pillar5_galois": {
+    "agl42_orbit_count": 21,
+    "agl42_orbit_size_sum": 32768,
+    "agl42_q_orbit_count": 8,
+    "agl42_quartic_full_rank14_count": 7,
+    "e6_a_order": 12,
+    "e6_b_order": 12,
+    "e6_invariant_lagrangians": 0,
+    "e6_m_order": 9,
+    "e6_total_lagrangians": 135
+  }
+}

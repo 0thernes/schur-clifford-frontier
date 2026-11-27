@@ -1,0 +1,31 @@
+# Build Standard v1.2.0 10-class finding taxonomy labels (A30)
+- name: bug
+  color: "d73a4a"
+  description: "Something behaves contrary to specification or mathematical theorem"
+- name: error
+  color: "b60205"
+  description: "Build, compiler, Lean kernel, or runtime failure"
+- name: issue
+  color: "fbca04"
+  description: "General technical, documentation, or reproducibility issue"
+- name: problem
+  color: "e99695"
+  description: "Structural or architectural problem requiring redesign"
+- name: concern
+  color: "fef2c0"
+  description: "Risk, maintainability, or epistemic boundary concern"
+- name: dilemma
+  color: "c5def5"
+  description: "Design trade-off requiring explicit ADR resolution"
+- name: conflict
+  color: "5319e7"
+  description: "Contradiction between manuscript, Lean statements, data, or docs"
+- name: gap
+  color: "0075ca"
+  description: "Missing proof obligation, test coverage, or documentation artifact"
+- name: hole
+  color: "0e8a16"
+  description: "Logical, cryptographic, or safety loophole or edge-case oversight"
+- name: blindspot
+  color: "1d76db"
+  description: "Unexamined assumption, hidden vacuity, or systemic blindspot"

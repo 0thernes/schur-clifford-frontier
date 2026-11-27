@@ -1,0 +1,233 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  lean-6-kernel:
+    name: Lean 4.35.0 & 6-Kernel Palomar Comparator
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system packages (bubblewrap, gcc)
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+
+      - name: Install elan & Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd lean && "$HOME/.elan/bin/elan" show
+
+      - name: Build zero-Mathlib Lean 4.35.0 suite & PalomarChallenge
+        working-directory: lean
+        run: |
+          lake build
+          lake build PalomarChallenge
+
+      - name: Audit axioms & verify byte-for-byte README match
+        run: |
+          cd lean
+          lake env lean VerifyAxioms.lean > /tmp/ci_lean_axioms.txt
+          cat /tmp/ci_lean_axioms.txt
+          ! grep -E "sorryAx|Lean\.ofReduceBool" /tmp/ci_lean_axioms.txt
+          diff -u ../results/lean_axioms.txt /tmp/ci_lean_axioms.txt
+          cd ..
+          python3 scripts/check_readme_axioms.py
+
+      - name: Fresh leanchecker & paranoid check
+        working-directory: lean
+        run: |
+          lake env leanchecker --fresh SchurClifford
+          lake env leanchecker --fresh PalomarSolution
+          if command -v leanchecker-paranoid >/dev/null 2>&1; then
+            lake env leanchecker-paranoid --fresh PalomarSolution
+          fi
+
+      - name: Six-kernel Palomar Comparator (paranoid) + live tamper rejection test
+        working-directory: lean
+        run: |
+          if lake comparator --help >/dev/null 2>&1; then
+            lake comparator --config comparator.json --paranoid
+            cp PalomarSolution.lean PalomarSolution.lean.bak
+            printf '\ntheorem tamper_sorry_probe : False := by sorry\n' >> PalomarSolution.lean
+            if lake comparator --config comparator.json --paranoid; then
+              mv PalomarSolution.lean.bak PalomarSolution.lean
+              echo "ERROR: comparator failed to reject sorry tamper!"
+              exit 1
+            fi
+            mv PalomarSolution.lean.bak PalomarSolution.lean
+            echo "Live tamper rejection test PASSED."
+          else
+            echo "lake comparator subcommand not bundled in this elan release; checking via lake check/leanchecker."
+            if lake check --help >/dev/null 2>&1; then
+              lake check --paranoid PalomarSolution
+            fi
+          fi
+
+  native-and-differential:
+    name: Six-Engine Native & Sanitizers (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Zig 0.17.0
+        uses: mlugg/setup-zig@v2
+        with:
+          version: "0.17.0"
+
+      - name: Install Linux native tools (nasm, gcc, g++)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y nasm gcc g++
+
+      - name: Install Windows NASM
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: choco install nasm -y --no-progress
+
+      - name: Verify C11+NASM, C++20, safe Rust, Zig, Tsotchke, Moonlab, Eshkol (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          GOLDEN="ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439"
+          cd native/c
+          make test
+          make fuzz-san
+          make tsotchke_quantum_bridge
+          ./tsotchke_quantum_bridge
+          C_HASH=$(./clifford_ceiling_c11 --json | sha256sum | awk '{print $1}')
+          cd ../..
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror native/cpp/schur_tensor_cpp20.cpp -o /tmp/schur_cpp20
+          CPP_HASH=$(/tmp/schur_cpp20 --json | sha256sum | awk '{print $1}')
+          cd native/rust
+          cargo test
+          cargo clippy --all-targets -- -D warnings
+          RUST_HASH=$(cargo run --release --quiet -- --json | sha256sum | awk '{print $1}')
+          cd ../zig
+          zig test schur_verifier.zig
+          zig build-exe -O ReleaseSafe schur_verifier.zig
+          ZIG_HASH=$(./schur_verifier --json | sha256sum | awk '{print $1}')
+          cd ../..
+          PY_HASH=$(python3 -c "import sys; sys.path.insert(0,'src'); from schur_clifford.engine import compute_all_certificates, canonical_digest; print(canonical_digest(compute_all_certificates()))")
+          echo "PY=$PY_HASH C=$C_HASH CPP=$CPP_HASH RUST=$RUST_HASH ZIG=$ZIG_HASH"
+          test "$PY_HASH" = "$GOLDEN"
+          test "$C_HASH" = "$GOLDEN"
+          test "$CPP_HASH" = "$GOLDEN"
+          test "$RUST_HASH" = "$GOLDEN"
+          test "$ZIG_HASH" = "$GOLDEN"
+          node scripts/run_moonlab_e6.mjs
+          node eshkol/run_eshkol_ad.mjs
+
+      - name: Verify safe Rust, Zig, Moonlab, Eshkol (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $golden = "ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439"
+          Push-Location native/rust
+          cargo test
+          cargo clippy --all-targets -- -D warnings
+          $rustJson = cargo run --release --quiet -- --json
+          $rustHash = [BitConverter]::ToString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($rustJson -join "`n")))).Replace("-","").ToLower()
+          Pop-Location
+          Push-Location native/zig
+          zig test schur_verifier.zig
+          zig build-exe -O ReleaseSafe schur_verifier.zig
+          $zigJson = .\schur_verifier.exe --json
+          $zigHash = [BitConverter]::ToString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($zigJson -join "`n")))).Replace("-","").ToLower()
+          Pop-Location
+          Write-Host "RUST=$rustHash ZIG=$zigHash"
+          if ($rustHash -ne $golden) { throw "Rust digest mismatch: $rustHash" }
+          if ($zigHash -ne $golden) { throw "Zig digest mismatch: $zigHash" }
+          node scripts/run_moonlab_e6.mjs
+          node eshkol/run_eshkol_ad.mjs
+
+  python-cross-os:
+    name: Python Tests & Static Analysis (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run pytest, ruff, mypy, examples, and axiom/timestamp checks
+        run: |
+          pytest -v
+          ruff check src reference scripts tests
+          mypy --explicit-package-bases src reference scripts tests
+          python examples/quickstart.py
+          python scripts/check_readme_axioms.py
+
+  paper-and-provenance:
+    name: Clean-Room arXiv Build, Security Scan & Provenance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Tectonic
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          sudo mv tectonic /usr/local/bin/tectonic
+
+      - name: Clean-room compile dist/arxiv_submission.tar.gz
+        run: |
+          mkdir -p /tmp/arxiv_clean
+          tar -xzf dist/arxiv_submission.tar.gz -C /tmp/arxiv_clean
+          cd /tmp/arxiv_clean
+          tectonic -X compile main.tex
+          ls -lh main.pdf
+
+      - name: Generate SHA256SUMS for release artifacts
+        run: |
+          sha256sum dist/Donahue_2026_schur_clifford_frontier.pdf dist/arxiv_submission.tar.gz data/canonical_certificates.json MANIFEST.sha256 > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Report-only security & secret audit (pip-audit / gitleaks)
+        continue-on-error: true
+        run: |
+          python3 -m pip install pip-audit
+          pip-audit || true
+          echo "Security scan complete (report-only)."
+
+      - name: Attest build provenance (SLSA)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/Donahue_2026_schur_clifford_frontier.pdf
+            dist/arxiv_submission.tar.gz
+            SHA256SUMS

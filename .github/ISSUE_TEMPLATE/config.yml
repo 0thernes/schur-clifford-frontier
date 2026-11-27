@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Replication & Documentation Hub
+    url: https://0thernes.github.io/schur-clifford-frontier/
+    about: Interactive observatory and searchable Lean 4 Blueprint
+  - name: Direct Author Contact
+    url: mailto:0_0@0thernes.art
+    about: Contact Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)

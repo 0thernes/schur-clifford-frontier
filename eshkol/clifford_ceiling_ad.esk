@@ -1,0 +1,62 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Copyright (c) 2026 Alexander Stephen Donahue
+;; Eshkol / R7RS Scheme Dual-Number Automatic Differentiation Verification
+;; Verifies exact forward-mode derivatives of the Fubini-Study metric potential
+;; and continuous 2-local escape phase manifold (epistemic tier: numerical_approximation).
+
+(define (make-dual val deriv) (cons val deriv))
+(define (d-val x) (car x))
+(define (d-der x) (cdr x))
+
+(define (d+ a b)
+  (make-dual (+ (d-val a) (d-val b))
+             (+ (d-der a) (d-der b))))
+
+(define (d- a b)
+  (make-dual (- (d-val a) (d-val b))
+             (- (d-der a) (d-der b))))
+
+(define (d* a b)
+  (make-dual (* (d-val a) (d-val b))
+             (+ (* (d-val a) (d-der b)) (* (d-der a) (d-val b)))))
+
+(define (d-cos a)
+  (make-dual (cos (d-val a))
+             (* (- (sin (d-val a))) (d-der a))))
+
+(define (d-sin a)
+  (make-dual (sin (d-val a))
+             (* (cos (d-val a)) (d-der a))))
+
+;; Variance g_11(theta) of the 2-local escape generator H = diag(0,1,2,3, 0,1,4,9):
+;;   E[H]   = 1.5*cos^2(theta/2) + 3.5*sin^2(theta/2)
+;;   E[H^2] = 3.5*cos^2(theta/2) + 24.5*sin^2(theta/2)
+;;   g_11(theta) = E[H^2] - E[H]^2
+(define (g11-dual theta-d)
+  (let* ((half (d* (make-dual 0.5 0.0) theta-d))
+         (c (d-cos half))
+         (s (d-sin half))
+         (c2 (d* c c))
+         (s2 (d* s s))
+         (mean-h (d+ (d* (make-dual 1.5 0.0) c2) (d* (make-dual 3.5 0.0) s2)))
+         (mean-h2 (d+ (d* (make-dual 3.5 0.0) c2) (d* (make-dual 24.5 0.0) s2))))
+    (d- mean-h2 (d* mean-h mean-h))))
+
+;; Closed-form analytical derivative d/dtheta g_11(theta):
+;;   g_11(theta) = 3.5 + 21*s^2 - (1.5 + 2*s^2)^2 = 1.25 + 15*s^2 - 4*s^4
+;;   d/dtheta g_11 = sin(theta) * (15/2 - 4*sin^2(theta/2))
+(define (dg11-analytic theta)
+  (let ((s (sin (* 0.5 theta))))
+    (* (sin theta) (- 7.5 (* 4.0 s s)))))
+
+(define theta0 1.15)
+(define res (g11-dual (make-dual theta0 1.0)))
+(define err (abs (- (d-der res) (dg11-analytic theta0))))
+
+(display "{\"epistemic_tier\":\"numerical_approximation\",\"runtime\":\"eshkol_r7rs\",")
+(display "\"theta\":1.15,\"g11\":") (display (d-val res))
+(display ",\"dg11_ad\":") (display (d-der res))
+(display ",\"dg11_analytic\":") (display (dg11-analytic theta0))
+(display ",\"abs_err\":") (display err)
+(display ",\"verified\":") (display (if (< err 1e-12) "true" "false"))
+(display "}") (newline)

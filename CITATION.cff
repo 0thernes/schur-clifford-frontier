@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: CC-BY-4.0
+cff-version: 1.2.0
+title: "Breaking and Mapping the Clifford Ceiling: Universal HGP Schur Saturation, Prime-Power Frobenius Obstructions, Two-Local Escape, and the Exact 21-Orbit AGL(4,2) Reduction"
+message: "If you use this software, Lean 4 formalization, or manuscript, please cite it as below."
+type: software
+version: "1.0.0"
+date-released: "2026-11-26"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/schur-clifford-frontier"
+url: "https://0thernes.github.io/schur-clifford-frontier/"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+keywords:
+  - quantum-error-correction
+  - css-codes
+  - clifford-hierarchy
+  - schur-saturation
+  - hypergraph-product-codes
+  - frobenius-twist
+  - generalized-semi-clifford
+  - lean4
+  - formal-verification

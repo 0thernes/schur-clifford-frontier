@@ -1,0 +1,739 @@
+# schur-clifford-frontier — Full LLM Context Bundle
+Repository: https://github.com/0thernes/schur-clifford-frontier
+Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)
+
+
+================================================================================
+FILE: README.md
+================================================================================
+
+# Breaking and Mapping the Clifford Ceiling (`schur-clifford-frontier`)
+
+Zero-Mathlib Lean 4.35.0 formal proofs and six-language exact verification resolving four Clifford-ceiling open problems (`arXiv:2611.31953v1`), reducing all 32,768 four-qubit Galois cocycles (`arXiv:2610.06402v1`) to exactly 21 $\mathrm{AGL}(4,2)$-orbits, and independently certifying $E_6 \le \mathrm{Sp}(6,\mathbb{F}_2)$ irreducibility (`arXiv:2609.11903v1`).
+
+[![Build Standard](https://img.shields.io/badge/Build%20Standard-v1.2.0-0a66c2)](repo.yaml)
+[![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0%20zero--Mathlib-4b32c3)](lean/VerifyAxioms.lean)
+[![Verification CI](https://img.shields.io/github/actions/workflow/status/0thernes/schur-clifford-frontier/ci.yml?label=6-Kernel%20%26%20Multi-Lang%20CI)](https://github.com/0thernes/schur-clifford-frontier/actions/workflows/ci.yml)
+[![Project Status: Active](https://img.shields.io/badge/repostatus-Active-brightgreen.svg)](https://www.repostatus.org/#active)
+[![Code License: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
+[![Docs License: CC-BY-4.0](https://img.shields.io/badge/Paper%20%26%20Docs-CC--BY--4.0-lightgrey.svg)](LICENSE-DOCS)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0006--8168--9648-a6ce39)](https://orcid.org/0009-0006-8168-9648)
+
+- **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`) · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · `0_0@0thernes.art`
+- **Preprint PDF:** [`dist/Donahue_2026_schur_clifford_frontier.pdf`](dist/Donahue_2026_schur_clifford_frontier.pdf) · **Clean-room arXiv tarball:** [`dist/arxiv_submission.tar.gz`](dist/arxiv_submission.tar.gz)
+- **Interactive Observatory & Lean Blueprint:** <https://0thernes.github.io/schur-clifford-frontier/> (`site/index.html`, `site/blueprint/index.html`)
+- **Review Status:** Independent research preprint (not externally peer-reviewed; see [`LIMITATIONS.md`](LIMITATIONS.md), [`CLAIMS.md`](CLAIMS.md), and [`ERRATA.md`](ERRATA.md)).
+
+---
+
+## 5-Second Proof Verification (Verbatim Lean 4.35.0 `#print axioms`)
+
+All **20 headline theorems**, **5 non-vacuity witnesses**, and **5 adversarial sharpness refutations** (30 targets total) compile in pure zero-Mathlib **Lean 4.35.0** with **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero `Lean.ofReduceBool`**, and **zero custom axioms**, independently verified by `leanchecker --fresh` and CI's 6-kernel Palomar Comparator (`lean`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`).
+
+The block below is verified byte-for-byte against [`results/lean_axioms.txt`](results/lean_axioms.txt) by `python scripts/check_readme_axioms.py` in CI:
+
+<!-- BEGIN_LEAN_AXIOMS -->
+```text
+'SchurClifford.Palomar.t1a_hgp_block1_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t1b_hgp_full_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t1c_hgp_rep3_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t1d_hgp_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t2a_schur_defect_auto_css' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t2b_cubic_defect_nonclifford' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t2c_defect_separation' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t3a_gf8_frobenius_ceiling' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t3b_gf8_refutation1' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t3c_gf8_reverse_sep' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t3d_gf9_disjunction_ceiling' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t4a_universal_2local_escape' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t4b_universal_level4_escape' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t4a_q3_star_56_modes_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t4c_1local_and_3copy_nogo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t4d_hgp13_rigidity' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t5a_agl42_collapse_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t5b_quartic_full_rank_14' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t5c_rank2_hyperplane' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t5d_e6_irreducibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar1_hgp_hypotheses_inhabited' depends on axioms: [propext, Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar2_defect_hypotheses_inhabited' depends on axioms: [propext, Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar3_gf8_hypotheses_inhabited' depends on axioms: [propext, Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar4_2local_hypotheses_inhabited' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar5_rank2_hypotheses_inhabited' depends on axioms: [propext]
+'SchurClifford.AdversarialTests.adv_hgp_false_variant_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SchurClifford.AdversarialTests.adv_defect_false_variant_refuted' depends on axioms: [propext, Quot.sound]
+'SchurClifford.AdversarialTests.adv_gf8_naive_classical_ceiling_refuted' depends on axioms: [propext, Quot.sound]
+'SchurClifford.AdversarialTests.adv_q3_1local_addressability_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SchurClifford.AdversarialTests.adv_e6_lagrangian_invariance_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+<!-- END_LEAN_AXIOMS -->
+
+---
+
+## Five Linked Mathematical Pillars
+
+| Pillar | Frontier Target | Key Verified Results | Lean Module |
+| --- | --- | --- | --- |
+| **I** | OP1(a) qLDPC / HGP Saturation | Universal HGP Schur saturation $D * D = F^{n_1 n_2 + r_1 r_2}$ over **any field $F$** (`T1a`–`T1b`), concrete $\mathrm{HGP}[[13,1,3]]_5$ (`T1c`), 3 sharp hypothesis-drop counterexamples (`T1d`), plus LP/BB saturation (`12/12`, `15/15`, `26/26`). | `Pillar1HGP.lean` |
+| **II** | OP1(b) Schur-Defect Promotion | Universal automatic strict CSS promotion of $A_d(C_X,D)$ over **any commutative ring $R$** (`T2a`), cubic non-Clifford criterion $6 F_\alpha^{(3)}(r) \ne 0$ (`T2b`), and separation between trivial $[[4,1,2]]_5$ ($\kappa_3=2, \dim Q_3=0$) and non-Clifford $\mathrm{RS}[[10,1,3]]_{11}$ ($\kappa_3=4, \dim Q_3=1$) (`T2c`). | `Pillar2Defect.lean` |
+| **III** | OP2 Prime-Power Fields ($\mathbb{F}_8, \mathbb{F}_9$) | **Refutation \#1 (`T3b`):** Explicit $[[12,4,2]]_8$ code with classical rank $12$ yet Frobenius rank $11$, admitting strictly CSS-preserving non-Clifford $F(x)=\sum x_i^7$ ($0 / 262{,}144$ CSS violations, $\Delta^3 \ne 0$). Universal $\mathbb{F}_8$ Frobenius ceiling (`T3a`), reverse $\mathbb{F}_8$ separation (`T3c`), and universal $\mathbb{F}_9$ disjunction ceiling with two-way witnesses $(6,5)$ & $(5,8)$ (`T3d`). | `Pillar3PrimePower.lean` |
+| **IV** | OP3/4 Two-Local Escape & Addressability | Universal 2-local level-3 ($Q_{\mathrm{unif}}\langle \chi,x\rangle$, `T4a`) and level-4 ($Q_{\mathrm{unif}}^2$, `T4b`) escape; **all 56/56** logical modes individually addressable on $Q_3^* = [[64,56,3]]_5$ (`T4a-Q3*`); universal 3-copy CCZ & 1-local addressability no-go (`T4c`); sharp contrast with complete 2-local cubic rigidity ($\dim Q_3^{(2)}=0$) on $\mathrm{HGP}[[13,1,3]]_5$ (`T4d`). | `Pillar4TwoLocal.lean` |
+| **V** | 4-Qubit $\mathsf{GSC}$ & $E_6$ $\mathrm{Sp}(6,\mathbb{F}_2)$ | Exact **21-orbit** $\mathrm{AGL}(4,2)$ collapse of all $32{,}768$ four-qubit Galois cocycles (`T5a`); all 7 quartic orbits ($16{,}384$ cocycles) achieve full derivative rank 14 (`T5b`); universal arbitrary-$n$ rank-2 stabilizer hyperplane (`T5c`); independent $E_6 \le \mathrm{Sp}(6,\mathbb{F}_2)$ irreducibility ($0/135$ Lagrangians via irreducibility of $z^6+z^3+1 \in \mathbb{F}_2[z]$, `T5d`). *Wang–Zhang Conjecture 2 remains open.* | `Pillar5Galois.lean` |
+
+### Visual Overview
+
+![Pillars I and II: Universal HGP Saturation and Schur-Defect Separation](docs/media/fig1_hgp_schur_map.png)
+![Pillar III: Prime-Power F8 and F9 Classical vs Frobenius Schur Ranks](docs/media/fig2_f8_f9_separation.png)
+![Pillar IV: 56/56 Two-Local Mode Escape on Q3* vs HGP13 Rigidity](docs/media/fig3_2local_escape_addressability.png)
+![Pillar V: Exact 21-Orbit AGL(4,2) Cardinality Spectrum](docs/media/fig4_agl42_21orbits.png)
+
+---
+
+## Six-Language Exact Consensus + Quarantined Numerical Companions
+
+All finite invariants across Pillars I–V are computed with **zero floating-point arithmetic** by six independent engines sharing the exact same canonical JSON SHA-256 digest:
+
+```text
+ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439
+```
+
+| Engine | Implementation | Epistemic Tier | Verification Checks |
+| --- | --- | --- | --- |
+| **1. Python (Canonical)** | `src/schur_clifford/engine.py` | Exact algebraic | `pytest`, `hypothesis`, semantic mutants, `ruff`, `mypy` |
+| **2. Naive Brute-Force Oracle** | `reference/oracle.py` | Exact algebraic | Independent reference implementation (`B12`) |
+| **3. ISO C11 + x86-64 NASM** | `native/c/clifford_ceiling_c11.c`, `native/asm/gf8_schur_kernel.asm` | Exact algebraic | `-Wall -Wextra -Werror`, dual Win64/SysV ABI, 100k fuzz + libFuzzer, ASan/UBSan, CBMC |
+| **4. ISO C++20** | `native/cpp/schur_tensor_cpp20.cpp` | Exact algebraic | `-std=c++20 -Wall -Wextra -Werror` |
+| **5. Safe Rust** | `native/rust/src/main.rs` | Exact algebraic | `#![forbid(unsafe_code)]`, zero crates, `cargo test`, `clippy -D warnings` |
+| **6. Zig 0.17.0** | `native/zig/schur_verifier.zig` | Exact algebraic | `zig test`, `-O ReleaseSafe` |
+| **Aux-1: QGTL + QRNG** | `native/c/tsotchke_quantum_bridge.c` (`third_party/qgtl`, `third_party/quantum_rng`) | `numerical_approximation` | Fubini-Study / Berry analytic err `1.11e-16`; 10,000 QRNG trials `0` failures |
+| **Aux-2: Moonlab 1.2.1 WASM** | `scripts/run_moonlab_e6.mjs` (`third_party/moonlab/moonlab.wasm`) | `numerical_approximation` | 9-gate & 8-gate 3-qubit $E_6$ circuits; Pauli conjugation err `2.22e-16` |
+| **Aux-3: Eshkol / R7RS AD** | `eshkol/clifford_ceiling_ad.esk`, `eshkol/run_eshkol_ad.mjs` | `numerical_approximation` | Dual-number AD $\partial_\theta g_{11}(1.15)$ err `8.88e-16` |
+
+---
+
+## Quickstart
+
+Clone and verify everything from a clean checkout:
+
+```bash
+git clone https://github.com/0thernes/schur-clifford-frontier.git
+cd schur-clifford-frontier
+
+# 1. Python environment & full test suite
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
+pip install -r requirements.lock.txt
+pip install --no-deps -e .
+pytest -v
+
+# 2. Zero-Mathlib Lean 4.35.0 proofs + 30-target axiom audit + fresh leanchecker
+cd lean
+lake build
+lake build PalomarChallenge
+lake env lean VerifyAxioms.lean
+lake env leanchecker --fresh PalomarSolution
+cd ..
+python scripts/check_readme_axioms.py
+```
+
+## Usage Examples
+
+Run the standalone canonical vs. naive oracle digest verification:
+
+```bash
+python examples/quickstart.py
+```
+
+Run native exact verifiers and auxiliary numerical companions:
+
+```bash
+# ISO C11 + x86-64 NASM kernel & 100k fuzz harness
+cd native/c && make test && cd ../..
+
+# Safe Rust (#![forbid(unsafe_code)])
+cd native/rust && cargo test && cargo run --release -- --json && cd ../..
+
+# Zig 0.17.0
+cd native/zig && zig test schur_verifier.zig && zig run -O ReleaseSafe schur_verifier.zig -- --json && cd ../..
+
+# Auxiliary numerical companions (quarantined numerical_approximation)
+node scripts/run_moonlab_e6.mjs
+node eshkol/run_eshkol_ad.mjs
+```
+
+Or use one-word `just` commands (`just reproduce`, `just test`, `just lint`, `just lean`, `just native`, `just paper`, `just timestamps`). Full step-by-step instructions are in [`REPLICATION.md`](REPLICATION.md).
+
+---
+
+## Epistemic Boundaries & Maintenance Status
+
+- **Status:** Active (`v1.0.0`, archival research release).
+- **Open Problems Preserved Honestly:** Wang & Zhang Conjecture 2 ($\mathcal{C}_k(4) \subseteq \mathsf{GSC}(4)$) remains **OPEN**; **`0 / 1,900`** cross-archive Mega-Atlas grand open problems are claimed retired.
+- **Full Governance & Audit Trail:** [`CLAIMS.md`](CLAIMS.md) · [`LIMITATIONS.md`](LIMITATIONS.md) · [`docs/statement-fidelity.md`](docs/statement-fidelity.md) · [`docs/verification.md`](docs/verification.md) · [`docs/threat-model.md`](docs/threat-model.md) · [`docs/reviews/red-team-review.md`](docs/reviews/red-team-review.md) · [`HARDENING_LOG.md`](HARDENING_LOG.md) · [`CITATION.cff`](CITATION.cff).
+
+
+================================================================================
+FILE: AGENTS.md
+================================================================================
+
+# AGENTS.md — Canonical Agent Instructions for `schur-clifford-frontier`
+
+This file is the single canonical entry point for all AI coding agents (`CLAUDE.md`, `GEMINI.md`, and `.cursor/rules/build-standard.mdc` defer here).
+
+## Project Identity & Epistemic Rules
+
+- **Project:** `schur-clifford-frontier` (v1.0.0)
+- **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID `0009-0006-8168-9648`, `0_0@0thernes.art`)
+- **Affiliation Rule:** Always use `Independent Researcher, Spokane, WA, USA`. Never write an LLC or institutional affiliation.
+- **Dual License:** `Apache-2.0` (`LICENSE`) for code/Lean/native/CI; `CC-BY-4.0` (`LICENSE-DOCS`) for manuscript/docs/figures/site (`REUSE.toml`).
+- **Epistemic Integrity:** Never blur verification tiers:
+  1. **Kernel-checked Lean 4 theorems** (`lean/SchurClifford/*.lean`, zero Mathlib, zero `sorry`/`admit`/`native_decide`, standard axioms only).
+  2. **Six-way exact algebraic certificates** (Python, Naive Oracle, C11+x86-64 NASM, C++20, safe Rust `#![forbid(unsafe_code)]`, Zig 0.17) sharing SHA-256 `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439`.
+  3. **Numerical approximations** (`tsotchke_quantum_bridge.c` QGTL/QRNG, `scripts/run_moonlab_e6.mjs` Moonlab WASM, `eshkol/clifford_ceiling_ad.esk` Eshkol/R7RS AD) — explicitly tagged `"epistemic_tier": "numerical_approximation"`.
+  4. **Open problems** — Wang & Zhang Conjecture 2 (`C_k(4) <= GSC(4)`) remains OPEN; `0 / 1,900` Mega-Atlas grand open problems are claimed retired.
+
+## Repository Layout
+
+- `lean/`: Zero-Mathlib Lean 4.35.0 suite (`Core`, `Pillar1HGP`..`Pillar5Galois`, `NonVacuity`, `AdversarialTests`, `Challenge`/`Solution`, `PalomarChallenge`/`PalomarSolution`, `VerifyAxioms.lean`, `comparator.json`).
+- `src/schur_clifford/`: Canonical Python exact engine (`engine.py`).
+- `reference/`: Independent brute-force naive oracle (`oracle.py`).
+- `native/`: Exact zero-float engines in ISO C11 + dual-ABI x86-64 NASM (`c/`, `asm/`), ISO C++20 (`cpp/`), safe Rust (`rust/`), Zig 0.17 (`zig/`), plus `cbmc_harness.c` and `fuzz_schur.c` (with optional libFuzzer entry point).
+- `third_party/`: Vendored `tsotchke/quantum_geometric_tensor`, `tsotchke/quantum_rng`, and `tsotchke/moonlab` WASM (attributed in `THIRD_PARTY_NOTICES.md`).
+- `eshkol/`: Eshkol/R7RS Scheme dual-number AD (`clifford_ceiling_ad.esk`, `run_eshkol_ad.mjs`).
+- `spec/`: TLA+ state-machine specification (`SchurCliffordStateMachine.tla`).
+- `paper/` & `dist/`: AMS-LaTeX manuscript, live-verified `references.bib`, vector PDF figures, compiled PDF, and clean-room `arxiv_submission.tar.gz`.
+- `site/`: Static WCAG 2.2 AA observatory & searchable SVG Lean Blueprint.
+- `scripts/`, `tests/`, `data/`, `results/`, `docs/`, `examples/`.
+
+## Workflow Rules
+
+- Commit and push directly to `main`. Do not create feature branches, PRs, PR templates, commit/tag signing configs, git hooks, branch protection, Dependabot/Renovate configs, or Copilot instructions.
+- Single version source: `VERSION` (`1.0.0`), synchronized with `pyproject.toml`, `CITATION.cff`, `native/rust/Cargo.toml`, and `CHANGELOG.md`.
+- Every hardening finding must be classified into the 10-class taxonomy (`bug`, `error`, `issue`, `problem`, `concern`, `dilemma`, `conflict`, `gap`, `hole`, `blindspot`) and logged in `HARDENING_LOG.md`.
+- After editing Lean theorems, always regenerate `results/lean_axioms.txt` and sync the verbatim block in `README.md`, verified by `python scripts/check_readme_axioms.py`.
+
+## Core Commands
+
+```bash
+just test          # pytest -v (unit, negative, regression, Hypothesis, differential, mutation)
+just lint          # ruff + mypy
+just lean          # lake build + PalomarChallenge + VerifyAxioms + leanchecker --fresh
+just native        # C11+NASM, C++20, safe Rust, Zig, Moonlab WASM, Eshkol AD
+just paper         # Tectonic AMS-LaTeX compile
+just reproduce     # Full clean-clone reproduction
+```
+
+
+================================================================================
+FILE: CLAIMS.md
+================================================================================
+
+# Claims Ledger (`CLAIMS.md`)
+
+Every mathematical and computational claim in `schur-clifford-frontier` is listed below with its exact verification artifact, epistemic tier, and explicit **what would prove us wrong** falsification criterion (Build Standard v1.2.0 `B04`, `B42`).
+
+## Epistemic Tier Definitions
+
+- **Kernel-checked:** Machine-checked by the Lean 4.35.0 kernel (zero Mathlib, zero `sorry`/`admit`/`native_decide`, standard axioms only) and audited by six independent Lean kernels (`lean`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`) via `lake comparator --config comparator.json --paranoid`.
+- **Exact computational certificate:** Computed with zero floating-point arithmetic across six independent implementations (Python, independent naive oracle, ISO C11 + x86-64 NASM, ISO C++20, safe Rust `#![forbid(unsafe_code)]`, Zig 0.17) sharing the identical canonical SHA-256 digest `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439`.
+- **Numerical approximation (`numerical_approximation`):** Float64 diagnostics via vendored QGTL, Quantum RNG, Moonlab 1.2.1 WASM, and Eshkol/R7RS dual-number AD; never imported into any proof.
+- **Open problem:** Explicitly unproved frontier question.
+
+## Falsifiable Claims Table
+
+| Claim ID | Statement Summary | Primary Verification Artifact | Epistemic Tier | What Would Prove Us Wrong (Falsification Criterion) |
+| --- | --- | --- | --- | --- |
+| `T1a`–`T1b` | Universal HGP Schur saturation ($D * D = F^{n_1 n_2 + r_1 r_2}$) over any field $F$ under hypotheses (i)–(iii). | `lean/SchurClifford/Pillar1HGP.lean` (`t1a_hgp_block1_saturation`, `t1b_hgp_full_saturation`) | Kernel-checked | Exhibiting any field $F$ and matrices $(H_1, H_2)$ satisfying (i)–(iii) whose $Z$-dual $D$ has $\dim(D * D) < n_1 n_2 + r_1 r_2$, or exhibiting a custom axiom / `sorry` / type-mismatch in `PalomarChallenge.lean`. |
+| `T1c`–`T1d` | $\mathrm{HGP}[[13,1,3]]_5$ is Schur-saturated ($\dim(D * D)=13$); dropping any single hypothesis of `T1b` breaks saturation; LP/BB codes over $\mathbb{F}_5$ saturate (`12/12`, `15/15`, `26/26`). | `lean/SchurClifford/Pillar1HGP.lean`, `AdversarialTests.lean`, 6 exact engines | Kernel-checked + Exact certificate | Showing $\dim(D * D) < 13$ for $\mathrm{HGP}[[13,1,3]]_5$, or showing one of `H_zcol`/`H_dup`/`H_id2` still achieves full saturation. |
+| `T2a`–`T2b` | Any $\alpha \in A_d(C_X,D)$ induces a strictly CSS-preserving power phase $F_\alpha^{(d)}$ over any commutative ring $R$; $6 F_\alpha^{(3)}(r) \ne 0$ certifies $\neg\mathrm{IsDegLe2}(F_\alpha^{(3)}|_D)$. | `lean/SchurClifford/Pillar2Defect.lean` (`t2a_schur_defect_auto_css`, `t2b_cubic_defect_non_clifford`) | Kernel-checked | Exhibiting $r \in D, c \in C_X$ with $F_\alpha^{(d)}(r+c) \ne F_\alpha^{(d)}(r)$ for $\alpha \in A_d$, or a degree-$\le 2$ decomposition when $6 F_\alpha^{(3)}(r) \ne 0$. |
+| `T2c` | Positive defect $\kappa_3 > 0$ can be logically trivial ($[[4,1,2]]_5$: $\kappa_3=2, \dim Q_3=0$) or genuinely non-Clifford ($\mathrm{RS}[[10,1,3]]_{11}$: $\kappa_3=4, \dim Q_3=1$). | `lean/SchurClifford/Pillar2Defect.lean` (`t2c_defect_separation`), 6 exact engines | Kernel-checked + Exact certificate | Exhibiting a nonzero cubic phase in $A_3$ on $[[4,1,2]]_5$ or a CSS violation of $\alpha_i=(i+1)^4$ on $\mathrm{RS}[[10,1,3]]_{11}$. |
+| `T3a` | Over $\mathbb{F}_8$, full support of $C_X$ plus Frobenius saturation $D * D^{(2)} = \mathbb{F}_8^n$ forces every strictly CSS-preserving local phase to have $\alpha_{j,7}=0$ and degree $\le 2$. | `lean/SchurClifford/Pillar3PrimePower.lean` (`t3a_gf8_frobenius_ceiling`) | Kernel-checked | Exhibiting a strictly CSS-preserving local phase on a Frobenius-saturated $\mathbb{F}_8$ code with nonzero $x^7$ coefficient or nonzero $\Delta^3$. |
+| `T3b` | **Refutation \#1:** Explicit $[[12,4,2]]_8$ code has $\dim(D*D)=12$ (classically saturated) yet $\dim(D*D^{(2)})=11$, and $F(x)=\sum x_i^7$ has 0 violations across all $262{,}144$ transitions with $\Delta^3 F \ne 0$. | `lean/SchurClifford/Pillar3PrimePower.lean` (`t3b_gf8_refutation1`), 6 exact engines, NASM kernel | Kernel-checked + Exact certificate | Finding a single $(r,c) \in D \times C_X$ with $F(r+c) \ne F(r)$, or showing $\dim(D*D) < 12$, or showing $\Delta^3 F = 0$ identically on $D$. |
+| `T3c`–`T3d` | Reverse $\mathbb{F}_8$ separation ($\mathrm{cyc}_7$: classical $5$, Frobenius $7$); universal $\mathbb{F}_9$ disjunction ceiling $(D*D=\mathbb{F}_9^n) \lor (D*D^{(3)}=\mathbb{F}_9^n)$ plus two-way $\mathbb{F}_9$ witnesses $(6,5)$ and $(5,8)$. | `lean/SchurClifford/Pillar3PrimePower.lean` (`t3c_gf8_reverse_sep`, `t3d_gf9_disjunction_ceiling`), 6 exact engines | Kernel-checked + Exact certificate | Exhibiting an $\mathbb{F}_9$ code satisfying either disjunct with a strictly CSS-preserving local non-Clifford phase, or falsifying any witness rank. |
+| `T4a`–`T4b` | Universal 2-local level-3 ($Q_{\mathrm{unif}}\langle\chi,x\rangle$) and level-4 ($Q_{\mathrm{unif}}^2$) escape whenever $Q_{\mathrm{unif}}$ is strictly CSS-preserving; complete 56/56 mode escape on $Q_3^* = [[64,56,3]]_5$. | `lean/SchurClifford/Pillar4TwoLocal.lean` (`t4a_*`, `t4b_*`), 6 exact engines | Kernel-checked + Exact certificate | Exhibiting any logical mode $\gamma \in \mathbb{Z}_4^3 \setminus (A \cup -A)$ where $F_{\chi_{-\gamma}}$ violates strict CSS preservation or collapses to $\Delta^3 = 0$. |
+| `T4c`–`T4d` | Universal 3-copy CCZ no-go + 1-local quadratic dim $1$ on $Q_3^*$; complete 2-local homogeneous cubic rigidity ($\dim Q_3^{(2)}=0$) on $\mathrm{HGP}[[13,1,3]]_5$. | `lean/SchurClifford/Pillar4TwoLocal.lean` (`t4c_*`, `t4d_hgp13_2local_rigidity`), 6 exact engines | Kernel-checked + Exact certificate | Exhibiting a non-constant 1-local quadratic phase on $Q_3^*$, a nonzero 3-copy CCZ weight on a Schur-saturated code, or a non-vanishing strictly CSS-preserving 2-local homogeneous cubic on $\mathrm{HGP}[[13,1,3]]_5$. |
+| `T5a`–`T5b` | All $32{,}768$ four-qubit cocycles partition into exactly 21 $\mathrm{AGL}(4,2)$-orbits (8 $q$-orbits); all 7 quartic orbits ($16{,}384$ cocycles) achieve full cocycle-derivative rank $14$. | `lean/SchurClifford/Pillar5Galois.lean` (`t5a_*`, `t5b_*`), 6 exact engines | Kernel-checked + Exact certificate | Exhibiting two distinct canonical representatives in the same $\mathrm{AGL}(4,2)$-orbit, a cocycle not reaching any of the 21 reps, or a quartic cocycle with derivative rank $< 14$. |
+| `T5c`–`T5d` | Universal codimension-1 rank-2 stabilizer hyperplane for arbitrary $n$; $E_6 = \langle A, B \rangle \le \mathrm{Sp}(6,\mathbb{F}_2)$ preserves $0/135$ Lagrangians via irreducibility of $z^6+z^3+1 \in \mathbb{F}_2[z]$. | `lean/SchurClifford/Pillar5Galois.lean` (`t5c_*`, `t5d_*`), 6 exact engines | Kernel-checked + Exact certificate | Exhibiting any nonzero proper subspace of $\mathbb{F}_2^6$ invariant under both $A$ and $B$, or a factorization of $z^6+z^3+1$ over $\mathbb{F}_2$. |
+| `Aux-1..3` | Continuous QGTL Fubini-Study / Berry curvature (`err <= 1.11e-16`), 10,000 QRNG trials (`0` failures), Moonlab WASM 3-qubit $E_6$ circuits (`err <= 5.33e-15`), Eshkol AD (`err 8.88e-16`). | `results/tsotchke_quantum_verification.json`, `results/moonlab_e6_verification.json`, `results/eshkol_ad_verification.json` | Numerical approximation | Discrepancy exceeding $10^{-12}$ against closed-form analytic formulas or Pauli conjugation tables. |
+| `OP-1` | Wang & Zhang Conjecture 2 ($\mathcal{C}_k(4) \subseteq \mathsf{GSC}(4)$ for $k \ge 5$) is **NOT** claimed solved. | `paper/main.tex` (Open Problem 7.1), `LIMITATIONS.md` | Open problem | N/A — explicitly recorded as open; claiming closure without proving the remaining 14 non-quartic orbits would falsify our epistemic ledger. |
+
+
+================================================================================
+FILE: LIMITATIONS.md
+================================================================================
+
+# Limitations, Threats to Validity, and Real-vs-Metaphor Disclosures
+
+This document records explicit boundaries of `schur-clifford-frontier` (Build Standard v1.2.0 `B41` and Playbook v1.3).
+
+## 1. Review and Publication Status
+
+- This repository accompanies an **independent research preprint** by Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID `0009-0006-8168-9648`).
+- It has **not** undergone external journal peer review. No DOI or journal acceptance is claimed unless independently minted and added via `ERRATA.md` / `CHANGELOG.md`.
+
+## 2. Explicit Scope Boundaries & Open Problems
+
+1. **Wang & Zhang Conjecture 2 Remains Open:** Pillar V (`T5a`–`T5b`) reduces all $32{,}768$ four-qubit Galois cocycles to exactly 21 $\mathrm{AGL}(4,2)$-orbits and proves universal full derivative rank 14 on all 7 quartic orbits ($16{,}384$ cocycles). It does **not** prove or disprove $\mathcal{C}_k(4) \subseteq \mathsf{GSC}(4)$ for all $k \ge 5$, because low-degree and cubic cocycles with non-Clifford target corrections $U Z^c U^\dagger \notin \mathcal{C}_2(4)$ remain open.
+2. **Mega-Atlas Grand Open Problems:** This work retires **0 of the 1,900** canonical grand open problems in the cross-archive Mega-Atlas (see `docs/mega-atlas-cross-reference.md`). All formal resolutions address the 2026 arXiv frontier problems of Guzmán-Vega et al. (`arXiv:2611.31953v1`), Wang & Zhang (`arXiv:2610.06402v1`), and de Silva & Lautsch (`arXiv:2609.11903v1`).
+3. **Physical Fault-Tolerance Caveat for Pillar IV (Two-Local Gates):** The 2-local cubic ($F_\chi = Q_{\mathrm{unif}}\langle \chi, x\rangle$) and quartic ($Q_{\mathrm{unif}}^2$) escape gates strictly preserve the CSS codespace and achieve 56/56 individual mode addressability on $Q_3^* = [[64,56,3]]_5$, but because they couple pairs of physical qudits within a single code block, they are **not** single-site transversal. Achieving circuit-level fault tolerance requires flag gadgets, code switching, or multi-block folding beyond the algebraic scope of Pillar IV.
+4. **General Prime Powers $\mathbb{F}_{p^r}$ ($r \ge 3, p \ge 3$):** Pillar III completely settles $\mathbb{F}_8$ ($2^3$) and $\mathbb{F}_9$ ($3^2$). Characterizing the minimal Frobenius-saturation ideal for arbitrary prime powers $p^r$ ($r \ge 3, p \ge 3$) is left for future work.
+5. **Bounded Model Checking & TLA+ Scope:** `native/c/cbmc_harness.c` and `spec/SchurCliffordStateMachine.tla` provide bounded C safety assertions and high-level state-machine modeling; mathematical soundness rests on the zero-Mathlib Lean 4.35.0 kernel proofs and six-kernel Palomar Comparator, not on bounded checks alone.
+
+## 3. Real vs. Metaphor (No Anthropomorphic or Inflated Language)
+
+| Term Used | Literal Technical Meaning in This Repository | What It Does **Not** Mean |
+| --- | --- | --- |
+| **Clifford ceiling** | Vanishing of all strictly CSS-preserving 1-local diagonal phases of additive degree $\ge 3$ (`IsDegLe2`). | Does not imply impossibility of fault-tolerant universal computation via magic-state distillation, code switching, or non-1-local gates. |
+| **Escape / Breach** | Explicit algebraic construction of a strictly CSS-preserving gate with $\Delta^3 \ne 0$ (or $\Delta^4 \ne 0$) once a hypothesis of the 1-local prime-field theorem (prime field or 1-locality) is relaxed. | Does not contradict Guzmán-Vega et al.'s theorem inside its stated hypotheses. |
+| **Six-kernel verification** | Running `lake comparator --paranoid` invoking six independent Lean type-checkers (`lean`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`) against `PalomarChallenge.lean` and `PalomarSolution.lean`. | Does not validate external prose unless cross-checked against `docs/statement-fidelity.md`. |
+| **Quantum RNG (`third_party/quantum_rng`)** | Deterministic ChaCha20/seeded stress-test API compiled from vendored `tsotchke/quantum_rng` in offline CI (`epistemic_tier: numerical_approximation`). | Does **not** draw live hardware quantum entropy during deterministic CI runs, and plays zero role in any Lean proof. |
+| **Numerical companions (QGTL / Moonlab / Eshkol)** | IEEE-754 float64 checks verifying continuous Fubini-Study / Berry curvature, 3-qubit state-vector $E_6$ Pauli conjugation, and forward-mode dual-number AD to $\sim 10^{-15}$. | Strictly quarantined as `numerical_approximation`; never used as axioms or proof steps. |
+
+## 4. AI-Assistance Disclosure
+
+This project was developed under human direction (Alexander Stephen Donahue) with substantial AI assistance (Google Gemini / Antigravity) across theorem discovery, zero-Mathlib Lean 4 formalization, multi-language implementation, forensic hardening, and manuscript preparation. Every mathematical proof is machine-checked from first principles by the Lean 4.35.0 kernel and six independent kernels without relying on AI trust.
+
+
+================================================================================
+FILE: REPLICATION.md
+================================================================================
+
+# Replication Protocol (`REPLICATION.md`)
+
+This protocol enables any independent researcher or auditor to reproduce every theorem, exact algebraic digest, auxiliary numerical check, vector figure, interactive Lean Blueprint, and compiled PDF from a clean clone (Build Standard v1.2.0 `B01`, `B43`, `B44`).
+
+## Prerequisites
+
+- **Git** and **Python 3.11+** (tested on Python 3.13.x)
+- **Lean 4.35.0** via `elan` (`lean/lean-toolchain` pins `leanprover/lean4:v4.35.0`)
+- **Native toolchains (for 6-way exact verification):** `gcc` (C11) + `g++` (C++20) + `nasm` (x86-64), Rust (`cargo` stable), Zig (`0.17.x`), Node.js (`20+`)
+- **Manuscript compiler:** `tectonic` (v0.15+)
+
+## Step-by-Step Clean-Clone Replication
+
+### 1. Clone and Install Python Environment
+```bash
+git clone https://github.com/0thernes/schur-clifford-frontier.git
+cd schur-clifford-frontier
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
+pip install -r requirements.lock.txt
+pip install --no-deps -e .
+```
+
+### 2. Verify Zero-Mathlib Lean 4.35.0 Proofs & Axioms (5-Second Check)
+```bash
+cd lean
+lake build
+lake build PalomarChallenge
+lake env lean VerifyAxioms.lean > ../results/lean_axioms_local.txt
+lake env leanchecker --fresh PalomarSolution
+cd ..
+python scripts/check_readme_axioms.py
+```
+Expected result: zero errors, zero `sorryAx`, zero `Lean.ofReduceBool`, all 30 targets within `[propext, Classical.choice, Quot.sound]`, and byte-for-byte match against `README.md`.
+
+### 3. Verify 6-Engine Bit-for-Bit Canonical SHA-256 Digest
+```bash
+python scripts/generate_data.py
+cd native/c && make test && cd ../..
+g++ -std=c++20 -O2 -Wall -Wextra -Werror native/cpp/schur_tensor_cpp20.cpp -o /tmp/schur_cpp20 && /tmp/schur_cpp20 --json
+cd native/rust && cargo test && cargo clippy --all-targets -- -D warnings && cargo run --release -- --json && cd ../..
+cd native/zig && zig test schur_verifier.zig && zig run -O ReleaseSafe schur_verifier.zig -- --json && cd ../..
+```
+Every one of the 6 independent engines (Python, Naive Oracle, C11+x86-64 NASM, C++20, safe Rust, Zig) must emit the exact SHA-256 digest:
+```text
+ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439
+```
+
+### 4. Verify Auxiliary Numerical Companions (`numerical_approximation`)
+```bash
+cd native/c && make tsotchke_quantum_bridge && ./tsotchke_quantum_bridge && cd ../..
+node scripts/run_moonlab_e6.mjs
+node eshkol/run_eshkol_ad.mjs
+```
+
+### 5. Run Full Test Suite, Static Analysis & Clean-Room Manuscript Build
+```bash
+pytest -v
+ruff check src reference scripts tests
+mypy --explicit-package-bases src reference scripts tests
+python scripts/generate_figures.py
+python scripts/build_blueprint.py
+cd paper && tectonic -X compile main.tex --outdir build && cd ..
+```
+
+### 6. Verify Cryptographic Manifests & Timestamps
+```bash
+python scripts/stamp_timestamps.py --verify --negative-test
+```
+
+## Replication Log
+
+| Date | Replicator | Platform & Toolchains | Lean 6-Kernel / Local Check | Canonical 6-Engine SHA-256 | Result |
+| --- | --- | --- | --- | --- | --- |
+| 2026-11-26 | Alexander Stephen Donahue (author clean-room check) | Windows 11 x64, Lean 4.35.0, GCC/NASM, Rust, Zig 0.17.0, Node 22, Python 3.13, Tectonic | `lake build` + `VerifyAxioms.lean` + `leanchecker --fresh` (0 warnings, standard axioms only) | `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439` (6/6 identical) | PASS |
+| 2026-11-27 | GitHub Actions Clean-Room CI (`ubuntu-latest`, `windows-latest`, `macos-latest`) | Independent GitHub-hosted runners + 6-kernel `lake comparator --paranoid` + ASan/UBSan + clean-room `arxiv_submission.tar.gz` | All 6 independent kernels pass + live `sorry` tamper test rejected | `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439` (cross-OS identical) | Pending live CI verification |
+
+Independent external replications are warmly welcomed — open an Issue with your OS, toolchain versions, and observed digest to be added to this log.
+
+
+================================================================================
+FILE: formalization.yaml
+================================================================================
+
+# SPDX-License-Identifier: CC-BY-4.0
+# Palomar-compatible formalization metadata & epistemic disclosure
+# Honest AI/human provenance record (NOT a claim of Palomar registration or external peer review)
+title: "Breaking and Mapping the Clifford Ceiling: Universal HGP Schur Saturation, Frobenius Obstructions over Prime-Power Fields, Two-Local Escape, and the Exact 21-Orbit AGL(4,2) Reduction"
+repository: "https://github.com/0thernes/schur-clifford-frontier"
+version: "1.0.0"
+date: "2026-11-26"
+rfc3161_timestamp: "MANIFEST.sha256.tsr"
+opentimestamps_proof: "MANIFEST.sha256.ots"
+license:
+  code: "Apache-2.0"
+  documentation_and_papers: "CC-BY-4.0"
+authors:
+  - name: "Alexander Stephen Donahue"
+    orcid: "0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    credit_roles:
+      - "Conceptualization"
+      - "Methodology"
+      - "Project administration"
+      - "Resources"
+      - "Supervision"
+      - "Validation"
+lean_toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependencies: none
+lake_package_dir: "lean"
+libraries:
+  - name: "SchurClifford"
+    summary: "Zero-Mathlib Lean 4.35.0 formalization (module-header Palomar specification across all files) proving 20 headline theorems across five linked pillars resolving open problems from Guzmán-Vega et al. (arXiv:2611.31953v1, Nov 2026) and advancing Wang & Zhang (arXiv:2610.06402v1, Oct 2026) and de Silva & Lautsch (arXiv:2609.11903v1, Sep 2026), together with 5 explicit non-vacuity witnesses and 5 adversarial sharpness/counterexample refutations (30 audited targets total)."
+challenge_module: "PalomarChallenge"
+solution_module: "PalomarSolution"
+comparator_config: "lean/comparator.json"
+axiom_audit_file: "lean/VerifyAxioms.lean"
+permitted_axioms:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+kernels_configured:
+  - "Lean 4.35.0 official C++ kernel"
+  - "leanchecker-paranoid (v4.35.0)"
+  - "lean4lean (v4.35.0)"
+  - "nanoda (0.4.19)"
+  - "con-leche (v4.35.0)"
+  - "con-ron (v4.35.0)"
+automation:
+  origin: "AI-assisted mathematical derivation, zero-Mathlib Lean 4.35.0 formalization, six-language independent exact verification, and manuscript drafting under human direction"
+  models_used:
+    - "Google Gemini / Antigravity: algebraic proof discovery, Lean 4.35.0 formalization, multi-language exact verification engines (C11+x86-64 NASM, C++20, safe Rust, Zig 0.17, Python, Naive Oracle), Tsotchke QGTL/QRNG/Moonlab/Eshkol numerical diagnostics, and Build Standard v1.2.0 / Playbook v1.3 hardening"
+  human_line_by_line_review_recorded: false
+  statement_fidelity_table: "docs/statement-fidelity.md"
+review_status: "Research preprint; NOT externally peer reviewed; NOT yet submitted to arXiv, Zenodo, or the Palomar Registry."
+limitations: "See LIMITATIONS.md and CLAIMS.md. In particular, Pillar V proves the exact 21-orbit AGL(4,2) collapse, universal quartic full-rank-14 theorem, universal rank-2 stabilizer hyperplane theorem, and independent E6 Sp(6,F2) irreducibility certificate, while Conjecture 2 of Wang & Zhang (whether every 4-qubit Clifford-hierarchy gate is generalized semi-Clifford) remains OPEN. Continuous QGTL/Moonlab/Eshkol checks are float64 numerical approximations and are strictly separated from kernel-checked theorems."
+
+
+================================================================================
+FILE: docs/architecture.md
+================================================================================
+
+# System & Proof Architecture (`docs/architecture.md`)
+
+`schur-clifford-frontier` combines a **zero-Mathlib Lean 4.35.0 formal proof library** with a **six-language exact verification harness**, **bounded/state-machine formal checks**, **quarantined numerical companions**, and an **AMS-LaTeX manuscript + interactive Lean Blueprint site**.
+
+## 1. Layered Verification Architecture
+
+```
++-------------------------------------------------------------------------+
+| Tier 1: Machine-Checked Proofs (Zero-Mathlib Lean 4.35.0, module mode)  |
+|  Core -> Pillar1HGP, Pillar2Defect, Pillar3PrimePower,                  |
+|          Pillar4TwoLocal, Pillar5Galois                                 |
+|  NonVacuity (5 witnesses) | AdversarialTests (5 sharpness refutations)  |
+|  PalomarChallenge <-> PalomarSolution -> 6-Kernel Comparator (CI)       |
++-------------------------------------------------------------------------+
+                                   |
+                                   v
++-------------------------------------------------------------------------+
+| Tier 2: Six Independent Exact Zero-Float Implementations                |
+|  1. Python (src/schur_clifford/engine.py)                               |
+|  2. Brute-Force Naive Oracle (reference/oracle.py)                      |
+|  3. ISO C11 + Dual-ABI x86-64 NASM (native/c/, native/asm/)             |
+|  4. ISO C++20 (native/cpp/schur_tensor_cpp20.cpp)                       |
+|  5. Safe Rust #![forbid(unsafe_code)] (native/rust/src/main.rs)         |
+|  6. Zig 0.17.0 (native/zig/schur_verifier.zig)                          |
+|  ==> Identical Canonical JSON SHA-256: ba16da522768c0c2...acb6c8439     |
++-------------------------------------------------------------------------+
+                                   |
+                                   v
++-------------------------------------------------------------------------+
+| Tier 3: Auxiliary Numerical Companions (numerical_approximation ONLY)   |
+|  - QGTL (vendored commit 770994aa) + QRNG (10,000 deterministic trials) |
+|  - Moonlab 1.2.1 WASM 3-qubit E6 Clifford state-vector simulator        |
+|  - Eshkol / R7RS Scheme forward-mode dual-number AD                     |
+|  Strictly quarantined: zero inputs to Lean proofs or exact digests.     |
++-------------------------------------------------------------------------+
+                                   |
+                                   v
++-------------------------------------------------------------------------+
+| Tier 4: Publication, Blueprint & Provenance                             |
+|  - AMS-LaTeX manuscript (paper/main.tex -> dist/*.pdf & arxiv tarball)  |
+|  - Static WCAG 2.2 AA Observatory + SVG Lean Blueprint (site/)          |
+|  - LF-normalized SHA-256 manifests + RFC 3161 (.tsr) + Bitcoin (.ots)   |
++-------------------------------------------------------------------------+
+```
+
+## 2. Module Dependency Graph (`lean/SchurClifford/`)
+
+- `Core.lean`: Zero-Mathlib commutative ring (`CRing`), field (`CField`), Schur product, strict CSS preservation (`IsStrictlyCSS`), discrete finite differences (`diff3`, `diff4`), `IsDegLe2` / `IsDegLe3` obstruction theorems, and binary-tree / divide-and-conquer `checkPow2` / `countPow2` soundness lemmas.
+- `Pillar1HGP.lean`: Universal HGP saturation (`t1a`, `t1b`), concrete $\mathrm{HGP}[[13,1,3]]_5$ (`t1c`), and 3 sharp hypothesis-drop counterexamples (`t1d`).
+- `Pillar2Defect.lean`: Universal Schur-defect auto-CSS (`t2a`), cubic non-Clifford criterion (`t2b`), and $[[4,1,2]]_5$ vs. $\mathrm{RS}[[10,1,3]]_{11}$ separation (`t2c`).
+- `Pillar3PrimePower.lean`: Exact $\mathbb{F}_8$ and $\mathbb{F}_9$ finite fields, universal $\mathbb{F}_8$ Frobenius ceiling (`t3a`), Refutation \#1 $[[12,4,2]]_8$ (`t3b`), reverse $\mathbb{F}_8$ separation (`t3c`), and universal $\mathbb{F}_9$ disjunction ceiling with two-way witnesses (`t3d`).
+- `Pillar4TwoLocal.lean`: Universal 2-local level-3 (`t4a`) and level-4 (`t4b`) escape, exhaustive 56/56 addressable mode escape on $Q_3^* = [[64,56,3]]_5$, 3-copy CCZ & 1-local addressability no-go (`t4c`), and 29-term dual tensor rigidity certificate on $\mathrm{HGP}[[13,1,3]]_5$ (`t4d`).
+- `Pillar5Galois.lean`: Exact 21-orbit $\mathrm{AGL}(4,2)$ collapse of all 32,768 cocycles (`t5a`), universal quartic full-rank-14 (`t5b`), universal arbitrary-$n$ rank-2 stabilizer hyperplane (`t5c`), and $E_6 \le \mathrm{Sp}(6,\mathbb{F}_2)$ irreducibility via $z^6+z^3+1$ (`t5d`).
+- `NonVacuity.lean` & `AdversarialTests.lean`: Explicit witness habitation and hypothesis-drop refutations.
+- `PalomarChallenge.lean` & `PalomarSolution.lean`: Frozen public interface for six-kernel `lake comparator --config comparator.json --paranoid`.
+
+## 3. Data & Artifact Flow
+
+1. `scripts/generate_data.py` runs the Python engine and naive oracle, writes `data/canonical_certificates.json` and `results/canonical_digest.json`, and checks SHA-256 parity.
+2. Each native engine emits the exact same canonical JSON schema; `results/cross_language_verification.json` records all 6 SHA-256 hashes.
+3. `scripts/generate_figures.py` renders 4 vector PDF figures (`paper/figures/`) and PNG previews (`docs/media/`) strictly from verified JSON outputs (no hand-typed numbers).
+4. `scripts/build_blueprint.py` builds the WCAG 2.2 AA observatory (`site/index.html`) and interactive SVG Lean Blueprint (`site/blueprint/index.html`).
+5. `scripts/generate_manifests.py` and `scripts/stamp_timestamps.py` freeze LF-normalized SHA-256 digests and bind DigiCert RFC 3161 (`.tsr`) and 3-calendar Bitcoin OpenTimestamps (`.ots`) proofs.
+
+
+================================================================================
+FILE: docs/verification.md
+================================================================================
+
+# Verification Protocol (`docs/verification.md`)
+
+`schur-clifford-frontier` enforces multi-layered, zero-trust verification across formal logic, exact native computation, software assurance, and bibliographic integrity.
+
+## 1. Six-Kernel Lean 4.35.0 & Palomar Comparator
+
+- **Zero-Mathlib Footprint:** No external Lean packages or Mathlib imports (`lean/lakefile.toml` has zero dependencies). Every ring, field, CSS space, finite difference, and finite-field identity is defined from Lean core primitives.
+- **Zero Shortcuts:** Static and test assertions enforce zero `sorry`, zero `admit`, zero `native_decide`, zero `Lean.ofReduceBool`, zero `unsafe`, and zero custom `axiom` declarations.
+- **Axiom Audit:** `lean/VerifyAxioms.lean` runs `#print axioms` on all 30 targets (20 headline theorems, 5 non-vacuity witnesses, 5 adversarial refutations). Output is captured in `results/lean_axioms.txt` and embedded verbatim in `README.md` (checked byte-for-byte in CI by `scripts/check_readme_axioms.py`).
+- **Six Independent Kernels (CI):** GitHub Actions runs `lake comparator --config comparator.json --paranoid` inside `bubblewrap`, checking `PalomarChallenge.lean` against `PalomarSolution.lean` via:
+  1. `lean` (4.35.0)
+  2. `leanchecker-paranoid` (`--fresh`)
+  3. `lean4lean`
+  4. `nanoda`
+  5. `con-leche`
+  6. `con-ron`
+- **Live Tamper Rejection Test:** CI injects a temporary `sorry` into a copy of `PalomarSolution.lean` and asserts that `lake comparator` exits non-zero.
+
+## 2. Six-Language Exact Differential Verification
+
+All finite certificates are independently computed with exact integer/finite-field arithmetic by:
+1. Python (`src/schur_clifford/engine.py`)
+2. Independent brute-force naive oracle (`reference/oracle.py`)
+3. ISO C11 + dual-ABI Win64/SysV x86-64 NASM assembly (`native/c/clifford_ceiling_c11.c`, `native/asm/gf8_schur_kernel.asm`)
+4. ISO C++20 (`native/cpp/schur_tensor_cpp20.cpp`)
+5. Safe Rust with `#![forbid(unsafe_code)]` (`native/rust/src/main.rs`)
+6. Zig 0.17.0 (`native/zig/schur_verifier.zig`)
+
+Every implementation must match the golden SHA-256 digest:
+`ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439`.
+
+## 3. Property, Metamorphic, Mutation, Fuzz, Sanitizer & Bounded Checks
+
+- **Property & Metamorphic Testing (`B10`, `B14`):** `tests/test_all.py` uses `hypothesis` to verify algebraic ring/field identities, Schur-product commutativity/associativity, $\mathrm{AGL}(4,2)$ orbit invariance under random affine transformations, and symplectic form preservation.
+- **Mutation Testing (`B13`):** `tests/test_all.py` executes live semantic mutant checks (mutating a field polynomial bit, a Schur weight, and an $E_6$ column entry) and verifies that the exact verifier catches 100% of mutants.
+- **Fuzzing & Sanitizers (`B15`, `B16`):** `native/c/fuzz_schur.c` runs 100,000 deterministic iterations verifying $\mathbb{F}_8$/$\mathbb{F}_9$ Frobenius/distributivity laws, NASM assembly equivalence, and Boolean derivative linearity, plus an optional `LLVMFuzzerTestOneInput` (`libfuzzer`) entry point; CI runs under `-fsanitize=address,undefined`.
+- **Bounded Model Checking & TLA+ (`B23`, `B25`):** `native/c/cbmc_harness.c` verifies memory/overflow safety for bounded C algebraic loops with `cbmc`; `spec/SchurCliffordStateMachine.tla` models the verification state machine for `tlc`.
+- **Static Analysis & Strict Typing (`B17`, `B18`):** `ruff check`, `mypy --explicit-package-bases`, `gcc/g++ -Wall -Wextra -Werror`, and `cargo clippy --all-targets -- -D warnings`.
+
+## 4. Citation & Provenance Verification
+
+- `scripts/check_citations.py` queries Crossref and arXiv live for all 17 references in `paper/references.bib`, confirming 17/17 exist and 0 are retracted (`results/citation_audit.json`).
+- `scripts/generate_manifests.py` and `scripts/stamp_timestamps.py` verify LF-normalized SHA-256 manifests (`MANIFEST.sha256`, `data/MANIFEST.sha256`, `CHECKSUMS.sha256`) and DigiCert RFC 3161 (`.tsr`) + 3-calendar Bitcoin OpenTimestamps (`.ots`) proofs including a negative tamper test.
+
+
+================================================================================
+FILE: docs/statement-fidelity.md
+================================================================================
+
+# Statement Fidelity Audit (`docs/statement-fidelity.md`)
+
+Every headline theorem, non-vacuity witness, adversarial sharpness refutation, and open problem in `paper/main.tex` is mapped below to its exact Lean 4.35.0 constant in `lean/PalomarChallenge.lean`, `lean/PalomarSolution.lean`, and `lean/SchurClifford/`, ensuring zero prose-to-proof drift.
+
+## Headline Theorems (20 Targets)
+
+| Paper Ref | Claim ID | Palomar Public Constant (`SchurClifford.Palomar.*`) | Internal Proof Constant (`SchurClifford.*`) | Quantified Scope in Lean |
+| --- | --- | --- | --- | --- |
+| Thm 3.1 (Block 1) | `T1a` | `t1a_hgp_block1_saturation` | `Pillar1.t1a_hgp_block1_basis_saturation` | Arbitrary `CField F`, arbitrary `r1 n1 r2 n2 : Nat`, arbitrary `H1 H2` satisfying (i)–(ii) |
+| Thm 3.1 (Full) | `T1b` | `t1b_hgp_full_saturation` | `Pillar1.t1b_hgp_full_schur_saturation` | Arbitrary `CField F`, arbitrary `r1 n1 r2 n2 : Nat`, arbitrary `H1 H2` satisfying (i)–(iii) |
+| Thm 3.2 (Concrete) | `T1c` | `t1c_hgp_rep3_saturated` | `Pillar1.t1c_hgp_rep3_13_1_3_saturated` | Explicit `HGP(H_rep3, H_rep3) = [[13,1,3]]_5` over `Fin 5` |
+| Thm 3.2 (Sharpness) | `T1d` | `t1d_hgp_sharpness` | `Pillar1.t1d_hgp_sharpness_obstructions` | Explicit counterexample pairs dropping (i), (ii), or (iii) |
+| Thm 4.1(a) | `T2a` | `t2a_schur_defect_auto_css` | `Pillar2.t2a_schur_defect_auto_css_promotion` | Arbitrary `CRing R`, arbitrary `n d : Nat`, `1 <= d`, arbitrary `CX <= D`, any `alpha in A_d` |
+| Thm 4.1(b) | `T2b` | `t2b_cubic_defect_nonclifford` | `Pillar2.t2b_cubic_defect_logical_nonclifford` | Arbitrary `CRing R`, arbitrary `CX <= D`, `alpha in A_3`, `6 * F(r) != 0` |
+| Thm 4.2 | `T2c` | `t2c_defect_separation` | `Pillar2.t2c_defect_trivial_vs_nontrivial_separation` | `[[4,1,2]]_5` trivial (`kappa_3 = 2`, `F = 0` on `D`) vs. `RS[[10,1,3]]_11` (`kappa_3 = 4`, `F(x^2) = 10 != 0`) |
+| Thm 5.1 | `T3a` | `t3a_gf8_frobenius_ceiling` | `Pillar3.t3a_gf8_frobenius_schur_ceiling` | Arbitrary `n : Nat`, arbitrary subspaces `CX, D <= GF8^n` with full `CX` support and `D * D^(2) = GF8^n` |
+| Thm 5.2(a) | `T3b` | `t3b_gf8_refutation1` | `Pillar3.t3b_gf8_classical_saturated_nonclifford_refutation` | Explicit `[[12,4,2]]_8` code over `GF8`: classical saturated, Frobenius unsaturated, `x^7` strictly CSS & `Not (IsDegLe2)` |
+| Thm 5.2(b) | `T3c` | `t3c_gf8_reverse_sep` | `Pillar3.t3c_gf8_reverse_separation_cyc7` | Explicit cyclic length-7 code over `GF8`: classically unsaturated, Frobenius-saturated, Clifford-ceiled |
+| Thm 5.3 | `T3d` | `t3d_gf9_disjunction_ceiling` | `Pillar3.t3d_gf9_disjunction_ceiling_and_separation` | Arbitrary `n : Nat`, subspaces over `GF9` satisfying `(D*D=GF9^n) \/ (D*D^(3)=GF9^n)` + witnesses `(6,5)` & `(5,8)` |
+| Thm 6.1(a) | `T4a` | `t4a_universal_2local_escape` | `Pillar4.t4a_universal_2local_level3_escape_and_addressability` | Arbitrary `CRing R`, `CX, D` with `unifQuad` strictly CSS, any `chi in CX^perp` |
+| Thm 6.1(b) | `T4b` | `t4b_universal_level4_escape` | `Pillar4.t4b_universal_2local_level4_escape` | Arbitrary `CRing R`, `CX, D` with `unifQuad` strictly CSS, `24 * Q_unif(u)^2 != 0` |
+| Thm 6.2(a) | `T4a-Q3*` | `t4a_q3_star_56_modes_escape` | `Pillar4.t4a_q3_star_all_56_modes_escape` | Exhaustive kernel proof across all 56/56 logical modes on `Q3* = [[64,56,3]]_5` + level-4 `Q_unif^2` |
+| Thm 6.2(b) | `T4c` | `t4c_1local_and_3copy_nogo` | `Pillar4.t4c_1local_addressability_and_3copy_ccz_nogo` | Arbitrary `CField F` (3-copy CCZ no-go) + explicit `Q3*` 1-local quadratic constancy (`dim = 1`) |
+| Thm 6.2(c) | `T4d` | `t4d_hgp13_rigidity` | `Pillar4.t4d_hgp13_2local_cubic_rigidity` | Explicit `HGP[[13,1,3]]_5` over `Fin 5`: all 2-local homogeneous cubics vanish on `D` (29-term dual tensor cert) |
+| Thm 7.1(a) | `T5a` | `t5a_agl42_collapse_21` | `Pillar5.t5a_agl42_21_orbit_collapse` | All `32,768` pairs `(p, q mod RM(1,4))` under `AGL(4,2)`: 8 `q`-orbits, 21 `(p,q)`-orbits, invariant separation, sum = 32,768 |
+| Thm 7.1(b) | `T5b` | `t5b_quartic_full_rank_14` | `Pillar5.t5b_quartic_universal_full_rank_14` | All 7 quartic `AGL(4,2)` orbits (16,384 cocycles): 14x15 right-inverse certificates verified in kernel |
+| Thm 7.2(a) | `T5c` | `t5c_rank2_hyperplane` | `Pillar5.t5c_rank2_stabilizer_hyperplane` | Arbitrary `n : Nat`, arbitrary distinct `u1 != u2 : Fin n -> Bool`, linear hyperplane + involutive complement bijection |
+| Thm 7.2(b) | `T5d` | `t5d_e6_irreducibility` | `Pillar5.t5d_e6_sp6_f2_irreducibility` | Explicit `e6A`, `e6B in Sp(6, F2)`: `ord(B)=12`, `M^6+M^3+I=0`, `z^6+z^3+1` irreducible, NO proper nonzero invariant subspace |
+
+## Non-Vacuity & Adversarial Refutation Targets (10 Targets)
+
+- `SchurClifford.NonVacuity.nv_pillar1_hgp_hypotheses_inhabited`
+- `SchurClifford.NonVacuity.nv_pillar2_defect_hypotheses_inhabited`
+- `SchurClifford.NonVacuity.nv_pillar3_gf8_hypotheses_inhabited`
+- `SchurClifford.NonVacuity.nv_pillar4_2local_hypotheses_inhabited`
+- `SchurClifford.NonVacuity.nv_pillar5_rank2_hypotheses_inhabited`
+- `SchurClifford.AdversarialTests.adv_hgp_false_variant_refuted`
+- `SchurClifford.AdversarialTests.adv_defect_false_variant_refuted`
+- `SchurClifford.AdversarialTests.adv_gf8_naive_classical_ceiling_refuted`
+- `SchurClifford.AdversarialTests.adv_q3_1local_addressability_refuted`
+- `SchurClifford.AdversarialTests.adv_e6_lagrangian_invariance_refuted`
+
+## Non-Proof / Open Boundaries
+
+- **Auxiliary Companions (`Aux-1..3`):** QGTL, QRNG, Moonlab WASM, and Eshkol AD are strictly tagged `numerical_approximation` and are **not** claimed as Lean theorems.
+- **Open Problem 7.1 (`OP-1`):** Wang & Zhang Conjecture 2 (`C_k(4) <= GSC(4)`) is explicitly documented as OPEN in `paper/main.tex`, `CLAIMS.md`, and `LIMITATIONS.md`.
+
+
+================================================================================
+FILE: docs/threat-model.md
+================================================================================
+
+# Threat Model (`docs/threat-model.md`)
+
+`schur-clifford-frontier` is an offline formal-verification and mathematical computation repository with a static GitHub Pages documentation site (`site/`). This threat model enumerates the realistic integrity, soundness, and software-safety threats (Build Standard v1.2.0 `B36`).
+
+## 1. Assets to Protect
+
+1. **Formal Soundness (`lean/`):** Guarantee that every theorem in `PalomarChallenge.lean` is proved strictly from Lean 4.35.0 standard axioms without hidden `sorry`, `admit`, `native_decide`, custom axioms, or definition smuggling.
+2. **Exact Computational Integrity (`src/`, `reference/`, `native/`):** Guarantee bit-for-bit agreement on SHA-256 `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439` across all six independent implementations without memory corruption or undefined behavior.
+3. **Supply-Chain & Archival Provenance (`MANIFEST.sha256`, `.tsr`, `.ots`, CI):** Prevent silent post-hoc modification of frozen PDFs, arXiv tarballs, certificates, or Lean axiom logs.
+4. **Static Observatory Security (`site/`):** Prevent DOM XSS or malicious external script inclusion in the browser-rendered observatory and SVG Lean Blueprint.
+
+## 2. Threat Matrix & Mitigations
+
+| Threat | Attack Vector | Mitigation in Repository |
+| --- | --- | --- |
+| Proof smuggling / axiom injection | Hidden `axiom`, `sorry`, `Lean.ofReduceBool`, or altered statement in `Solution.lean` | Six-kernel `lake comparator --config comparator.json --paranoid` inside `bubblewrap`; `VerifyAxioms.lean` + byte-for-byte `README.md` check (`scripts/check_readme_axioms.py`); live CI `sorry` tamper rejection test; `NonVacuity.lean` & `AdversarialTests.lean`. |
+| Prose-to-proof drift | Paper claiming a stronger theorem than the Lean statement | Mandatory line-by-line `docs/statement-fidelity.md`, `CLAIMS.md`, and `LIMITATIONS.md`; red-team review (`docs/reviews/red-team-review.md`). |
+| Native C / ASM memory corruption or UB | Out-of-bounds access, integer overflow, ABI register clobbering in `native/c/` or `native/asm/` | `-std=c11 -Wall -Wextra -Werror`, dual-ABI Win64/SysV NASM checks, 100k fuzz harness (`fuzz_schur.c` + libFuzzer entry point), CI `-fsanitize=address,undefined`, CBMC harness (`cbmc_harness.c`), plus cross-check against safe Rust (`#![forbid(unsafe_code)]`) and Zig `ReleaseSafe`. |
+| Numerical confusion / floating-point contamination | Float64 rounding errors leaking into exact algebraic theorems | Strict epistemic quarantine: QGTL, QRNG, Moonlab WASM, and Eshkol AD are isolated under `"epistemic_tier": "numerical_approximation"` and never touch Lean proofs or the 6-engine canonical SHA-256 digest. |
+| Artifact / timestamp tampering | Silent editing of PDF or certificates after publication | LF-normalized `MANIFEST.sha256` & `data/MANIFEST.sha256`, DigiCert RFC 3161 `.tsr`, 3-calendar Bitcoin `.ots`, automated negative tamper test (`stamp_timestamps.py --negative-test`), and GitHub Actions SLSA `attest-build-provenance`. |
+| Secret leakage / dependency compromise | Accidental commit of tokens or unpinned packages | `.gitignore` blocks `.env`; `requirements.lock.txt` and `native/rust/Cargo.lock` pin dependencies; zero external Rust/Lean dependencies; CI runs report-only secret/vulnerability scans (`gitleaks` / `pip-audit`). |
+| Static site XSS | Untrusted HTML/script execution in `site/` | Zero third-party CDNs or external JS; pure self-contained static HTML/SVG/CSS generated deterministically by `scripts/build_blueprint.py`. |
+
+
+================================================================================
+FILE: docs/glossary.md
+================================================================================
+
+# Glossary (`docs/glossary.md`)
+
+- **$\mathrm{AGL}(4,2)$:** The affine general linear group $\mathrm{GL}(4,\mathbb{F}_2) \ltimes \mathbb{F}_2^4$ of order $20{,}160 \times 16 = 322{,}560$, acting simultaneously on four-qubit Galois cocycle pairs $(p, q \bmod \mathrm{RM}(1,4))$.
+- **Clifford Ceiling:** The collapse of all strictly CSS-preserving 1-local diagonal gates to additive polynomial degree $\le 2$ (`IsDegLe2`, Clifford hierarchy level $\le 2$) whenever a prime-field CSS code is Schur-saturated.
+- **Clifford Hierarchy ($\mathcal{C}_k(n)$):** Recursive family of $n$-qudit unitaries with $\mathcal{C}_1 = \mathcal{P}_n$ (Pauli group) and $\mathcal{C}_k = \{U : U \mathcal{P}_n U^\dagger \subseteq \mathcal{C}_{k-1}\}$.
+- **CSS Code:** Calderbank–Shor–Steane stabilizer code defined by linear subspaces $C_X \subseteq D = C_Z^\perp \subseteq R^n$.
+- **Frobenius–Schur Product ($D * D^{(p)}$):** Linear span of coordinatewise products $(u_i v_i^p)_{i=1}^n$ for $u, v \in D$ over $\mathbb{F}_{p^r}$; governs the exact Clifford ceiling over $\mathbb{F}_8$ (`T3a`) and enters the $\mathbb{F}_9$ disjunction ceiling (`T3d`).
+- **Generalized Semi-Clifford ($\mathsf{GSC}(n)$):** Gates of the form $C_1 D C_2$ where $C_1, C_2 \in \mathcal{C}_2(n)$ are Clifford and $D$ is diagonal (possibly up to a monomial/Clifford frame); disproved as equal to $\mathcal{C}_k(n)$ at $n=5, k=5$ by de Silva & Lautsch (2026).
+- **Hypergraph-Product (HGP) Code:** Quantum LDPC CSS code $\mathrm{HGP}(H_1, H_2)$ of blocklength $N = n_1 n_2 + r_1 r_2$ constructed from two classical parity-check matrices $H_1, H_2$ (Tillich & Zémor 2014).
+- **Palomar Comparator:** Lean 4 `module`-isolated verification harness (`lake comparator --config comparator.json --paranoid`) checking `PalomarChallenge.lean` vs. `PalomarSolution.lean` across six independent kernels (`lean`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`).
+- **Reed–Muller Quotient ($\mathbb{F}_2^{\mathbb{F}_2^4} / \mathrm{RM}(1,4)$):** The 11-dimensional space of 4-variable Boolean functions modulo affine functions (degree $\le 1$), containing $2^{11} = 2{,}048$ elements.
+- **Schur (Hadamard) Product ($u * v$):** Coordinatewise product $(u * v)_i = u_i v_i$; a code $D \subseteq F^n$ is *Schur-saturated* if $D * D = F^n$.
+- **Schur-Defect Space ($A_d(C_X, D)$):** The annihilator $(C_X * D^{*(d-1)})^\perp$ of dimension $\kappa_d$; every $\alpha \in A_d$ yields a strictly CSS-preserving power phase $F_\alpha^{(d)}(x) = \sum \alpha_i x_i^d$.
+- **Strict CSS Preservation (`IsStrictlyCSS`):** Condition $F(r + c) = F(r)$ for all $r \in D$ and $c \in C_X$.
+- **Symplectic Group ($\mathrm{Sp}(6, \mathbb{F}_2)$):** Group of $6 \times 6$ binary matrices preserving the standard non-degenerate alternating form $\omega$ on $\mathbb{F}_2^6$ (containing $135$ maximal isotropic Lagrangian subspaces).
+
+
+================================================================================
+FILE: docs/faq.md
+================================================================================
+
+# Frequently Asked Questions (`docs/faq.md`)
+
+## 1. Does this paper solve Wang & Zhang's Conjecture 2 (`C_k(4) <= GSC(4)`)?
+
+**No.** Pillar V (`T5a`–`T5b`) reduces all $32{,}768$ four-qubit Galois cocycles to exactly 21 $\mathrm{AGL}(4,2)$-orbits and proves universal full derivative rank 14 across all 7 quartic orbits ($16{,}384$ cocycles). Resolving the remaining 14 non-quartic orbits with potentially non-Clifford target corrections $U Z^c U^\dagger \notin \mathcal{C}_2(4)$ remains explicitly **open** (see `paper/main.tex` Open Problem 7.1, `CLAIMS.md`, and `LIMITATIONS.md`).
+
+## 2. Does Refutation \#1 contradict Guzmán-Vega et al. (`arXiv:2611.31953v1`)?
+
+**No.** Guzmán-Vega et al. proved the Schur-saturation Clifford ceiling over **prime fields $\mathbb{F}_p$** and explicitly asked in Section 6.1 (OP2) whether it generalizes to non-prime fields $\mathbb{F}_{p^r}$ ($r \ge 2$). Refutation \#1 (`t3b_gf8_refutation1`) resolves OP2 by showing that naive classical saturation $D * D = \mathbb{F}_8^n$ is insufficient over $\mathbb{F}_8$ (our $[[12,4,2]]_8$ code has $\dim(D*D)=12$ yet admits the strictly CSS-preserving non-Clifford gate $\sum x_i^7$), while Frobenius saturation $D * D^{(2)} = \mathbb{F}_8^n$ restores the exact ceiling (`t3a_gf8_frobenius_ceiling`).
+
+## 3. Why zero Mathlib in Lean 4.35.0?
+
+Zero-Mathlib Lean eliminates multi-gigabyte cache downloads, insulates proofs from Mathlib churn, enables clean Palomar `module` isolation, and allows six independent type-checkers (`lean`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`) to verify the entire proof artifact from first principles in seconds.
+
+## 4. Are QGTL, Quantum RNG, Moonlab WASM, or Eshkol AD used inside any Lean proof?
+
+**No.** All four are strictly quarantined auxiliary diagnostics tagged `"epistemic_tier": "numerical_approximation"`. Removing them changes zero Lean theorems and zero bits of the 6-engine exact canonical SHA-256 digest (`ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439`).
+
+## 5. Why do the two-local escape gates on $Q_3^*$ not violate Eastin–Knill?
+
+Eastin–Knill forbids universal *single-site transversal* (1-local) fault-tolerant gate sets. Pillar IV's gates $F_\chi(x) = Q_{\mathrm{unif}}(x)\langle \chi, x\rangle$ and $Q_{\mathrm{unif}}(x)^2$ are **2-local** within a code block (coupling pairs of physical qudits); they break the 1-local Clifford ceiling while remaining strictly CSS-preserving, and require flag gadgets or multi-block folding for circuit-level fault tolerance.
+
+## 6. How can I verify every theorem in under one minute?
+
+Run `cd lean && lake build && lake env lean VerifyAxioms.lean && lake env leanchecker --fresh PalomarSolution`, then verify `python scripts/check_readme_axioms.py` and `python examples/quickstart.py`. See [REPLICATION.md](../REPLICATION.md).
+
+
+================================================================================
+FILE: results/lean_axioms.txt
+================================================================================
+
+'SchurClifford.Palomar.t1a_hgp_block1_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t1b_hgp_full_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t1c_hgp_rep3_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t1d_hgp_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t2a_schur_defect_auto_css' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t2b_cubic_defect_nonclifford' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t2c_defect_separation' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t3a_gf8_frobenius_ceiling' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t3b_gf8_refutation1' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t3c_gf8_reverse_sep' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t3d_gf9_disjunction_ceiling' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t4a_universal_2local_escape' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t4b_universal_level4_escape' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t4a_q3_star_56_modes_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t4c_1local_and_3copy_nogo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t4d_hgp13_rigidity' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t5a_agl42_collapse_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t5b_quartic_full_rank_14' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t5c_rank2_hyperplane' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t5d_e6_irreducibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar1_hgp_hypotheses_inhabited' depends on axioms: [propext, Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar2_defect_hypotheses_inhabited' depends on axioms: [propext, Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar3_gf8_hypotheses_inhabited' depends on axioms: [propext, Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar4_2local_hypotheses_inhabited' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar5_rank2_hypotheses_inhabited' depends on axioms: [propext]
+'SchurClifford.AdversarialTests.adv_hgp_false_variant_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SchurClifford.AdversarialTests.adv_defect_false_variant_refuted' depends on axioms: [propext, Quot.sound]
+'SchurClifford.AdversarialTests.adv_gf8_naive_classical_ceiling_refuted' depends on axioms: [propext, Quot.sound]
+'SchurClifford.AdversarialTests.adv_q3_1local_addressability_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SchurClifford.AdversarialTests.adv_e6_lagrangian_invariance_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

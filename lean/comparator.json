@@ -1,0 +1,32 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "SchurClifford.Palomar.t1a_hgp_block1_saturation",
+    "SchurClifford.Palomar.t1b_hgp_full_saturation",
+    "SchurClifford.Palomar.t1c_hgp_rep3_saturated",
+    "SchurClifford.Palomar.t1d_hgp_sharpness",
+    "SchurClifford.Palomar.t2a_schur_defect_auto_css",
+    "SchurClifford.Palomar.t2b_cubic_defect_nonclifford",
+    "SchurClifford.Palomar.t2c_defect_separation",
+    "SchurClifford.Palomar.t3a_gf8_frobenius_ceiling",
+    "SchurClifford.Palomar.t3b_gf8_refutation1",
+    "SchurClifford.Palomar.t3c_gf8_reverse_sep",
+    "SchurClifford.Palomar.t3d_gf9_disjunction_ceiling",
+    "SchurClifford.Palomar.t4a_universal_2local_escape",
+    "SchurClifford.Palomar.t4b_universal_level4_escape",
+    "SchurClifford.Palomar.t4a_q3_star_56_modes_escape",
+    "SchurClifford.Palomar.t4c_1local_and_3copy_nogo",
+    "SchurClifford.Palomar.t4d_hgp13_rigidity",
+    "SchurClifford.Palomar.t5a_agl42_collapse_21",
+    "SchurClifford.Palomar.t5b_quartic_full_rank_14",
+    "SchurClifford.Palomar.t5c_rank2_hyperplane",
+    "SchurClifford.Palomar.t5d_e6_irreducibility"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

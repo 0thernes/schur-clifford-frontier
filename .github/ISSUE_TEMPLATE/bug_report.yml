@@ -1,0 +1,36 @@
+name: Bug or Mathematical Counterexample
+description: Report a bug, proof gap, statement-fidelity conflict, or reproducibility failure
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: taxonomy
+    attributes:
+      label: Finding Class (10-Class Taxonomy)
+      options:
+        - bug
+        - error
+        - issue
+        - problem
+        - concern
+        - dilemma
+        - conflict
+        - gap
+        - hole
+        - blindspot
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description & Affected Artifact
+      placeholder: Specify file path, theorem name (e.g. t3b_gf8_refutation1), or native engine.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction Steps
+      placeholder: Exact commands, compiler/Lean version, and observed vs. expected output.
+    validations:
+      required: true

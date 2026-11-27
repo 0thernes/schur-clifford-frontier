@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="100%" stop-color="#1C2541"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect x="44" y="44" width="1192" height="552" rx="18" fill="none" stroke="#5BC0BE" stroke-width="2" stroke-opacity="0.45"/>
+  <text x="86" y="138" fill="#5BC0BE" font-family="system-ui,Segoe UI,sans-serif" font-size="22" font-weight="700" letter-spacing="2">0THERNES RESEARCH · ZERO-MATHLIB LEAN 4.35.0 · 6-ENGINE EXACT VERIFICATION</text>
+  <text x="86" y="220" fill="#FFFFFF" font-family="Georgia,serif" font-size="52" font-weight="700">Breaking and Mapping the</text>
+  <text x="86" y="284" fill="#FFFFFF" font-family="Georgia,serif" font-size="52" font-weight="700">Clifford Ceiling</text>
+  <text x="86" y="348" fill="#C7D5E0" font-family="system-ui,Segoe UI,sans-serif" font-size="24">Five Linked Pillars: HGP Saturation · Schur Defect · Prime-Power Refutation #1 ·</text>
+  <text x="86" y="384" fill="#C7D5E0" font-family="system-ui,Segoe UI,sans-serif" font-size="24">Two-Local Escape (56/56 Modes) · Exact 21-Orbit AGL(4,2) &amp; E₆ Irreducibility</text>
+  <rect x="86" y="440" width="240" height="74" rx="10" fill="#1F3B4D" stroke="#5BC0BE"/>
+  <text x="206" y="472" fill="#5BC0BE" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle">20 Theorems</text>
+  <text x="206" y="498" fill="#E0FBFC" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">6-Kernel Lean 4.35.0</text>
+  <rect x="350" y="440" width="240" height="74" rx="10" fill="#1F3B4D" stroke="#E69F00"/>
+  <text x="470" y="472" fill="#E69F00" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle">6 / 6 Exact</text>
+  <text x="470" y="498" fill="#E0FBFC" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">C11+ASM · C++20 · Rust · Zig · Py</text>
+  <rect x="614" y="440" width="240" height="74" rx="10" fill="#1F3B4D" stroke="#009E73"/>
+  <text x="734" y="472" fill="#009E73" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle">[[12,4,2]]₈</text>
+  <text x="734" y="498" fill="#E0FBFC" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">Refutation #1 · 0/262,144 err</text>
+  <rect x="878" y="440" width="280" height="74" rx="10" fill="#1F3B4D" stroke="#CC79A7"/>
+  <text x="1018" y="472" fill="#CC79A7" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle">21 Orbits / 32,768</text>
+  <text x="1018" y="498" fill="#E0FBFC" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">AGL(4,2) &amp; 0/135 E₆ Lagrangians</text>
+  <text x="86" y="562" fill="#8DA9C4" font-family="system-ui,sans-serif" font-size="18">Alexander Stephen Donahue · ORCID 0009-0006-8168-9648 · github.com/0thernes/schur-clifford-frontier</text>
+</svg>

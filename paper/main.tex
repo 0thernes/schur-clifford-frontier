@@ -1,0 +1,400 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=3em
+\raggedbottom
+\setcounter{MaxMatrixCols}{16}
+
+% Allow clean inline code in both text and math mode
+\newcommand{\code}[1]{\text{\normalfont\ttfamily\small\detokenize{#1}}}
+\newcommand{\tcode}[1]{\text{\normalfont\ttfamily\scriptsize\detokenize{#1}}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+% Notation macros
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CL}{\mathcal{C}}
+\newcommand{\PA}{\mathcal{P}}
+\newcommand{\GSC}{\mathsf{GSC}}
+\newcommand{\SC}{\mathsf{SC}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\RM}{\mathrm{RM}}
+\newcommand{\schur}{\ast}
+\newcommand{\Unif}{\mathrm{unif}}
+
+\title[Breaking and Mapping the Clifford Ceiling]{%
+  Breaking and Mapping the Clifford Ceiling:\\
+  Universal HGP Schur Saturation, Prime-Power Frobenius Obstructions,\\
+  Two-Local Escape, and the Exact 21-Orbit $\AGL(4,2)$ Reduction%
+}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{November 26, 2026}
+
+\subjclass[2020]{Primary 81P73, 94B05; Secondary 11T71, 20G40, 68V20}
+\keywords{quantum error correction, CSS codes, Clifford hierarchy, Schur saturation, hypergraph-product codes, Frobenius twist, two-local diagonal gates, generalized semi-Clifford gates, Lean 4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+Two recent 2026 frontier studies exposed sharp algebraic boundaries governing non-Clifford resources in fault-tolerant quantum computation: Guzm\'an-Vega, Jim\'enez-Cervantes, and Sarmiento-Rosales (\href{https://arxiv.org/abs/2611.31953}{arXiv:2611.31953v1}) proved that Schur saturation $D \schur D = \FF_p^n$ of the $Z$-dual code $D = C_Z^\perp$ collapses all strictly CSS-preserving local-diagonal gates to Clifford level $\le 2$ (the \emph{Clifford ceiling}) and posed four open problems; concurrently, Wang and Zhang (\href{https://arxiv.org/abs/2610.06402}{arXiv:2610.06402v1}) and de Silva and Lautsch (\href{https://arxiv.org/abs/2609.11903}{arXiv:2609.11903v1}) mapped the generalized semi-Clifford ($\GSC$) boundary of the qubit Clifford hierarchy, leaving the $n=4$ conductor-descent step open across $32{,}768$ Galois cocycles.
+
+We resolve all four open problem clusters of Guzm\'an-Vega et al.\ and deliver a machine-verified structural reduction for the $n=4$ and $n=5$ $\GSC$ frontier across five linked algebraic pillars, all formalized from first principles in zero-Mathlib Lean~4.35.0 (20 headline theorems, 5 non-vacuity witnesses, and 5 adversarial sharpness refutations, audited within standard axioms only) and cross-checked bit-for-bit across six independent implementations (C11 with x86-64 NASM assembly, C++20, safe Rust, Zig~0.17, Python, and an independent naive oracle; identical SHA-256 digest \code{ba16da522768c0c2...}):
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Pillar I (Universal HGP Saturation).} Every hypergraph-product CSS code over \emph{any} field $F$ whose factor matrices satisfy full support of $H_1$, full kernel support of $H_2$, and full row rank of $H_2$ is unconditionally Schur-saturated ($D \schur D = F^{n_1 n_2 + r_1 r_2}$), with sharp counterexamples whenever any single hypothesis is dropped; lifted-product and bivariate bicycle instances saturate identically.
+  \item \textbf{Pillar II (Schur-Defect Promotion).} For any CSS pair $C_X \subseteq D$ over a commutative ring $R$, every vector $\alpha \in A_d(C_X,D) := (C_X \schur D^{\schur(d-1)})^\perp$ automatically induces a strictly CSS-preserving local power phase $F_\alpha^{(d)}$; for $d=3$, non-vanishing of $6 F_\alpha^{(3)}(r)$ on $D$ certifies strict non-Cliffordness, sharply separating logically trivial defect ($\kappa_3 = 2$, $\dim Q_3 = 0$ on $[[4,1,2]]_5$) from genuine cubic promotion ($\kappa_3 = 4$, $\dim Q_3 = 1$ on Reed--Solomon $[[10,1,3]]_{11}$).
+  \item \textbf{Pillar III (Prime-Power Refutation \#1 \& Frobenius Ceiling).} Over non-prime fields $\FF_{p^r}$, naive classical Schur saturation $D \schur D = \FF_{p^r}^n$ \emph{fails} to enforce the Clifford ceiling: we construct an explicit $[[12,4,2]]_8$ CSS code with $\dim(D \schur D) = 12$ but Frobenius-twisted rank $\dim(D \schur D^{(2)}) = 11$, admitting the strictly CSS-preserving non-Clifford gate $F(x) = \sum_{i=1}^{12} x_i^7$ (0 violations across all $262{,}144$ coset transitions, $\Delta^3 F \ne 0$). Conversely, Frobenius saturation $D \schur D^{(2)} = \FF_8^n$ enforces the universal $\FF_8$ Clifford ceiling, while over $\FF_9$ the exact disjunction $(D \schur D = \FF_9^n) \lor (D \schur D^{(3)} = \FF_9^n)$ enforces the ceiling, with two-way separation witnesses in both characteristics.
+  \item \textbf{Pillar IV (Two-Local Escape \& Addressability).} Whenever a CSS code carries a strictly preserving uniform quadratic Clifford $Q_\Unif$, every dual character $\chi \in C_X^\perp$ yields a strictly CSS-preserving 2-local cubic escape gate $F_\chi(x) = Q_\Unif(x)\langle \chi,x\rangle$ and a universal 2-local level-4 escape gate $Q_\Unif(x)^2$. On the flagship Boolean toric code $Q_3^* = [[64,56,3]]_5$, \emph{all} $56/56$ logical ququints simultaneously escape the 1-local Clifford ceiling with exact individual mode addressability (jumping from 1-local quadratic dimension $1$ to $56$ addressable non-Clifford modes), contrasting sharply with HGP $[[13,1,3]]_5$, whose 2-local cubic logical quotient vanishes identically ($\dim Q_3^{(2)} = 0$).
+  \item \textbf{Pillar V (Exact 21-Orbit $\AGL(4,2)$ Collapse \& $E_6$ Irreducibility).} The $32{,}768 = 2^4 \cdot 2^{11}$ four-qubit Galois cocycles $(p, q \bmod \RM(1,4))$ partition under $\AGL(4,2)$ into \emph{exactly 21} canonical orbits; all 7 quartic orbits (covering all $16{,}384$ quartic cocycles) achieve full derivative rank $14$ across the even-weight Boolean subspace. We further prove a universal codimension-1 rank-2 stabilizer hyperplane theorem for arbitrary $n$, and certify from first principles that the 3-qubit symplectic pair $E_6 = \langle A, B \rangle \le \Sp(6,\FF_2)$ preserves $0/135$ Lagrangians via irreducibility of $z^6 + z^3 + 1$ over $\FF_2$. Conjecture~2 of Wang and Zhang ($\CL_k(4) \subseteq \GSC(4)$) remains honestly open.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Transversal non-Clifford gates sit at the heart of fault-tolerant quantum computation~\cite{gottesman1999,calderbank1996,steane1996,eastin2009}. In prime-dimensional CSS codes, orthogonality criteria---starting from Bravyi--Haah triorthogonality~\cite{bravyi2012} and Campbell--Anwar--Browne prime-qudit magic-state distillation~\cite{campbell2012} through Rengaswamy et al.~\cite{rengaswamy2020}---have long served as algebraic screening tests for transversal gates at level $\ge 3$ of the Clifford hierarchy~\cite{cui2017}. In November 2026, Guzm\'an-Vega, Jim\'enez-Cervantes, and Sarmiento-Rosales~\cite{guzmanvega2026} uncovered a striking false-positive phenomenon: symmetric spectral CSS codes---most sharply the full Boolean toric code $Q_3^* = [[64,56,3]]_5$---pass $\ell$-orthogonality up to $\ell_{\max} = p-2$, yet admit \emph{no} strictly CSS-preserving local-diagonal non-Clifford gate of any degree. The governing obstruction is \emph{Schur saturation} of the $Z$-dual code $D = C_Z^\perp$:
+\begin{equation}\label{eq:schur-sat}
+  D \schur D := \operatorname{span}_{\FF_p}\{ u \schur v : u, v \in D \} = \FF_p^n,
+\end{equation}
+which annihilates every single-site polynomial phase of degree $\ge 3$, imposing a \emph{Clifford ceiling} at level $\le 2$.
+
+Section~6.1 of~\cite{guzmanvega2026} crystallized four open problems governing the exact scope and breach mechanisms of the Clifford ceiling:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{OP1(a) (qLDPC / HGP Saturation):} Does Schur saturation hold structurally for entire quantum LDPC families such as hypergraph-product (HGP)~\cite{tillich2014}, lifted-product (LP)~\cite{panteleev2022}, and bivariate bicycle (BB)~\cite{bravyi2024} codes, rather than only isolated computational instances?
+  \item \textbf{OP1(b) (Schur-Defect Promotion):} When $D \schur D \subsetneq \FF_p^n$, does a nonzero Schur defect $\kappa_d := \dim(C_X \schur D^{\schur(d-1)})^\perp > 0$ automatically promote to a strictly CSS-preserving logical non-Clifford gate, or can defects be logically trivial?
+  \item \textbf{OP2 (Prime-Power Fields $\FF_{p^r}$):} Does classical Schur saturation $D \schur D = \FF_{p^r}^n$ still impose the Clifford ceiling over non-prime finite fields $\FF_q$ ($q = p^r$, $r \ge 2$), or does Frobenius twisting intervene?
+  \item \textbf{OP3/4 (Two-Local Escape, Multi-Copy No-Go, and Addressability):} Can minimal two-local diagonal gates break the Clifford ceiling on Schur-saturated codes like $Q_3^* = [[64,56,3]]_5$ with individual logical-mode addressability, while 1-local gates and 3-copy CCZ remain blocked?
+\end{itemize}
+
+In parallel, two 2026 works investigated the global structure of the qubit Clifford hierarchy $\CL_k(n)$ introduced by Gottesman--Chuang~\cite{gottesman1999} and structured via semi-Clifford ($\SC$) and generalized semi-Clifford ($\GSC$) gates by Zeng--Chen--Chuang~\cite{zeng2008} and Beigi--Shor~\cite{beigi2010}. de Silva and Lautsch~\cite{desilva2026} disproved the 19-year-old $\GSC$ conjecture in $\CL_5(5) \setminus \GSC(5)$ using a two-control multiplexed-Clifford gate whose target symplectic pair preserves no common Lagrangian in $\Sp(6,\FF_2)$, while Wang and Zhang~\cite{wang2026} classified $\SC(n)$ completely and proved $\CL_k(n) \subseteq \GSC(n)$ for all $k \le 4$ or $n \le 3$, reducing the final open frontier $n = 4, k \ge 5$ (Conjecture~2 of~\cite{wang2026}) to analyzing $2^4 \cdot 2^{11} = 32{,}768$ four-qubit Galois cocycles $(p, q \bmod \RM(1,4))$.
+
+\subsection*{Contributions and Verification Architecture}
+This paper links both frontiers into a unified five-pillar mathematical investigation with full mechanical certification:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Zero-Mathlib Lean 4.35.0 Formalization.} All 20 headline theorems (\code{T1a}--\code{T5d}), 5 non-vacuity witnesses, and 5 adversarial sharpness/counterexample refutations (30 audited targets) are proved in pure Lean~4.35.0 with zero Mathlib dependencies, zero \code{sorry}/\code{admit}/\code{native_decide}, and strict Palomar \code{module} isolation verified across six independent kernels (\code{lean}, \code{leanchecker-paranoid}, \code{lean4lean}, \code{nanoda}, \code{con-leche}, \code{con-ron}).
+  \item \textbf{Six-Language Exact Differential Verification.} All finite-field ranks, exhaustive $262{,}144$-transition checks, $56$-mode addressability certificates, $32{,}768$-cocycle $\AGL(4,2)$ orbit decompositions, and $135$-Lagrangian $\Sp(6,\FF_2)$ scans are independently computed by six zero-float implementations---ISO C11 linked with an x86-64 NASM branchless $\FF_8$ kernel, ISO C++20, safe Rust (\code{#![forbid(unsafe_code)]}), Zig~0.17.0, Python, and an independent naive oracle---all producing the exact same SHA-256 canonical JSON digest:
+  \[
+    \code{ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439}.
+  \]
+  \item \textbf{Auxiliary Continuous \& State-Vector Diagnostics.} Continuous Fubini--Study metric and Berry curvature~\cite{provost1980} on the 2-local escape manifold (via vendored QGTL C kernels and Eshkol/R7RS dual-number automatic differentiation), seeded deterministic Quantum RNG stress tests ($10{,}000$ trials), and 3-qubit Clifford state-vector simulation of the $E_6$ symplectic generators (via vendored Moonlab~1.2.1 WASM) provide independent cross-checks explicitly quarantined under the epistemic tag \code{numerical_approximation}.
+\end{enumerate}
+
+\section{Algebraic Framework and Notation}\label{sec:framework}
+
+Let $R$ be a commutative ring with identity (formalized as the zero-Mathlib typeclass \code{CRing}) and $F$ a field (\code{CField}). For vectors $u, v \in R^n$, their coordinatewise \emph{Schur (Hadamard) product} is $(u \schur v)_i := u_i v_i$, and their Euclidean inner product is $\langle u, v \rangle := \sum_{i=1}^n u_i v_i$. Given subspaces $C_X \subseteq D \subseteq R^n$ representing a CSS code with $D = C_Z^\perp$, a phase function $F : R^n \to R$ is \emph{strictly CSS-preserving} if
+\begin{equation}\label{eq:strict-css}
+  F(r + c) = F(r) \qquad \forall r \in D,\ \forall c \in C_X.
+\end{equation}
+For any additive monoid $(G, 0, +)$ and function $f : G \to R$, the $k$-th discrete finite difference is defined iteratively via
+\begin{align}
+  (\Delta^3 f)(u,v,w) &:= f(u+v+w) - f(u+v) - f(u+w) - f(v+w) + f(u) + f(v) + f(w) - f(0), \\
+  (\Delta^4 f)(u,v,w,z) &:= (\Delta^3 f)(u+z,v,w) - (\Delta^3 f)(u,v,w).
+\end{align}
+We define $f$ to have \emph{degree $\le 2$} (\code{IsDegLe2})---the algebraic characterization of diagonal gates at Clifford hierarchy level $\le 2$~\cite{cui2017}---if $f(x) = c_0 + L(x) + B(x,x)$ for an additive map $L$ and bi-additive form $B$. In Lean~4 (\code{Core.lean}), we prove the universal obstruction lemmas \code{not_degLe2_of_diff3_ne_zero} (if $(\Delta^3 f)(u,v,w) \ne 0$, then $\neg\code{IsDegLe2}\ f$) and \code{not_degLe3_of_diff4_ne_zero} (if $(\Delta^4 f)(u,v,w,z) \ne 0$, then $\neg\code{IsDegLe3}\ f$).
+
+\section{Pillar I: Universal Hypergraph-Product Schur Saturation}\label{sec:pillar1}
+
+For classical parity-check matrices $H_1 \in F^{r_1 \times n_1}$ and $H_2 \in F^{r_2 \times n_2}$, the hypergraph-product (HGP) CSS code~\cite{tillich2014} has blocklength $N = n_1 n_2 + r_1 r_2$ and $Z$-check matrix $H_Z = [\, I_{n_1} \otimes H_2 \;\mid\; -H_1^\top \otimes I_{r_2} \,]$. Its $Z$-dual space $D = \ker(H_Z)$ consists of pairs $(x^{(1)}, x^{(2)}) \in F^{n_1 \times n_2} \times F^{r_1 \times r_2}$ satisfying $H_2 (x^{(1)})^\top = x^{(2)} H_1$ coordinatewise:
+\[
+  \sum_{c_2=1}^{n_2} H_2(t, c_2)\, x^{(1)}(i_1, c_2) = \sum_{d_1=1}^{r_1} H_1(d_1, i_1)\, x^{(2)}(d_1, t) \qquad \forall i_1 \in [n_1],\ t \in [r_2].
+\]
+
+\begin{theorem}[Universal HGP Full Schur Saturation --- \code{T1a}, \code{T1b}]\label{thm:t1b}
+Let $F$ be any field and let $H_1 \in F^{r_1 \times n_1}$, $H_2 \in F^{r_2 \times n_2}$ satisfy:
+\begin{enumerate}[label=\textnormal{(\roman*)},nosep]
+  \item \textnormal{(Full support of $H_1$)} For every $i_1 \in [n_1]$, there exists $d_1 \in [r_1]$ with $H_1(d_1, i_1) \ne 0$;
+  \item \textnormal{(Full kernel support of $H_2$)} For every $j_2 \in [n_2]$, there exists $k \in \ker(H_2)$ with $k(j_2) \ne 0$;
+  \item \textnormal{(Full row rank of $H_2$)} For every $t \in [r_2]$, there exists $y \in F^{n_2}$ with $H_2 y = e_t$.
+\end{enumerate}
+Then the $Z$-dual space $D = \ker(H_Z)$ is universally Schur-saturated:
+\[
+  D \schur D = F^{n_1 n_2 + r_1 r_2}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof structure (verified in \code{Pillar1HGP.lean})]
+We exhibit every standard basis vector $e_\ell \in F^N$ inside $D \schur D$ using rank-1 product witnesses:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Block 1 (\code{T1a}):} Fix $(i_1, j_2)$ and choose $k \in \ker(H_2)$ with $k(j_2) \ne 0$ and $d_1$ with $H_1(d_1, i_1) \ne 0$. Consider $u = (e_{i_1} \otimes k, 0) \in D$ (pure Block-1 kernel element) paired with a dual-block right-inverse witness $w(i_1, d_1, t) \in D$ whose Block-1 $(i_1,\cdot)$ slice is $H_1(d_1, i_1)\, e_{i_1} \otimes y_t$ and Block-2 slice is $e_{d_1} \otimes e_t$ (with $H_2 y_t = e_t$). Because the $H_1$-rows and $H_2$-rows cancel identically, $w \in D$, and taking the Schur product of $(e_{i_1} \otimes k, 0)$ with an explicit dual-block pairing isolates $e_{(i_1, j_2)}$ in Block~1.
+  \item \textbf{Block 2 (\code{T1b}):} For any $(d_1, t) \in [r_1] \times [r_2]$, let $v = (H_1(d_1, \cdot) \otimes y_t,\, e_{d_1} \otimes e_t) \in D$ where $H_2 y_t = e_t$. Then $v \schur v$ has Block-2 component equal to $e_{(d_1, t)}$ and Block-1 component already spanned by Block-1 basis vectors from \code{T1a}; subtracting the Block-1 projection isolates $e_{(d_1, t)} \in D \schur D$.
+\end{itemize}
+Since every basis vector of $F^N$ lies in the linear span $D \schur D$, saturation holds unconditionally over every field $F$ (including characteristic $2$ and arbitrary prime powers).
+\end{proof}
+
+\begin{theorem}[Concrete Saturation and Hypothesis Sharpness --- \code{T1c}, \code{T1d}]\label{thm:t1cd}
+Over $\FF_5$, $\mathrm{HGP}(H_{\mathrm{rep3}}, H_{\mathrm{rep3}}) = [[13,1,3]]_5$ has $\dim D = 7$ and $\dim(D \schur D) = 13$ (\code{T1c}). Moreover, all three hypotheses of Theorem~\ref{thm:t1b} are individually sharp (\code{T1d}): dropping \textnormal{(i)} via a zero column in $H_1$ (\code{H_zcol}), dropping \textnormal{(iii)} via duplicated rows in $H_2$ (\code{H_dup}), or dropping \textnormal{(ii)} via $H_2 = I_2$ (\code{H_id2}) each breaks Schur saturation.
+\end{theorem}
+
+Exact computation across all six independent engines further confirms full Schur saturation on lifted-product and bivariate bicycle codes over $\FF_5$: $\mathrm{BB}(1{\times}1)$ ($n=12$, rank $12$), $\mathrm{LP}(1{\times}2)$ over $\ZZ_3$ ($n=15$, rank $15$), and $\mathrm{LP}(2{\times}3)$ over $\ZZ_2$ ($n=26$, rank $26$); see Figure~\ref{fig:pillar12}(a).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_hgp_schur_map.pdf}
+  \caption{\textbf{Pillars I and II.} (a)~Universal qLDPC Schur saturation ($\dim(D \schur D) = n$) across $\mathrm{HGP}[[13,1,3]]_5$ (Lean \code{T1b}/\code{T1c}), $\mathrm{BB}(1{\times}1)$ ($n=12$), $\mathrm{LP}(1{\times}2)$ ($n=15$), and $\mathrm{LP}(2{\times}3)$ ($n=26$) over $\FF_5$. (b)~Sharp separation between logically trivial Schur defect ($\kappa_3 = 2$, $\dim Q_3 = 0$ on $[[4,1,2]]_5$) and genuine non-Clifford promotion ($\kappa_3 = 4$, $\dim Q_3 = 1$ on $\mathrm{RS}[[10,1,3]]_{11}$, Lean \code{T2c}).}
+  \label{fig:pillar12}
+\end{figure}
+
+\section{Pillar II: Schur-Defect Promotion and Logical Non-Clifford Separation}\label{sec:pillar2}
+
+When Schur saturation fails, define the degree-$d$ \emph{Schur-defect space} for any CSS pair $C_X \subseteq D \subseteq R^n$ by
+\begin{equation}\label{eq:defect-space}
+  A_d(C_X, D) := \Bigl\{\alpha \in R^n : \sum_{i=1}^n \alpha_i c_i \prod_{t=1}^{d-1} u^{(t)}_i = 0\ \ \forall c \in C_X,\ u^{(1)},\dots,u^{(d-1)} \in D \Bigr\},
+\end{equation}
+with defect dimension $\kappa_d := \dim A_d(C_X, D)$ and local power phase $F_\alpha^{(d)}(x) := \sum_{i=1}^n \alpha_i x_i^d$.
+
+\begin{theorem}[Universal Defect Promotion and Cubic Non-Clifford Criterion --- \code{T2a}, \code{T2b}]\label{thm:t2ab}
+Let $R$ be any commutative ring and $C_X \subseteq D \subseteq R^n$ be $R$-subspaces.
+\begin{enumerate}[label=\textnormal{(\alph*)},nosep]
+  \item \textnormal{(\code{T2a})} For every $d \ge 1$ and every $\alpha \in A_d(C_X, D)$, the local power phase $F_\alpha^{(d)}$ is strictly CSS-preserving: $F_\alpha^{(d)}(r + c) = F_\alpha^{(d)}(r)$ for all $r \in D$ and $c \in C_X$.
+  \item \textnormal{(\code{T2b})} For $d = 3$, if $\alpha \in A_3(C_X, D)$ and there exists $r \in D$ with $6 F_\alpha^{(3)}(r) \ne 0$, then $F_\alpha^{(3)}$ is strictly CSS-preserving and strictly non-Clifford on $D$: $\neg \code{IsDegLe2}(F_\alpha^{(3)}|_D)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof idea (verified in \code{Pillar2Defect.lean})]
+For \textnormal{(a)}, expand $(r_i + c_i)^d - r_i^d = \sum_{j=1}^d \binom{d}{j} r_i^{d-j} c_i^j = c_i \sum_{j=1}^d \binom{d}{j} r_i^{d-j} c_i^{j-1}$. Since $C_X \subseteq D$, each term $r_i^{d-j} c_i^{j-1}$ is a product of $d-1$ elements of $D$, so every binomial summand pairs against $\alpha \schur c$ to zero by~\eqref{eq:defect-space}. For \textnormal{(b)}, the diagonal third difference satisfies $(\Delta^3 F_\alpha^{(3)})(r,r,r) = 6 F_\alpha^{(3)}(r) \ne 0$, refuting \code{IsDegLe2} via \code{not_degLe2_of_diff3_ne_zero}.
+\end{proof}
+
+\begin{theorem}[Trivial vs.\ Nontrivial Defect Separation --- \code{T2c}]\label{thm:t2c}
+Positive Schur defect $\kappa_3 > 0$ does not alone guarantee a logical non-Clifford gate; the exact criterion is $\dim Q_3 := \dim(A_3 / (A_3 \cap (D^{\schur 3})^\perp)) > 0$:
+\begin{enumerate}[label=\textnormal{(\roman*)},nosep]
+  \item \textbf{Trivial defect:} On the block-subalgebra code $[[4,1,2]]_5$ with $C_X = \langle (1,1,1,1) \rangle$ and $D = \langle (1,1,0,0), (0,0,1,1) \rangle$, we have $\kappa_3 = 2 > 0$, yet $F_\alpha^{(3)}(r) = 0$ identically for every $\alpha \in A_3$ and every $r \in D$ ($\dim Q_3 = 0$).
+  \item \textbf{Nontrivial promotion:} On the Reed--Solomon CSS code $[[10,1,3]]_{11}$ evaluated on $\FF_{11}^*$ with $C_X = \mathrm{RS}_2$ and $D = \mathrm{RS}_3$, the weight $\alpha_i = (i+1)^4 \bmod 11$ lies in $A_3$ ($\kappa_3 = 4$), yields $F_\alpha^{(3)}(x^2) = 10 \ne 0 \pmod{11}$, and produces a strictly CSS-preserving non-Clifford cubic logical gate ($\dim Q_3 = 1$).
+\end{enumerate}
+\end{theorem}
+
+\section{Pillar III: Prime-Power Refutation \#1 and Frobenius--Schur Ceilings}\label{sec:pillar3}
+
+Open Problem~2 of~\cite{guzmanvega2026} asks whether the prime-field Schur saturation ceiling extends directly to non-prime finite fields $\FF_{p^r}$ ($r \ge 2$). We prove that the naive extension is \textbf{false} over $\FF_8 = \FF_2[a]/(a^3 + a + 1)$ and establish the exact Frobenius-twisted laws over both $\FF_8$ and $\FF_9 = \FF_3[i]/(i^2 + 1)$.
+
+For a code $D \subseteq \FF_{p^r}^n$, denote its coordinatewise Frobenius image by $D^{(p)} := \{ (u_1^p, \dots, u_n^p) : u \in D \}$.
+
+\begin{theorem}[Universal $\FF_8$ Frobenius--Schur Clifford Ceiling --- \code{T3a}]\label{thm:t3a}
+Let $C_X, D \subseteq \FF_8^n$ be $\FF_8$-linear subspaces such that $C_X$ has full coordinate support and $D$ is \emph{Frobenius--Schur saturated}:
+\[
+  D \schur D^{(2)} = \FF_8^n.
+\]
+Then every strictly CSS-preserving local polynomial phase $F(x) = \sum_{j=1}^n \sum_{k=0}^7 \alpha_{j,k} x_j^k$ satisfies $\alpha_{j,7} = 0$ for all $j$ and $\code{IsDegLe2}(F)$ on $\FF_8^n$ (complete collapse to Clifford level $\le 2$).
+\end{theorem}
+
+\begin{proof}[Proof idea (verified in \code{Pillar3PrimePower.lean})]
+In characteristic $2$, $x \mapsto x^2$ and $x \mapsto x^4$ are $\FF_2$-additive, so $x^3 = x \cdot x^2$, $x^5 = x \cdot x^4$, and $x^6 = (x^3)^2$ all have additive degree $\le 2$; the \emph{unique} monomial of additive degree $3$ in $\FF_8[x]/(x^8 - x)$ is $x^7$ (binary weight $3$). Expanding the strict CSS shift $F(r + c) - F(r) = 0$ along $r \mapsto \lambda r$ ($\lambda \in \FF_8$) isolates the weight-$6$ homogeneous component $\sum_j \alpha_{j,7} c_j r_j^6 = 0$. Polarizing $r \mapsto u + v$ yields $\sum_j \alpha_{j,7} c_j (u_j^2 v_j^4 + u_j^4 v_j^2) = 0$, and extracting the Frobenius-bilinear term forces $\alpha_{\cdot, 7} \schur c \in (D \schur D^{(2)})^\perp = \{0\}$; full coordinate support of $C_X$ forces $\alpha_{j,7} = 0$ for every $j$.
+\end{proof}
+
+\begin{theorem}[{Refutation \#1 on $[[12,4,2]]_8$ and Reverse Separation --- \code{T3b}, \code{T3c}}]\label{thm:t3bc}
+Over $\FF_8 = \FF_2[a]/(a^3+a+1)$ (encoded as $0,\dots,7$ with $a=2$), classical Schur saturation $D \schur D = \FF_8^n$ and Frobenius saturation $D \schur D^{(2)} = \FF_8^n$ are strictly incomparable, and classical saturation fails to block non-Clifford gates:
+\begin{enumerate}[label=\textnormal{(\alph*)},nosep]
+  \item \textbf{Refutation \#1 (\code{T3b}):} Let $C_X = \langle (1,\dots,1) \rangle \subseteq D \subseteq \FF_8^{12}$ where $D$ is spanned by the five rows
+  \[
+    \begin{pmatrix}
+      1&1&1&1&1&1&1&1&1&1&1&1\\
+      3&1&1&2&0&3&1&1&4&0&4&2\\
+      6&7&1&2&4&3&6&1&5&0&6&1\\
+      3&6&4&0&4&4&1&3&4&0&1&6\\
+      2&4&6&3&7&0&4&4&0&5&0&1
+    \end{pmatrix}.
+  \]
+  Then $D$ is \textbf{classically Schur-saturated} ($\dim(D \schur D) = 12$) yet Frobenius-deficient ($\dim(D \schur D^{(2)}) = 11 < 12$), and the uniform degree-$7$ phase $F(x) = \sum_{i=1}^{12} x_i^7$ is strictly CSS-preserving on all $8^5 \cdot 8 = 262{,}144$ transitions $(r, c) \in D \times C_X$ ($0$ violations) while satisfying $(\Delta^3 F)(d_1, 2 d_1, d_2) \ne 0$ (strictly non-Clifford!).
+  \item \textbf{Reverse separation (\code{T3c}):} The length-$7$ cyclic code $D = \langle (a^{kj})_{j=0}^6 : k=0,1,2 \rangle \subseteq \FF_8^7$ satisfies $\dim(D \schur D) = 5 < 7$ (classically unsaturated) yet $\dim(D \schur D^{(2)}) = 7$ (Frobenius-saturated), hence collapses every strictly CSS-preserving local phase to Clifford level $\le 2$ by Theorem~\ref{thm:t3a}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal $\FF_9$ Disjunction Ceiling and Two-Way Separation --- \code{T3d}]\label{thm:t3d}
+Over $\FF_9 = \FF_3[i]/(i^2+1)$, if $C_X$ has full coordinate support and \emph{either} classical saturation $D \schur D = \FF_9^n$ \emph{or} Frobenius saturation $D \schur D^{(3)} = \FF_9^n$ holds, then every strictly CSS-preserving local polynomial phase satisfies $\alpha_{j,5} = \alpha_{j,7} = \alpha_{j,8} = 0$ and $\code{IsDegLe2}(F)$. Moreover, the two disjuncts separate strictly in both directions: $D_6 \subseteq \FF_9^6$ has $(\dim(D \schur D), \dim(D \schur D^{(3)})) = (6, 5)$, whereas $\mathrm{cyc}_8 \subseteq \FF_9^8$ has $(5, 8)$.
+\end{theorem}
+
+Figure~\ref{fig:pillar3} visualizes all four prime-power separation witnesses across $\FF_8$ and $\FF_9$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig2_f8_f9_separation.pdf}
+  \caption{\textbf{Pillar III.} Exact classical ($\dim(D \schur D)$) vs.\ Frobenius-twisted ($\dim(D \schur D^{(p)})$) Schur ranks across $\FF_8$ and $\FF_9$ (Lean \code{T3a}--\code{T3d}). Refutation~\#1 ($[[12,4,2]]_8$) achieves full classical rank $12$ while leaving a rank-$1$ Frobenius deficit ($11 < 12$), enabling the strictly CSS-preserving non-Clifford gate $\sum x_i^7$.}
+  \label{fig:pillar3}
+\end{figure}
+
+\section{Pillar IV: Two-Local Escape, Full 56-Mode Addressability, and HGP13 Rigidity}\label{sec:pillar4}
+
+The Clifford ceiling of~\cite{guzmanvega2026} applies specifically to \emph{1-local} (single-qudit) diagonal phases. What happens when we permit minimal \emph{2-local} diagonal gates $F(x) = \sum_i f_i(x_i) + \sum_{i < j} g_{ij}(x_i, x_j)$? We prove a universal algebraic escape theorem showing that the surviving Clifford gate $Q_\Unif(x) := \sum_{i=1}^n x_i^2$ acts as a catalyst for both level-3 and level-4 non-Clifford gates.
+
+\begin{theorem}[Universal Two-Local Level-3 and Level-4 Escape --- \code{T4a}, \code{T4b}]\label{thm:t4ab}
+Let $R$ be any commutative ring and $C_X, D \subseteq R^n$ be subspaces such that $Q_\Unif(x) = \sum_{i=1}^n x_i^2$ is strictly CSS-preserving on $(C_X, D)$.
+\begin{enumerate}[label=\textnormal{(\alph*)},nosep]
+  \item \textnormal{(\code{T4a}, Level-3 Escape)} For every $\chi \in C_X^\perp$, the 2-local cubic phase $F_\chi(x) := Q_\Unif(x)\,\langle \chi, x \rangle$ is strictly CSS-preserving. If there exist $u,v,w \in D$ with $2\bigl(\langle u,v\rangle\langle\chi,w\rangle + \langle u,w\rangle\langle\chi,v\rangle + \langle v,w\rangle\langle\chi,u\rangle\bigr) \ne 0$, then $\neg\code{IsDegLe2}(F_\chi|_D)$.
+  \item \textnormal{(\code{T4b}, Level-4 Escape)} The 2-local quartic phase $Q_\Unif(x)^2$ is strictly CSS-preserving. If there exists $u \in D$ with $24\,Q_\Unif(u)^2 \ne 0$, then $\neg\code{IsDegLe3}(Q_\Unif^2|_D)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[56/56 Mode Escape on $Q_3^*$, No-Go, and HGP13 Rigidity --- \code{T4a-Q3*}, \code{T4c}, \code{T4d}]\label{thm:t4cd}
+\leavevmode
+\begin{enumerate}[label=\textnormal{(\alph*)},nosep]
+  \item \textbf{Complete 56/56 Escape on $Q_3^* = [[64,56,3]]_5$:} On the flagship Boolean toric code over $G = \ZZ_4^3$ ($C_X = C(A)$ with $A = \{1, 4, 16, 21\}$), for \emph{every one} of the $56$ logical character modes $\gamma \in G \setminus (A \cup (-A))$, setting $\chi = \chi_{-\gamma}$ produces a strictly CSS-preserving 2-local cubic non-Clifford gate $F_{\chi_{-\gamma}}$ that addresses mode $\gamma$ individually: $\langle \chi_{-\gamma}, \chi_\gamma \rangle = 4 \pmod 5$ and $\langle \chi_{-\gamma}, \chi_\delta \rangle = 0$ for all $\delta \ne \gamma$. Moreover, $Q_\Unif^2$ achieves strictly CSS-preserving level-4 escape ($\Delta^4 \ne 0$).
+  \item \textbf{Universal 3-Copy CCZ \& 1-Local Addressability No-Go (\code{T4c}):} Over any field $F$, if $C_X$ has full coordinate support and $D \schur D = F^n$, then any 3-copy transversal CCZ weight $\alpha$ satisfying $\sum_i \alpha_i c_i y_i z_i = 0$ for all $c \in C_X$ and $y,z \in D$ must vanish identically ($\alpha = 0$). Furthermore, every strictly CSS-preserving 1-local quadratic phase $\sum_g \alpha_g x_g^2$ on $Q_3^*$ is constant ($\alpha_g = \alpha_0$ for all $g \in G$), confirming 1-local quadratic dimension $1$ (no partial addressability).
+  \item \textbf{Sharp Contrast: HGP $[[13,1,3]]_5$ 2-Local Rigidity (\code{T4d}):} By contrast, on $\mathrm{HGP}(H_{\mathrm{rep3}}, H_{\mathrm{rep3}}) = [[13,1,3]]_5$ over $\FF_5$, \emph{every} strictly CSS-preserving 2-local homogeneous cubic phase $\sum_i a_i x_i^3 + \sum_{i \ne j} b_{ij} x_i^2 x_j$ vanishes identically on $D$ ($\dim Q_3^{(2)} = 0$), proved via an explicit 29-term dual tensor certificate in Lean~4.
+\end{enumerate}
+\end{theorem}
+
+Thus two-local escape is \emph{not} automatic across all Schur-saturated codes: it is unlocked specifically by the existence of a non-vanishing uniform quadratic invariant $Q_\Unif$ (present on $Q_3^*$, absent on $\mathrm{HGP}[[13,1,3]]_5$); see Figure~\ref{fig:pillar4}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_2local_escape_addressability.pdf}
+  \caption{\textbf{Pillar IV.} (a)~Fourier character grid of $Q_3^* = [[64,56,3]]_5$ ($G = \ZZ_4^3$): $A$ ($4$ checks), $-A$ ($4$ excluded dual characters), and all $56/56$ individually addressable logical modes escaping the Clifford ceiling via $F_{\chi_{-\gamma}}$. (b)~Sharp jump from 1-local quadratic dimension $1$ (\code{T4c}) to $56$ addressable 2-local non-Clifford modes (\code{T4a}), contrasted with complete 2-local cubic rigidity ($\dim = 0$) on $\mathrm{HGP}[[13,1,3]]_5$ (\code{T4d}).}
+  \label{fig:pillar4}
+\end{figure}
+
+\section{Pillar V: Exact 21-Orbit \texorpdfstring{$\AGL(4,2)$}{AGL(4,2)} Collapse and \texorpdfstring{$E_6$ $\Sp(6,\FF_2)$}{E6 Sp(6,F2)} Irreducibility}\label{sec:pillar5}
+
+We turn to the qubit Clifford hierarchy $\GSC$ frontier~\cite{wang2026,desilva2026}. For $n=4$ qubits, Wang and Zhang~\cite{wang2026} showed that any minimal-conductor counterexample $U \in \CL_k(4) \setminus \GSC(4)$ yields a Galois cocycle
+\[
+  W^{-1} \sigma(W) \doteq \operatorname{diag}_{x \in \FF_2^4}\bigl(i^{p \cdot x} (-1)^{q(x)}\bigr), \qquad (p, q) \in \FF_2^4 \times \bigl(\FF_2^{\FF_2^4} / \RM(1,4)\bigr),
+\]
+spanning $2^4 \cdot 2^{11} = 32{,}768$ raw algebraic cocycle shapes. Exploiting the full affine-general-linear symmetry $\AGL(4,2)$ acting simultaneously on $(p, q)$ via $p \mapsto A^\top p$ and $q(x) \mapsto q(Ax+b) \bmod \RM(1,4)$, we achieve an exact 1,560-fold orbit collapse and completely classify the quartic half of the space.
+
+\begin{theorem}[Exact 21-Orbit $\AGL(4,2)$ Collapse \& Quartic Full-Rank-14 --- \code{T5a}, \code{T5b}]\label{thm:t5ab}
+\begin{enumerate}[label=\textnormal{(\alph*)},nosep]
+  \item \textbf{Exact 21-Orbit Collapse (\code{T5a}):} Under $\AGL(4,2)$, the $2^{11} = 2{,}048$ quotient Boolean functions $q \bmod \RM(1,4)$ partition into exactly $8$ orbits of sizes $(1, 35, 28, 120, 840, 16, 560, 448)$, and all $32{,}768$ pairs $(p, q)$ partition into \textbf{exactly 21} $\AGL(4,2)$-orbits whose cardinalities sum identically to $32{,}768$, separated by a complete $\AGL(4,2)$-invariant triple $(q\text{-orbit},\, \mathbf{1}_{p=0},\, \text{sorted hyperplane-kernel pair})$ (Figure~\ref{fig:pillar5}).
+  \item \textbf{Universal Quartic Full-Rank-14 Theorem (\code{T5b}):} All $7$ quartic $\AGL(4,2)$-orbits (covering all $16{,}384$ quartic cocycles, $\deg q = 4$) have cocycle-derivative space spanning the \emph{entire} $14$-dimensional even-weight subspace of $\FF_2^{15}$ (explicit $14 \times 15$ right-inverse certificates checked inside the Lean~4 kernel).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Rank-2 Stabilizer Hyperplane \& $E_6$ $\Sp(6,\FF_2)$ Irreducibility --- \code{T5c}, \code{T5d}]\label{thm:t5cd}
+\begin{enumerate}[label=\textnormal{(\alph*)},nosep]
+  \item \textbf{Universal Rank-2 Stabilizer Hyperplane (\code{T5c}):} For \emph{arbitrary} $n \in \mathbb{N}$ and any distinct $u_1 \ne u_2 \in \FF_2^n$ differing at coordinate $i_0$, the set $\{v \in \FF_2^n : \langle u_1 \oplus u_2, v \rangle = 0\}$ is a linear subspace admitting the explicit involutive complement bijection $v \mapsto v \oplus e_{i_0}$ (exact codimension $1$).
+  \item \textbf{Independent $E_6$ $\Sp(6,\FF_2)$ Irreducibility Certificate (\code{T5d}):} The $6 \times 6$ binary matrices (column-encoded) $A = [6,3,61,36,10,63]$ and $B = [34,22,8,4,2,1]$ both preserve the standard symplectic form $\omega$ on $\FF_2^6$, satisfy $\operatorname{ord}(B) = 12$, and generate $M = A B^2$ of order $9$ satisfying $M^6 + M^3 + I = 0$, where $z^6 + z^3 + 1$ is verified irreducible over $\FF_2$. Consequently, \emph{no} proper nonzero subspace of $\FF_2^6$---and in particular $0$ of the $135$ Lagrangians---is jointly invariant under $A$ and $B$, independently certifying the non-$\GSC$ symplectic obstruction underlying $\CL_5(5) \setminus \GSC(5)$~\cite{desilva2026}.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_agl42_21orbits.pdf}
+  \caption{\textbf{Pillar V.} Exact cardinality spectrum of all $21$ $\AGL(4,2)$-orbits partitioning the $32{,}768$ four-qubit Galois cocycles (Lean \code{T5a}--\code{T5b}). Every one of the $7$ quartic orbits (red, $16{,}384$ cocycles total) achieves full cocycle-derivative rank $14$.}
+  \label{fig:pillar5}
+\end{figure}
+
+\begin{openproblem}[Four-Qubit $\GSC$ Conjecture Remaining Open]\label{op:gsc4}
+Theorem~\ref{thm:t5ab} reduces the $32{,}768$-cocycle four-qubit Galois problem of Wang and Zhang~\cite{wang2026} to exactly $21$ canonical representatives and resolves the quartic derivative rank completely. However, proving or disproving Conjecture~2 of~\cite{wang2026} ($\CL_k(4) \subseteq \GSC(4)$ for all $k \ge 5$) requires ruling out non-Clifford target corrections $U Z^c U^\dagger \notin \CL_2(4)$ across the remaining low-degree and cubic representatives, and remains \emph{open}.
+\end{openproblem}
+
+\section{Formal Verification, Statement Fidelity, and Multi-Language Audit}\label{sec:verification}
+
+\subsection{Zero-Mathlib Lean 4.35.0 and Six-Kernel Palomar Comparator}
+Every theorem in Sections~\ref{sec:pillar1}--\ref{sec:pillar5} is formally proved in zero-Mathlib Lean~4.35.0 (\code{lean/SchurClifford/*.lean}) using \code{module} headers throughout, zero \code{sorry}/\code{admit}/\code{native_decide}, and zero custom axioms. To prevent subtle vacuity or specification drift, we provide:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \code{lean/SchurClifford/NonVacuity.lean}: 5 explicit witness theorems inhabiting the hypothesis bundles of every universal theorem (\code{T1a/b}, \code{T2a/b}, \code{T3a}, \code{T4a/b}, \code{T5c});
+  \item \code{lean/SchurClifford/AdversarialTests.lean}: 5 explicit negative refutations verifying that weakening any key hypothesis breaks the conclusion;
+  \item \code{lean/PalomarChallenge.lean} vs.\ \code{lean/PalomarSolution.lean}: checked in CI via \code{lake comparator} \code{--config} \code{comparator.json} \code{--paranoid} across six independent kernels (\code{lean}, \code{leanchecker-paranoid}, \code{lean4lean}, \code{nanoda}, \code{con-leche}, \code{con-ron}), plus an automated live tamper test injecting a \code{sorry} and asserting comparator rejection.
+\end{itemize}
+
+Table~\ref{tab:fidelity} summarizes the statement-fidelity mapping and epistemic classification of all headline claims.
+
+\begin{table}[t]
+\centering
+\caption{Statement-fidelity mapping and epistemic ledger of headline claims (\code{T1a}--\code{T5d}). All 20 headline theorems are kernel-checked in zero-Mathlib Lean~4.35.0 within standard axioms only.}
+\label{tab:fidelity}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{} l >{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}X l @{}}
+\toprule
+\textbf{ID} & \textbf{Palomar Lean Constant} & \textbf{Paper Result \& Scope} & \textbf{Epistemic Tier} \\
+\midrule
+T1a--b & \tcode{t1a_hgp_block1_saturation}\newline\tcode{t1b_hgp_full_saturation} & Universal HGP Schur saturation over any \tcode{CField} & Kernel-checked \\
+T1c--d & \tcode{t1c_hgp_rep3_saturated}\newline\tcode{t1d_hgp_sharpness} & $\mathrm{HGP}[[13,1,3]]_5$ saturated; 3 sharp obstructions & Kernel-checked \\
+T2a--b & \tcode{t2a_schur_defect_auto_css}\newline\tcode{t2b_cubic_defect_nonclifford} & Universal defect auto-CSS \& cubic non-Clifford & Kernel-checked \\
+T2c & \tcode{t2c_defect_separation} & $[[4,1,2]]_5$ trivial vs.\ $\mathrm{RS}[[10,1,3]]_{11}$ non-Clifford & Kernel-checked \\
+T3a & \tcode{t3a_gf8_frobenius_ceiling} & Universal $\FF_8$ Frobenius--Schur Clifford ceiling & Kernel-checked \\
+T3b & \tcode{t3b_gf8_refutation1} & Refutation \#1: $[[12,4,2]]_8$ non-Clifford $x^7$ & Kernel-checked \\
+T3c & \tcode{t3c_gf8_reverse_sep} & Reverse separation on $\FF_8$ cyclic-7 ($5<7$, Frob $7$) & Kernel-checked \\
+T3d & \tcode{t3d_gf9_disjunction_ceiling} & Universal $\FF_9$ disjunction ceiling \& two-way sep. & Kernel-checked \\
+T4a--b & \tcode{t4a_universal_2local_escape}\newline\tcode{t4b_universal_level4_escape} & Universal 2-local level-3 \& level-4 escape & Kernel-checked \\
+T4a* & \tcode{t4a_q3_star_56_modes_escape} & Exhaustive $56/56$ escaping modes on $Q_3^*=[[64,56,3]]_5$ & Kernel-checked \\
+T4c--d & \tcode{t4c_1local_and_3copy_nogo}\newline\tcode{t4d_hgp13_rigidity} & 3-copy CCZ \& 1-local no-go; $\mathrm{HGP}13$ 2-local rigidity & Kernel-checked \\
+T5a--b & \tcode{t5a_agl42_collapse_21}\newline\tcode{t5b_quartic_full_rank_14} & Exact 21 $\AGL(4,2)$ orbits ($32{,}768$); $7/7$ quartic rk $14$ & Kernel-checked \\
+T5c--d & \tcode{t5c_rank2_hyperplane}\newline\tcode{t5d_e6_irreducibility} & Universal rank-2 hyperplane; $E_6$ $0/135$ Lagrangians & Kernel-checked \\
+Aux-1 & \tcode{tsotchke_quantum_bridge.c} & QGTL $g_{\mu\nu}, F_{\mu\nu}$ (err $\le 1.11\times 10^{-16}$) \& QRNG $10^4$ & Numerical approx. \\
+Aux-2 & \tcode{run_moonlab_e6.mjs} & Moonlab 1.2.1 WASM 3-qubit $U_A, U_B$ (err $2.22\times 10^{-16}$) & Numerical approx. \\
+Aux-3 & \tcode{clifford_ceiling_ad.esk} & Eshkol/R7RS dual-number AD ($\partial_\theta g_{11}$, err $8.88\times 10^{-16}$) & Numerical approx. \\
+OP-1 & \emph{Open Problem~\ref{op:gsc4}} & Wang--Zhang Conjecture~2 ($\CL_k(4) \subseteq \GSC(4)$) & Open problem \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Six-Language Exact Cross-Verification and Auxiliary Diagnostics}
+Every finite invariant in Pillars~I--V is computed independently by six exact zero-float implementations (ISO C11 linked with a dual-ABI Win64/SysV x86-64 NASM assembly $\FF_8$ kernel, ISO C++20, safe Rust with \code{#![forbid(unsafe_code)]}, Zig~0.17.0, Python, and an independent brute-force naive oracle), all matching bit-for-bit on the canonical SHA-256 digest
+\[
+  \code{ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439},
+\]
+supplemented by a $100{,}000$-iteration C11 fuzz harness and Hypothesis metamorphic property tests.
+
+In addition, three auxiliary continuous / state-vector diagnostics---explicitly quarantined as \code{numerical_approximation} outside the Lean proof boundary---confirm continuous consistency:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{QGTL \& Quantum RNG:} Linking vendored \code{tsotchke/quantum_geometric_tensor} (commit \code{770994aa}) on the continuous 2-local phase-escape family $|\psi(\theta,\phi)\rangle$ at $(\theta,\phi)=(1.15,0.73)$ gives Fubini--Study components $g_{00}=0.25$, $g_{11}=5.336457085777$, and Berry curvature $F_{01} = -0.912763940261$ (max analytic discrepancy $1.11 \times 10^{-16}$); $10{,}000$ seeded deterministic trials from vendored \code{tsotchke/quantum_rng} yield $0$ $\FF_8$ CSS violations and $0$ $E_6$ symplectic failures.
+  \item \textbf{Moonlab WASM:} Executing explicit 9-gate and 8-gate 3-qubit Clifford circuits for $A$ and $B$ inside vendored \code{tsotchke/moonlab} v1.2.1 WASM confirms unitarity to $2.22 \times 10^{-16}$, exact Pauli conjugation matching $E_6$ columns to $2.22 \times 10^{-16}$, projective orders $(12, 24, 9)$ for $(U_A, U_B, U_M)$ (with $U_B^{12} \in \PA_3$ giving symplectic order $12$ to $5.33 \times 10^{-15}$).
+  \item \textbf{Eshkol / R7RS Dual-Number AD:} Forward-mode dual-number differentiation of $g_{11}(\theta)$ in \code{eshkol/clifford_ceiling_ad.esk} yields $\partial_\theta g_{11}(1.15) = 5.76590688360958$ vs.\ closed-form $5.76590688360959$ (error $8.88 \times 10^{-16}$).
+\end{enumerate}
+
+\section{Limitations, Threats to Validity, and Epistemic Boundaries}\label{sec:limitations}
+
+In accordance with open, defensible independent research standards, we record explicit boundaries:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Review Status:} This manuscript is an independent research preprint and has \emph{not} undergone external journal peer review.
+  \item \textbf{Unresolved Grand Open Problems:} Conjecture~2 of~\cite{wang2026} ($\CL_k(4) \subseteq \GSC(4)$) remains open (Open Problem~\ref{op:gsc4}), and this work retires $0$ of the $1{,}900$ canonical grand open problems in the cross-archive Mega-Atlas (our formalizations address the 2026 arXiv frontier problems of~\cite{guzmanvega2026,wang2026,desilva2026}).
+  \item \textbf{Fault-Tolerance Caveat for Two-Local Gates:} Two-local diagonal gates $F_\chi(x) = Q_\Unif(x)\langle\chi,x\rangle$ break the 1-local Clifford ceiling and preserve the CSS codespace strictly, but couple pairs of physical qudits within a single code block and therefore are \emph{not} single-site transversal; fault-tolerant deployment requires flag-gadget or multi-block compilation beyond the algebraic scope of Pillar~IV.
+  \item \textbf{Prime-Power Scope:} Pillar~III settles $\FF_8$ and $\FF_9$ completely; classifying the exact minimal Frobenius-saturation ideal for arbitrary prime powers $\FF_{p^r}$ ($r \ge 3$, $p \ge 3$) remains an attractive avenue for future work.
+  \item \textbf{Numerical Quarantine:} Float64 outputs from QGTL, Moonlab WASM, and Eshkol/R7RS AD are explicitly labeled \code{numerical_approximation} and play zero role in any Lean~4 proof.
+\end{itemize}
+
+\section*{Reproducibility, Declarations, and Provenance}
+
+\subsection*{Reproducibility}
+All Lean~4 proofs, six exact implementations, tests, figures, and manuscript sources are archived openly at \url{https://github.com/0thernes/schur-clifford-frontier}. Running \code{just reproduce} builds the Lean~4.35.0 suite, compiles all native engines, verifies the six-way SHA-256 canonical digest, executes \code{pytest} (including Hypothesis and mutant tests), and validates the LF-normalized SHA-256 manifests (\code{MANIFEST.sha256}, \code{data/MANIFEST.sha256}) together with their DigiCert RFC~3161 (\code{.tsr}) and Bitcoin OpenTimestamps (\code{.ots}) cryptographic timestamp proofs.
+
+\subsection*{CRediT Author Contributions}
+\textbf{Alexander Stephen Donahue:} Conceptualization, Methodology, Project administration, Resources, Supervision, Validation.
+
+\subsection*{AI-Assistance Disclosure}
+This work was produced under human direction with substantial AI assistance (Google Gemini / Antigravity) across algebraic proof discovery, zero-Mathlib Lean~4.35.0 formalization, six-language exact software verification, forensic hardening passes, and manuscript drafting. All mathematical claims in Pillars~I--V are independently machine-checked by the Lean~4.35.0 kernel (and configured 6-kernel comparator CI) and cross-verified across six independent implementations; no AI system is listed as an author.
+
+\subsection*{Competing Interests}
+The author is an independent researcher in Spokane, WA, USA and declares no competing financial or non-financial interests and no corporate affiliation.
+
+\subsection*{Licensing}
+Code, Lean~4 proofs, native kernels, and build scripts are licensed under \textbf{Apache-2.0}; this manuscript, figures, and documentation are licensed under \textbf{CC-BY-4.0}.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

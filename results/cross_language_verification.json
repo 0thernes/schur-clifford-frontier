@@ -1,0 +1,77 @@
+{
+  "auxiliary_numerical_checks": {
+    "eshkol_r7rs_ad": {
+      "abs_err": 8.88178419700125e-16,
+      "dg11_ad": 5.76590688360958,
+      "dg11_analytic": 5.76590688360959,
+      "epistemic_tier": "numerical_approximation",
+      "g11": 5.33645708577705,
+      "runtime": "embedded_r7rs_evaluator_on_eshkol_source",
+      "theta": 1.15,
+      "verified": true
+    },
+    "moonlab_wasm_e6": {
+      "epistemic_tier": "numerical_approximation",
+      "num_qubits": 3,
+      "projective_order_A": 12,
+      "projective_order_B": 24,
+      "projective_order_M": 9,
+      "simulator": "moonlab_wasm_1.2.1",
+      "symp_cols_A": [
+        6,
+        3,
+        61,
+        36,
+        10,
+        63
+      ],
+      "symp_cols_B": [
+        34,
+        22,
+        8,
+        4,
+        2,
+        1
+      ],
+      "symp_max_conj_err_A": 2.22e-16,
+      "symp_max_conj_err_B": 2.22e-16,
+      "symplectic_order_B_12_err": 5.329e-15,
+      "unitarity_err_A": 2.22e-16,
+      "unitarity_err_B": 2.22e-16,
+      "verified": true
+    },
+    "tsotchke_qgtl_qrng": {
+      "epistemic_tier": "numerical_approximation",
+      "qgtl": {
+        "analytic_err_f01": 1.11e-16,
+        "analytic_err_g00": 0.0,
+        "analytic_err_g11": 0.0,
+        "analytic_match": true,
+        "f01": -0.912763940261,
+        "f10": 0.912763940261,
+        "g00": 0.25,
+        "g01": -0.0,
+        "g11": 5.336457085777,
+        "phi": 0.73,
+        "theta": 1.15
+      },
+      "qrng": {
+        "e6_symp_failures": 0,
+        "gf8_css_failures": 0,
+        "seeded_deterministic": true,
+        "trials": 10000
+      }
+    }
+  },
+  "canonical_sha256": "ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439",
+  "exact_engine_digests": {
+    "c11_x86_64_asm": "ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439",
+    "cpp20": "ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439",
+    "independent_naive_oracle": "ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439",
+    "python_engine": "ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439",
+    "rust_safe": "ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439",
+    "zig_0_17": "ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439"
+  },
+  "exact_engines_all_identical": true,
+  "exact_engines_count": 6
+}

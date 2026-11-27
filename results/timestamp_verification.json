@@ -1,0 +1,43 @@
+{
+  "timestamp_utc": "2026-11-27T14:23:29Z",
+  "targets": {
+    "data/MANIFEST.sha256": {
+      "sha256": "c82c7b19dce46b873f843225f8e445b6153c5e314344bb1569954d365e6e5103",
+      "tsr": "data/MANIFEST.sha256.tsr",
+      "ots": "data/MANIFEST.sha256.ots",
+      "ots_calendars": [
+        "https://a.pool.opentimestamps.org/digest",
+        "https://b.pool.opentimestamps.org/digest",
+        "https://a.pool.eternitywall.com/digest"
+      ],
+      "verify_tsr": {
+        "ok": true,
+        "detail": "RFC 3161 message imprint matches SHA-256 exactly"
+      },
+      "verify_ots": {
+        "ok": true,
+        "detail": "OTS v1 digest matches SHA-256 (880 bytes)"
+      },
+      "negative_tamper_rejected": true
+    },
+    "MANIFEST.sha256": {
+      "sha256": "bc811a0488cd07e55626a44afff9ada354cd51a6cf3b2cff941ea91ca61ae939",
+      "tsr": "MANIFEST.sha256.tsr",
+      "ots": "MANIFEST.sha256.ots",
+      "ots_calendars": [
+        "https://a.pool.opentimestamps.org/digest",
+        "https://b.pool.opentimestamps.org/digest",
+        "https://a.pool.eternitywall.com/digest"
+      ],
+      "verify_tsr": {
+        "ok": true,
+        "detail": "RFC 3161 message imprint matches SHA-256 exactly"
+      },
+      "verify_ots": {
+        "ok": true,
+        "detail": "OTS v1 digest matches SHA-256 (880 bytes)"
+      },
+      "negative_tamper_rejected": true
+    }
+  }
+}

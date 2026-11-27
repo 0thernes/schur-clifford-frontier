@@ -1,0 +1,38 @@
+'SchurClifford.Palomar.t1a_hgp_block1_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t1b_hgp_full_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t1c_hgp_rep3_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t1d_hgp_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t2a_schur_defect_auto_css' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t2b_cubic_defect_nonclifford' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t2c_defect_separation' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t3a_gf8_frobenius_ceiling' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t3b_gf8_refutation1' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t3c_gf8_reverse_sep' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t3d_gf9_disjunction_ceiling' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t4a_universal_2local_escape' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t4b_universal_level4_escape' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t4a_q3_star_56_modes_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t4c_1local_and_3copy_nogo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t4d_hgp13_rigidity' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t5a_agl42_collapse_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.Palomar.t5b_quartic_full_rank_14' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t5c_rank2_hyperplane' depends on axioms: [propext, Quot.sound]
+'SchurClifford.Palomar.t5d_e6_irreducibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar1_hgp_hypotheses_inhabited' depends on axioms: [propext, Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar2_defect_hypotheses_inhabited' depends on axioms: [propext, Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar3_gf8_hypotheses_inhabited' depends on axioms: [propext, Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar4_2local_hypotheses_inhabited' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SchurClifford.NonVacuity.nv_pillar5_rank2_hypotheses_inhabited' depends on axioms: [propext]
+'SchurClifford.AdversarialTests.adv_hgp_false_variant_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SchurClifford.AdversarialTests.adv_defect_false_variant_refuted' depends on axioms: [propext, Quot.sound]
+'SchurClifford.AdversarialTests.adv_gf8_naive_classical_ceiling_refuted' depends on axioms: [propext, Quot.sound]
+'SchurClifford.AdversarialTests.adv_q3_1local_addressability_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SchurClifford.AdversarialTests.adv_e6_lagrangian_invariance_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

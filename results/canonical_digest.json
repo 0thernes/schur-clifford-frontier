@@ -1,0 +1,9 @@
+{
+  "canonical_bytes_len": 1076,
+  "canonical_sha256": "ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439",
+  "engines_verified": {
+    "independent_naive_oracle": "ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439",
+    "python_engine": "ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439"
+  },
+  "epistemic_tier": "exact_finite_algebraic_computation"
+}

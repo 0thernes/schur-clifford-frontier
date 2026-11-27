@@ -1,0 +1,12 @@
+---
+description: Canonical project and Build Standard v1.2.0 rules for schur-clifford-frontier
+globs:
+alwaysApply: true
+---
+
+Follow `AGENTS.md` as the canonical project instruction file.
+
+- Keep `VERSION`, `pyproject.toml`, `CITATION.cff`, `native/rust/Cargo.toml`, and `CHANGELOG.md` synchronized.
+- Never add PR templates, Dependabot/Renovate configs, commit-signing configs, or `.github/copilot-instructions.md`.
+- Preserve zero-Mathlib, zero-`sorry`, zero-custom-axiom status across `lean/SchurClifford/*.lean` and verify `results/lean_axioms.txt` matches `README.md` byte-for-byte via `python scripts/check_readme_axioms.py`.
+- Keep exact six-engine digest consensus (`ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439`) intact and quarantine float64 diagnostics under `"epistemic_tier": "numerical_approximation"`.

@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+version = 1
+SPDX-PackageName = "schur-clifford-frontier"
+SPDX-PackageSupplier = "Alexander Stephen Donahue <0_0@0thernes.art>"
+SPDX-PackageDownloadLocation = "https://github.com/0thernes/schur-clifford-frontier"
+
+[[annotations]]
+path = ["lean/**", "src/**", "reference/**", "native/**", "eshkol/**", "scripts/**", "tests/**", "spec/**", ".github/**", "justfile", "pyproject.toml"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Alexander Stephen Donahue"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["paper/**", "docs/**", "site/**", "README.md", "CLAIMS.md", "LIMITATIONS.md", "REPLICATION.md", "ERRATA.md", "CHANGELOG.md", "ROADMAP.md", "HARDENING_LOG.md", "HARDENING_INDEX.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "SUPPORT.md", "AGENTS.md", "CLAUDE.md", "GEMINI.md", "llms.txt", "llms-full.txt", "CITATION.cff", "formalization.yaml"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Alexander Stephen Donahue"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["third_party/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Upstream Tsotchke authors (see THIRD_PARTY_NOTICES.md and per-package LICENSE files)"
+SPDX-License-Identifier = "MIT"

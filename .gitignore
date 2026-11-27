@@ -1,0 +1,57 @@
+# Python / virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+coverage/
+.coverage
+
+# Lean 4 build caches
+lean/.lake/
+lean/lake-packages/
+
+# Native build outputs
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.out
+*.so
+*.dylib
+*.dll
+native/rust/target/
+native/zig/.zig-cache/
+native/zig/zig-out/
+native/zig/schur_verifier
+native/c/clifford_ceiling_c11
+native/c/clifford_ceiling_c11_portable
+native/c/clifford_ceiling_c11_san
+native/c/fuzz_schur
+native/c/fuzz_schur_san
+native/c/tsotchke_quantum_bridge
+native/cpp/schur_tensor_cpp20
+
+# Paper intermediates
+paper/build/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+
+# Secrets & OS junk
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

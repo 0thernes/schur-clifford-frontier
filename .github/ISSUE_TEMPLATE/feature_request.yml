@@ -1,0 +1,19 @@
+name: Research Extension or Feature Proposal
+description: Propose a new theorem, code family, native verification backend, or documentation improvement
+title: "[Proposal]: "
+labels: ["issue"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Mathematical or Engineering Motivation
+      placeholder: Describe the problem, target code family, or frontier theorem.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification Plan
+      placeholder: How should the extension be verified (zero-Mathlib Lean 4, exact native engine, property test)?
+    validations:
+      required: true

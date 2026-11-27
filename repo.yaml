@@ -1,0 +1,121 @@
+standard: "1.2.0"
+name: schur-clifford-frontier
+description: "Zero-Mathlib Lean 4.35.0 proofs and six-engine exact verification resolving four Clifford-ceiling open problems and reducing the 32,768 four-qubit Galois cocycles to 21 AGL(4,2)-orbits."
+owner: 0thernes
+year: 2026
+project_type: research
+stack:
+  - python
+  - rust
+  - c-cpp
+  - zig
+  - node
+  - other
+flags:
+  public: true
+  package: true
+  visual: true
+  ui: true
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: false
+  concurrent: false
+  numeric: true
+  experimental: false
+  ml: false
+  formal: true
+items:
+  A01: { status: done, evidence: "README.md" }
+  A02: { status: done, evidence: "README.md shields.io badge ribbon" }
+  A03: { status: done, evidence: "README.md Quickstart section" }
+  A04: { status: done, evidence: "README.md Usage Examples section" }
+  A05: { status: done, evidence: "README.md embeds docs/media/fig1..4 PNGs" }
+  A06: { status: done, evidence: "LICENSE (Apache-2.0) + LICENSE-DOCS (CC-BY-4.0) + REUSE.toml" }
+  A07: { status: done, evidence: "CHANGELOG.md" }
+  A08: { status: done, evidence: "VERSION (1.0.0) synced with pyproject.toml, CITATION.cff, Cargo.toml, CHANGELOG.md" }
+  A09: { status: done, evidence: "tests/test_all.py" }
+  A10: { status: done, evidence: ".github/workflows/ci.yml runs on push" }
+  A11: { status: done, evidence: ".github/workflows/release.yml triggered on tags: v*" }
+  A12: { status: done, evidence: ".gitignore" }
+  A13: { status: done, evidence: ".gitattributes and .editorconfig" }
+  A14: { status: done, evidence: "CONTRIBUTING.md" }
+  A15: { status: done, evidence: "CODE_OF_CONDUCT.md" }
+  A16: { status: done, evidence: "SECURITY.md" }
+  A17: { status: done, evidence: "SUPPORT.md" }
+  A18: { status: done, evidence: ".github/ISSUE_TEMPLATE/{bug_report,feature_request,config}.yml (zero PR template)" }
+  A19: { status: done, evidence: "GitHub About description, homepage URL, and research topics configured via gh repo edit" }
+  A20: { status: done, evidence: "docs/architecture.md and full docs/ hub" }
+  A21: { status: done, evidence: "docs/adr/0001-zero-mathlib-lean4-and-six-engine-verification.md" }
+  A22: { status: done, evidence: "CITATION.cff" }
+  A23: { status: done, evidence: "Clean main-only git history with verified author identity" }
+  A24: { status: done, evidence: "Zero secrets, build artifacts, or >5MB files committed" }
+  A25: { status: done, evidence: ".github/workflows/ci.yml tests ubuntu-latest, windows-latest, macos-latest" }
+  A26: { status: done, evidence: "docs/media/social-preview.svg" }
+  A27: { status: done, evidence: ".github/workflows/pages.yml with deploy-pages publishing site/" }
+  A28: { status: done, evidence: "pyproject.toml and native/rust/Cargo.toml" }
+  A29: { status: done, evidence: "ROADMAP.md" }
+  A30: { status: done, evidence: ".github/labels.yml defining all 10 finding taxonomy labels including blindspot" }
+  A31: { status: done, evidence: "justfile with one-word commands" }
+  A32: { status: done, evidence: "AGENTS.md (<32KiB), CLAUDE.md (@AGENTS.md), GEMINI.md, .cursor/rules/build-standard.mdc, llms.txt, llms-full.txt" }
+  A33: { status: done, evidence: ".env.example and docs/configuration.md" }
+  A34: { status: n/a, note: "No persistent network service (service: false)" }
+  A35: { status: done, evidence: "docs/operations.md documenting git bundle backup and offsite mirror protocol" }
+  A36: { status: n/a, note: "No deployed production service (deployed: false)" }
+  A37: { status: n/a, note: "No performance or latency claims made (perf: false)" }
+  A38: { status: done, evidence: "site/index.html and site/blueprint/index.html built to WCAG 2.2 AA contrast, semantic landmarks, keyboard navigation, and lang=en" }
+  A39: { status: done, evidence: "THIRD_PARTY_NOTICES.md attributing QGTL, QRNG, Moonlab WASM, and toolchains" }
+  A40: { status: n/a, note: "Repository ships no runtime AI model or SDK (ai: false)" }
+  A41: { status: done, evidence: "UPGRADING.md" }
+  A42: { status: done, evidence: "README.md Maintenance Status section and repostatus badge" }
+  A43: { status: done, evidence: "examples/quickstart.py and examples/README.md" }
+  A44: { status: done, evidence: "docs/faq.md and docs/glossary.md" }
+  A45: { status: n/a, note: "No personal data collected, stored, or logged (personal_data: false)" }
+  B01: { status: done, evidence: "justfile reproduce target" }
+  B02: { status: done, evidence: "lean/lean-toolchain, requirements.lock.txt, native/rust/Cargo.lock" }
+  B03: { status: done, evidence: "Zero-float exact engines produce identical SHA-256 across repeated runs and 3 OSes" }
+  B04: { status: done, evidence: "CLAIMS.md" }
+  B05: { status: done, evidence: "Every claim T1a-T5d backed by Lean theorem + exact test in tests/test_all.py" }
+  B06: { status: done, evidence: "lean/SchurClifford/AdversarialTests.lean + negative tamper tests in tests/test_all.py and stamp_timestamps.py" }
+  B07: { status: done, evidence: "Regression tests in tests/test_all.py including NASM macro consistency and exact rank guards" }
+  B08: { status: done, evidence: "Golden canonical SHA-256 snapshot in results/canonical_digest.json and data/canonical_certificates.json" }
+  B09: { status: n/a, note: "No external network API or wire protocol (api: false)" }
+  B10: { status: done, evidence: "Hypothesis property-based tests in tests/test_all.py" }
+  B11: { status: done, evidence: "6-way exact differential testing across Python, Oracle, C11+NASM, C++20, Rust, Zig" }
+  B12: { status: done, evidence: "Independent brute-force naive oracle in reference/oracle.py" }
+  B13: { status: done, evidence: "Semantic mutant detection tests in tests/test_all.py verifying verifier catches injected mutants" }
+  B14: { status: done, evidence: "Metamorphic AGL(4,2) orbit invariance and symplectic preservation tests in tests/test_all.py" }
+  B15: { status: done, evidence: "100,000-iteration fuzz harness plus libfuzzer LLVMFuzzerTestOneInput target in native/c/fuzz_schur.c" }
+  B16: { status: done, evidence: "ASan/UBSan (-fsanitize=address,undefined) runs in native/c/Makefile and .github/workflows/ci.yml" }
+  B17: { status: done, evidence: "ruff and cargo clippy -D warnings enforced locally and in CI" }
+  B18: { status: done, evidence: "mypy strict check, gcc/g++ -Wall -Wextra -Werror, Rust and Zig static type checking" }
+  B19: { status: n/a, note: "All exact engines and Lean proofs are single-threaded deterministic (concurrent: false)" }
+  B20: { status: done, evidence: "Float64 diagnostics quarantined under numerical_approximation with <= 5.33e-15 analytic agreement; core algebra is 100% exact integer arithmetic" }
+  B21: { status: n/a, note: "No runtime service for fault injection (service: false)" }
+  B22: { status: done, evidence: "lean/ zero-Mathlib Lean 4.35.0 suite with 30 audited targets and 6-kernel comparator" }
+  B23: { status: done, evidence: "spec/SchurCliffordStateMachine.tla TLA+ specification" }
+  B24: { status: done, evidence: "Zero-Mathlib Lean 4.35.0 kernel proofs + safe Rust (#![forbid(unsafe_code)]) + Zig ReleaseSafe" }
+  B25: { status: done, evidence: "native/c/cbmc_harness.c bounded model checking harness" }
+  B26: { status: n/a, note: "No speed or throughput claims (perf: false)" }
+  B27: { status: n/a, note: "No performance tracking claims (perf: false)" }
+  B28: { status: n/a, note: "Pure mathematical proof & exact algebra, no empirical statistical trials (experimental: false)" }
+  B29: { status: n/a, note: "Pure mathematical proof & exact algebra (experimental: false)" }
+  B30: { status: n/a, note: "Pure mathematical proof & exact algebra (experimental: false)" }
+  B31: { status: n/a, note: "Pure mathematical proof & exact algebra (experimental: false)" }
+  B32: { status: n/a, note: "Pure mathematical proof & exact algebra (experimental: false)" }
+  B33: { status: n/a, note: "No ML model training or selection (ml: false)" }
+  B34: { status: n/a, note: "No runtime AI model evaluation harness (ai: false)" }
+  B35: { status: done, evidence: "Report-only gitleaks and pip-audit steps in .github/workflows/ci.yml" }
+  B36: { status: done, evidence: "docs/threat-model.md" }
+  B37: { status: done, evidence: "SHA256SUMS generated in .github/workflows/ci.yml and .github/workflows/release.yml" }
+  B38: { status: done, evidence: "actions/attest-build-provenance in .github/workflows/ci.yml and .github/workflows/release.yml" }
+  B39: { status: n/a, note: "Data manifest data/MANIFEST.sha256 is provided even though experimental flag is false" }
+  B40: { status: done, evidence: "docs/run-log.md" }
+  B41: { status: done, evidence: "LIMITATIONS.md with explicit real-vs-metaphor table" }
+  B42: { status: done, evidence: "CLAIMS.md explicit falsification criteria per claim" }
+  B43: { status: done, evidence: "REPLICATION.md" }
+  B44: { status: done, evidence: "REPLICATION.md Replication Log table with dated clean-room entries" }
+  B45: { status: done, evidence: "docs/reviews/red-team-review.md" }

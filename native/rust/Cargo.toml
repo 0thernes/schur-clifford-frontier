@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+[package]
+name = "schur-clifford-rs"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Safe Rust exact algebraic verifier for Schur-Clifford Frontier (Pillars I-V)"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

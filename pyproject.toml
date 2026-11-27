@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schur-clifford-frontier"
+version = "1.0.0"
+description = "Machine-verified proofs and six-language exact verification of the Clifford ceiling, prime-power Frobenius obstructions, two-local escape, and the 21-orbit AGL(4,2) reduction."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Alexander Stephen Donahue", email = "0_0@0thernes.art" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "hypothesis>=6.100",
+  "pyyaml>=6.0",
+  "jsonschema>=4.20",
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+  "ruff>=0.6",
+  "mypy>=1.11",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

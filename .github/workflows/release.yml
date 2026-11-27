@@ -1,0 +1,57 @@
+name: Archival Release & SLSA Provenance
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify VERSION tag consistency & compute SHA256SUMS
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          FILE_VER="$(tr -d '[:space:]' < VERSION)"
+          test "$TAG_VER" = "$FILE_VER"
+          sha256sum \
+            dist/Donahue_2026_schur_clifford_frontier.pdf \
+            dist/arxiv_submission.tar.gz \
+            data/canonical_certificates.json \
+            MANIFEST.sha256 \
+            MANIFEST.sha256.tsr \
+            MANIFEST.sha256.ots \
+            CHECKSUMS.sha256 > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Attest release artifact build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/Donahue_2026_schur_clifford_frontier.pdf
+            dist/arxiv_submission.tar.gz
+            MANIFEST.sha256
+            SHA256SUMS
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/Donahue_2026_schur_clifford_frontier.pdf \
+            dist/arxiv_submission.tar.gz \
+            MANIFEST.sha256 \
+            MANIFEST.sha256.tsr \
+            MANIFEST.sha256.ots \
+            CHECKSUMS.sha256 \
+            SHA256SUMS \
+            --title "schur-clifford-frontier ${GITHUB_REF_NAME}" \
+            --notes-file CHANGELOG.md || true
