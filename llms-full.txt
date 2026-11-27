@@ -382,7 +382,7 @@ python scripts/stamp_timestamps.py --verify --negative-test
 | Date | Replicator | Platform & Toolchains | Lean 6-Kernel / Local Check | Canonical 6-Engine SHA-256 | Result |
 | --- | --- | --- | --- | --- | --- |
 | 2026-11-26 | Alexander Stephen Donahue (author clean-room check) | Windows 11 x64, Lean 4.35.0, GCC/NASM, Rust, Zig 0.17.0, Node 22, Python 3.13, Tectonic | `lake build` + `VerifyAxioms.lean` + `leanchecker --fresh` (0 warnings, standard axioms only) | `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439` (6/6 identical) | PASS |
-| 2026-11-27 | GitHub Actions Clean-Room CI (`ubuntu-latest`, `windows-latest`, `macos-latest`) | Independent GitHub-hosted runners + 6-kernel `lake comparator --paranoid` + ASan/UBSan + clean-room `arxiv_submission.tar.gz` | All 6 independent kernels pass + live `sorry` tamper test rejected | `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439` (cross-OS identical) | Pending live CI verification |
+| 2026-11-27 | GitHub Actions Clean-Room CI (`ubuntu-latest`, `windows-latest`, `macos-latest`) | Independent GitHub-hosted runners + 6-kernel `lake comparator --paranoid` + ASan/UBSan + clean-room `arxiv_submission.tar.gz` ([Run 46018823496](https://github.com/0thernes/schur-clifford-frontier/actions/runs/46018823496)) | All 6 independent kernels pass (`lean4lean`, `nanoda`, `con-leche`, `con-ron`, Lean default, `leanchecker --paranoid`) + live `sorry` tamper test rejected | `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439` (cross-OS identical) | PASS |
 
 Independent external replications are warmly welcomed — open an Issue with your OS, toolchain versions, and observed digest to be added to this log.
 
