@@ -10,7 +10,7 @@ Complete line-by-line, token-by-token audit trail executed across **3 full foren
 | --- | --- | ---: | ---: | ---: | --- |
 | **Cycle 1** | Whole-repo structural, syntax, kernel performance, ABI, YAML, LaTeX, template hygiene, and statement-fidelity audit | 21 | 21 | 0 | 98.6% pre-commit -> 100.0% post-commit |
 | **Cycle 2** | Deep cross-file token consistency, table layout, exact constant fidelity, link integrity, clean-room arXiv rebuild, `llms-full.txt` & `README.md` axiom sync | 4 | 4 | 0 | 100.0% (post-commit verified) |
-| **Cycle 3** | Final zero-defect regression sweep: Lean `lake build` + `VerifyAxioms.lean`, `pytest`/`ruff`/`mypy`, `Audit-Repo.ps1`, manifest & RFC 3161/OTS negative tamper verification, live GitHub 6-kernel CI confirmation | 0 | 0 | 0 | **100.0% (Structure / Completion / Core)** |
+| **Cycle 3** | Live clean-room GitHub Actions CI across Ubuntu/Windows/macOS + 6-kernel `lake comparator --paranoid`, Linux glibc portability fix, exported-theorem tamper test fix, re-stamped manifests, final `Audit-Repo.ps1` | 2 | 2 | 0 | **100.0% (Structure / Completion / Core)** |
 
 ---
 
@@ -53,7 +53,12 @@ Complete line-by-line, token-by-token audit trail executed across **3 full foren
 
 ---
 
-## Cycle 3 — Final Zero-Defect Regression, Playbook 10-Pass Review & Live CI Gate
+## Cycle 3 — Live Cross-OS CI, Six-Kernel Comparator & Final Zero-Defect Regression
+
+| ID | Class | Location | Finding | Resolution & Verification |
+| --- | --- | --- | --- | --- |
+| C3-01 | `error` | `native/c/Makefile`, `native/c/tsotchke_quantum_bridge.c` | On Linux glibc (`ubuntu-latest`), `-std=c11` without `_POSIX_C_SOURCE` hid `pid_t` required by vendored `third_party/quantum_rng/src/quantum_rng/quantum_rng.h`. | Added `-D_POSIX_C_SOURCE=200809L` in `Makefile` and `#ifndef _WIN32` `#include <sys/types.h>` in `tsotchke_quantum_bridge.c`; verified green on Ubuntu Linux CI with ASan/UBSan and 6-way SHA-256 consensus. |
+| C3-02 | `hole` | `.github/workflows/ci.yml` (live tamper rejection step) | Appending an unreferenced `theorem tamper_sorry_probe : False := by sorry` to `PalomarSolution.lean` was pruned by `lake comparator` (which only exports the 20 declarations in `PalomarChallenge.lean`), so the tamper test did not perturb an exported proof. | Updated the tamper test to replace the proof body of exported `t5d_e6_irreducibility` with `by sorry`, proving `lake comparator --config comparator.json --paranoid` rejects tampered exported proofs while accepting the genuine solution across all 6 kernels (`lean`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`). |
 
 ### Playbook v1.3 Ten-Pass Manuscript & Artifact Verification Scorecard
 

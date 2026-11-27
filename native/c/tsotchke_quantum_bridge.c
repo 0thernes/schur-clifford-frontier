@@ -11,6 +11,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifndef _WIN32
+#include <sys/types.h>
+#endif
 
 #include "quantum_geometric/distributed/differential_geometry.h"
 #include "quantum_rng/quantum_rng.h"

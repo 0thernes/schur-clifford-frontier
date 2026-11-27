@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-11-27T14:23:29Z",
+  "timestamp_utc": "2026-11-27T14:39:12Z",
   "targets": {
     "data/MANIFEST.sha256": {
       "sha256": "c82c7b19dce46b873f843225f8e445b6153c5e314344bb1569954d365e6e5103",
@@ -16,12 +16,12 @@
       },
       "verify_ots": {
         "ok": true,
-        "detail": "OTS v1 digest matches SHA-256 (880 bytes)"
+        "detail": "OTS v1 digest matches SHA-256 (775 bytes)"
       },
       "negative_tamper_rejected": true
     },
     "MANIFEST.sha256": {
-      "sha256": "bc811a0488cd07e55626a44afff9ada354cd51a6cf3b2cff941ea91ca61ae939",
+      "sha256": "2b9ff8ff5e60bcde19226321cf83785b2b2d5505e08b2827d5824e21cd4d02dc",
       "tsr": "MANIFEST.sha256.tsr",
       "ots": "MANIFEST.sha256.ots",
       "ots_calendars": [
@@ -35,7 +35,7 @@
       },
       "verify_ots": {
         "ok": true,
-        "detail": "OTS v1 digest matches SHA-256 (880 bytes)"
+        "detail": "OTS v1 digest matches SHA-256 (740 bytes)"
       },
       "negative_tamper_rejected": true
     }

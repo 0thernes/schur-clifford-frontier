@@ -33,7 +33,7 @@ ASM_OBJ = gf8_schur_kernel$(OBJ_EXT)
 all: clifford_ceiling_c11$(EXE_EXT) fuzz_schur$(EXE_EXT) tsotchke_quantum_bridge$(EXE_EXT)
 
 tsotchke_quantum_bridge$(EXE_EXT): tsotchke_quantum_bridge.c
-	$(CC) $(CFLAGS_BASE) -c -I../../third_party/qgtl/include -I../../third_party/qgtl/stub -I../../third_party/quantum_rng/src tsotchke_quantum_bridge.c -o tsotchke_quantum_bridge.o
+	$(CC) $(CFLAGS_BASE) -D_POSIX_C_SOURCE=200809L -c -I../../third_party/qgtl/include -I../../third_party/qgtl/stub -I../../third_party/quantum_rng/src tsotchke_quantum_bridge.c -o tsotchke_quantum_bridge.o
 	$(CC) -O2 -std=gnu11 -D_USE_MATH_DEFINES -D_GNU_SOURCE -c -I../../third_party/qgtl/include -I../../third_party/qgtl/stub ../../third_party/qgtl/src/quantum_geometric/distributed/differential_geometry.c -o diffgeo.o
 	$(CC) -O2 -std=gnu11 -D_USE_MATH_DEFINES -D_GNU_SOURCE -c -I../../third_party/quantum_rng/src ../../third_party/quantum_rng/src/quantum_rng/quantum_rng.c -o qrng.o
 	$(CC) -O2 tsotchke_quantum_bridge.o diffgeo.o qrng.o -lm -o $@

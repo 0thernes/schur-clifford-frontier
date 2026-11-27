@@ -58,7 +58,7 @@ jobs:
           if lake comparator --help >/dev/null 2>&1; then
             lake comparator --config comparator.json --paranoid
             cp PalomarSolution.lean PalomarSolution.lean.bak
-            printf '\ntheorem tamper_sorry_probe : False := by sorry\n' >> PalomarSolution.lean
+            sed -i 's/SchurClifford.Solution.t5d_e6_irreducibility/by sorry/' PalomarSolution.lean
             if lake comparator --config comparator.json --paranoid; then
               mv PalomarSolution.lean.bak PalomarSolution.lean
               echo "ERROR: comparator failed to reject sorry tamper!"
