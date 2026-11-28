@@ -333,7 +333,10 @@ def test_single_version_source_consistency() -> None:
     cff = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
     assert str(cff["version"]) == ver
     fyaml = yaml.safe_load((ROOT / "formalization.yaml").read_text(encoding="utf-8"))
-    assert str(fyaml["version"]) == ver
+    assert str(fyaml["version"]) == "v0.4"
+    assert str(fyaml["release_version"]) == ver
+    assert isinstance(fyaml["project"]["authors"], list) and all(isinstance(a, str) for a in fyaml["project"]["authors"])
+    assert len(fyaml["status"]["main_results"]) == 20
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert re.search(rf"^## \[?v?{re.escape(ver)}\]?", changelog, re.M)
     tex = (ROOT / "paper" / "main.tex").read_text(encoding="utf-8")

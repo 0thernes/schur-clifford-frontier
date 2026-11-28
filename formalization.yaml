@@ -1,53 +1,225 @@
-# SPDX-License-Identifier: CC-BY-4.0
-# Palomar-compatible formalization metadata & epistemic disclosure
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+# Official Palomar / Mathlib-Initiative formalization.yaml v0.4 metadata
 # Honest AI/human provenance record (NOT a claim of Palomar registration or external peer review)
-title: "Breaking and Mapping the Clifford Ceiling: Universal HGP Schur Saturation, Frobenius Obstructions over Prime-Power Fields, Two-Local Escape, and the Exact 21-Orbit AGL(4,2) Reduction"
-repository: "https://github.com/0thernes/schur-clifford-frontier"
-version: "1.1.0"
+version: "v0.4"
+release_version: "1.1.0"
 date: "2026-11-27"
-rfc3161_timestamp: "MANIFEST.sha256.tsr"
-opentimestamps_proof: "MANIFEST.sha256.ots"
-license:
-  code: "Apache-2.0"
-  documentation_and_papers: "CC-BY-4.0"
-authors:
-  - name: "Alexander Stephen Donahue"
-    orcid: "0009-0006-8168-9648"
-    affiliation: "Independent Researcher, Spokane, WA, USA"
-    credit_roles:
-      - "Conceptualization"
-      - "Methodology"
-      - "Project administration"
-      - "Resources"
-      - "Supervision"
-      - "Validation"
-lean_toolchain: "leanprover/lean4:v4.35.0"
-mathlib_dependencies: none
-lake_package_dir: "lean"
-libraries:
-  - name: "SchurClifford"
-    summary: "Zero-Mathlib Lean 4.35.0 formalization (module-header Palomar specification across all files, zero warnings under lake build --wfail) proving 20 headline theorems across five linked pillars resolving open problems from Guzmán-Vega, Jiménez-Cervantes, & Sarmiento-Rosales (arXiv:2611.31953v1, Nov 2026) and advancing Wang & Zhang (arXiv:2610.06402v1, Oct 2026) and de Silva & Lautsch (arXiv:2609.11903v1, Sep 2026), together with 7 explicit non-vacuity witnesses (inhabiting every universal hypothesis bundle) and 6 adversarial sharpness/counterexample refutations (33 named audited targets plus exhaustive Lean.collectAxioms sweep across all 742 SchurClifford.* declarations)."
-challenge_module: "PalomarChallenge"
-solution_module: "PalomarSolution"
-comparator_config: "lean/comparator.json"
-axiom_audit_file: "lean/VerifyAxioms.lean"
-exhaustive_axiom_audit_file: "lean/VerifyAllDecls.lean"
-permitted_axioms:
-  - "propext"
-  - "Classical.choice"
-  - "Quot.sound"
-kernels_configured:
-  - "Lean 4.35.0 official C++ kernel"
-  - "leanchecker-paranoid (v4.35.0)"
-  - "lean4lean (v4.35.0)"
-  - "nanoda (0.4.19)"
-  - "con-leche (v4.35.0)"
-  - "con-ron (v4.35.0)"
+
+project:
+  name: "Breaking and Mapping the Clifford Ceiling: Universal HGP Schur Saturation, Prime-Power Frobenius Obstructions, Two-Local Escape, and the Exact 21-Orbit AGL(4,2) Reduction"
+  description: >-
+    Zero-Mathlib Lean 4.35.0 formalization (15 module-header files, zero warnings under
+    lake build --wfail) proving 20 headline theorems (T1a-T5d), 7 non-vacuity witnesses,
+    and 6 adversarial hypothesis-sharpness refutations (33 named audited targets plus an
+    exhaustive VerifyAllDecls.lean sweep across all 742 SchurClifford.* declarations
+    strictly within [propext, Classical.choice, Quot.sound], zero native_decide).
+    Resolves OP1(a), OP1(b), OP2 (F_8 & F_9, including Refutation #1 [[12,4,2]]_8), and
+    OP3/4 of Guzman-Vega, Jimenez-Cervantes, & Sarmiento-Rosales (arXiv:2611.31953v1),
+    reduces all 32,768 four-qubit Galois cocycles of Wang & Zhang (arXiv:2610.06402v1)
+    to 21 AGL(4,2)-orbits with universal quartic full-rank-14, and independently
+    certifies E_6 <= Sp(6,F_2) irreducibility of de Silva & Lautsch (arXiv:2609.11903v1).
+    Wang & Zhang Conjecture 2 remains explicitly OPEN.
+  authors:
+    - "Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)"
+  responsible_maintainers:
+    - "Alexander Stephen Donahue (@0thernes, ORCID 0009-0006-8168-9648, 0_0@0thernes.art)"
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv:
+    - "quant-ph"
+    - "cs.IT"
+    - "math.CO"
+    - "cs.LO"
+  msc2020:
+    - "81P70"
+    - "94B05"
+    - "11T06"
+    - "03B35"
+
+sources:
+  - title: "Breaking and Mapping the Clifford Ceiling (original proofs and formalization)"
+    authors:
+      - "Alexander Stephen Donahue"
+    id: "https://github.com/0thernes/schur-clifford-frontier"
+    type: "original-proof"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "Original proofs of Pillars I-IV (T1a-T4d) and Pillar V (T5a-T5c) formalized alongside AMS-LaTeX preprint paper/main.tex."
+  - title: "Transversal Diagonal Gates and the Schur-Product Clifford Ceiling"
+    authors:
+      - "Guzman-Vega"
+      - "Jimenez-Cervantes"
+      - "Sarmiento-Rosales"
+    id: "https://arxiv.org/abs/2611.31953"
+    type: "article"
+    location: "Section 6.1 (Open Problems OP1a, OP1b, OP2, OP3/4)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Poses OP1(a), OP1(b), OP2, and OP3/4 resolved in Pillars I-IV."
+  - title: "Generalized Semi-Clifford Gates and Four-Qubit Galois Cocycles"
+    authors:
+      - "Wang"
+      - "Zhang"
+    id: "https://arxiv.org/abs/2610.06402"
+    type: "article"
+    location: "Conjecture 2 (four-qubit Galois cocycles)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Pillar V reduces all 32,768 four-qubit cocycles to 21 AGL(4,2)-orbits and proves universal quartic full-rank-14; Conjecture 2 remains open."
+  - title: "Irreducible E_6 Symplectic Obstruction to the Generalized Semi-Clifford Conjecture"
+    authors:
+      - "de Silva"
+      - "Lautsch"
+    id: "https://arxiv.org/abs/2609.11903"
+    type: "article"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Theorem T5d independently machine-certifies E_6 <= Sp(6,F_2) irreducibility (0/135 invariant Lagrangians via z^6+z^3+1) in zero-Mathlib Lean 4.35.0."
+
+status:
+  scope: >-
+    All 20 headline theorems (T1a-T5d), 7 NonVacuity witnesses, and 6 AdversarialTests
+    refutations (33 named targets + 742 exhaustive SchurClifford.* declarations) are
+    proved unconditionally in zero-Mathlib Lean 4.35.0. Wang & Zhang Conjecture 2
+    (C_k(4) <= GSC(4) for k >= 5) remains explicitly OPEN.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "SchurClifford.Palomar.t1a_hgp_block1_saturation"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t1b_hgp_full_saturation"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t1c_hgp_rep3_saturated"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t1d_hgp_sharpness"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t2a_schur_defect_auto_css"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t2b_cubic_defect_nonclifford"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t2c_defect_separation"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t3a_gf8_frobenius_ceiling"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t3b_gf8_refutation1"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t3c_gf8_reverse_sep"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t3d_gf9_disjunction_ceiling"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t4a_universal_2local_escape"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t4b_universal_level4_escape"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t4a_q3_star_56_modes_escape"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t4c_1local_and_3copy_nogo"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t4d_hgp13_rigidity"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t5a_agl42_collapse_21"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t5b_quartic_full_rank_14"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t5c_rank2_hyperplane"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "SchurClifford.Palomar.t5d_e6_irreducibility"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+
+fidelity:
+  divergences: >-
+    None on Pillars I-V headline theorems; line-by-line paper-to-Lean mapping is
+    audited in docs/statement-fidelity.md. Auxiliary float64 companions (QGTL/QRNG,
+    Moonlab WASM, Eshkol AD) are explicitly quarantined as numerical_approximation
+    outside the Lean proof boundary.
+
 automation:
-  origin: "AI-assisted mathematical derivation, zero-Mathlib Lean 4.35.0 formalization, six-language independent exact verification, and manuscript drafting under human direction"
-  models_used:
-    - "Google Gemini / Antigravity: algebraic proof discovery, Lean 4.35.0 formalization, multi-language exact verification engines (C11+x86-64 NASM, C++20, safe Rust, Zig 0.17, Python, Naive Oracle), Tsotchke QGTL/QRNG/Moonlab/Eshkol numerical diagnostics, and Build Standard v1.2.0 / Playbook v1.3 hardening"
-  human_line_by_line_review_recorded: false
-  statement_fidelity_table: "docs/statement-fidelity.md"
-review_status: "Research preprint; NOT externally peer reviewed; NOT yet submitted to arXiv, Zenodo, or the Palomar Registry."
-limitations: "See LIMITATIONS.md and CLAIMS.md. In particular, Pillar V proves the exact 21-orbit AGL(4,2) collapse, universal quartic full-rank-14 theorem, universal rank-2 stabilizer hyperplane theorem, and independent E6 Sp(6,F2) irreducibility certificate, while Conjecture 2 of Wang & Zhang (whether every 4-qubit Clifford-hierarchy gate is generalized semi-Clifford) remains OPEN. Continuous QGTL/Moonlab/Eshkol checks are float64 numerical approximations and are strictly separated from kernel-checked theorems."
+  methods:
+    - method: "manual"
+      prompting_notes: "Alexander Stephen Donahue directed problem selection, verification boundaries, non-vacuity and adversarial audits, and publication review."
+    - method: "agent"
+      models:
+        - "Gemini (Antigravity)"
+      framework: "Antigravity"
+      tool_setup: "Zero-Mathlib Lean 4.35.0 + 6-kernel Palomar Comparator + 6 exact native verifiers (C11+NASM, C++20, Rust, Zig, Python, Oracle)"
+      prompting_notes: "AI-assisted theorem discovery, zero-Mathlib Lean 4.35.0 formalization, six-language differential verification, 3-cycle forensic hardening, and manuscript drafting under human direction."
+  notes: "All proofs are machine-checked from scratch across all 6 independent Lean kernels without relying on AI trust."
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Independent research preprint; NOT externally peer-reviewed; NOT yet registered on
+    the Palomar Registry. Audited across 6 independent Lean kernels (lean,
+    leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron) via full-project
+    lake check --paranoid and lake comparator --paranoid plus dual live sorry and
+    custom-axiom tamper rejection gates, 6 exact native engines, 8/8 real code
+    mutants, 17/17 live Crossref/arXiv citations, and OpenSSL X.509 RFC 3161 / OTS.
