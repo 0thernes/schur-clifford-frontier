@@ -335,7 +335,14 @@ def test_single_version_source_consistency() -> None:
     fyaml = yaml.safe_load((ROOT / "formalization.yaml").read_text(encoding="utf-8"))
     assert str(fyaml["version"]) == "v0.4"
     assert str(fyaml["release_version"]) == ver
-    assert isinstance(fyaml["project"]["authors"], list) and all(isinstance(a, str) for a in fyaml["project"]["authors"])
+    for field in ("authors", "responsible_maintainers"):
+        people = fyaml["project"][field]
+        assert any(
+            person["name"] == "Alexander Stephen Donahue"
+            and person["orcid"] == "0009-0006-8168-9648"
+            and person["github"] == "0thernes"
+            for person in people
+        )
     assert len(fyaml["status"]["main_results"]) == 20
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert re.search(rf"^## \[?v?{re.escape(ver)}\]?", changelog, re.M)

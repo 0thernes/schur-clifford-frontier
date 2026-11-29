@@ -2,6 +2,10 @@
 
 Complete line-by-line, token-by-token audit trail executed across **3 full forensic cycles** following [`HARDENING_INDEX.md`](HARDENING_INDEX.md), classifying every defect into the 10-class taxonomy (`bug`, `error`, `issue`, `problem`, `concern`, `dilemma`, `conflict`, `gap`, `hole`, `blindspot`) and driving all open defects to zero.
 
+## 2026-11-28 · Palomar intake metadata
+
+The mechanical submission reported an error in the author and maintainer records and a conflict between the manuscript's source type and its relationship. The metadata now records the author's ORCID and GitHub login in separate fields, identifies the local manuscript at a fixed revision, and keeps the independent proof of the earlier E6 result credited to its source. The project description states the hypotheses and limits of its answers to the four Clifford-ceiling questions. [Mechanical report](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46108469230)
+
 ---
 
 ## Summary Scorecard Across Releases (`v1.0.0` Baseline + `v1.1.0` Deep Forensic Upgrade)

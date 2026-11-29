@@ -14,16 +14,22 @@ project:
     and 6 adversarial hypothesis-sharpness refutations (33 named audited targets plus an
     exhaustive VerifyAllDecls.lean sweep across all 742 SchurClifford.* declarations
     strictly within [propext, Classical.choice, Quot.sound], zero native_decide).
-    Resolves OP1(a), OP1(b), OP2 (F_8 & F_9, including Refutation #1 [[12,4,2]]_8), and
-    OP3/4 of Guzman-Vega, Jimenez-Cervantes, & Sarmiento-Rosales (arXiv:2611.31953v1),
-    reduces all 32,768 four-qubit Galois cocycles of Wang & Zhang (arXiv:2610.06402v1)
+    For the questions of Guzman-Vega, Jimenez-Cervantes, and Sarmiento-Rosales
+    (arXiv:2611.31953v1), the results give HGP saturation under support hypotheses,
+    a conditional defect criterion, F_8 and F_9 examples, and two-local gate constructions.
+    The [[12,4,2]]_8 example refutes an extension of the prime-field theorem to F_8.
+    The project also reduces all 32,768 four-qubit Galois cocycles of Wang & Zhang (arXiv:2610.06402v1)
     to 21 AGL(4,2)-orbits with universal quartic full-rank-14, and independently
     certifies E_6 <= Sp(6,F_2) irreducibility of de Silva & Lautsch (arXiv:2609.11903v1).
     Wang & Zhang Conjecture 2 remains explicitly OPEN.
   authors:
-    - "Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)"
+    - name: "Alexander Stephen Donahue"
+      orcid: "0009-0006-8168-9648"
+      github: "0thernes"
   responsible_maintainers:
-    - "Alexander Stephen Donahue (@0thernes, ORCID 0009-0006-8168-9648, 0_0@0thernes.art)"
+    - name: "Alexander Stephen Donahue"
+      orcid: "0009-0006-8168-9648"
+      github: "0thernes"
   license: "Apache-2.0"
 
 repository:
@@ -45,8 +51,8 @@ sources:
   - title: "Breaking and Mapping the Clifford Ceiling (original proofs and formalization)"
     authors:
       - "Alexander Stephen Donahue"
-    id: "https://github.com/0thernes/schur-clifford-frontier"
-    type: "original-proof"
+    id: "https://github.com/0thernes/schur-clifford-frontier/blob/bb2fdd0a4c779f118e688438ba32477e129dd78c/paper/main.tex"
+    type: "paper"
     relationship: "formalizes"
     author_endorsement: "participated"
     note: "Original proofs of Pillars I-IV (T1a-T4d) and Pillar V (T5a-T5c) formalized alongside AMS-LaTeX preprint paper/main.tex."
@@ -60,7 +66,7 @@ sources:
     location: "Section 6.1 (Open Problems OP1a, OP1b, OP2, OP3/4)"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Poses OP1(a), OP1(b), OP2, and OP3/4 resolved in Pillars I-IV."
+    note: "Pillars I-IV give conditional criteria, finite-field examples and two-local constructions relevant to OP1(a), OP1(b), OP2 and OP3/4. The broader classifications remain open."
   - title: "Generalized Semi-Clifford Gates and Four-Qubit Galois Cocycles"
     authors:
       - "Wang"
