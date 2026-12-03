@@ -42,6 +42,11 @@ open SchurClifford
 /-- Elements of `𝔽₈ = 𝔽₂[a]/(a³ + a + 1)` represented as 3-bit integers `0..7` (`a = 2`). -/
 public abbrev GF8 : Type := Fin 8
 
+public theorem lt_7_8 : 7 < 8 := by decide
+public theorem lt_5_9 : 5 < 9 := by decide
+public theorem lt_7_9 : 7 < 9 := by decide
+public theorem lt_8_9 : 8 < 9 := by decide
+
 @[expose] public def gf8XorNat (a b : Nat) : Nat := Nat.xor a b
 
 @[expose] public def gf8Add (a b : GF8) : GF8 :=
@@ -563,18 +568,18 @@ public theorem gf8_frob_so_pow7_css_preserving {n : Nat}
   zero_mem := ⟨fun _ => rZero, by funext j; symm; exact finSum_eq_zero _ (fun a => rZero_mul _)⟩
   add_mem := fun ⟨c1, h1⟩ ⟨c2, h2⟩ =>
     ⟨fun a => rAdd (c1 a) (c2 a), by
-      funext j; simp only [vAdd, h1, h2]
+      funext j; change rAdd _ _ = _; rw [h1, h2]
       rw [← finSum_add]; apply finSum_congr; intro a; exact (rRight_distrib _ _ _).symm⟩
   scale_mem := fun s _ ⟨c, hc⟩ =>
     ⟨fun a => rMul s (c a), by
-      funext j; simp only [vScale, hc]
+      funext j; change rMul _ _ = _; rw [hc]
       rw [← finSum_mul_left]; apply finSum_congr; intro a; exact (rMul_assoc _ _ _).symm⟩
 
 @[expose] public def f8_12_CX : Subspace GF8 12 where
   mem x := ∃ lam : GF8, x = fun _ => lam
   zero_mem := ⟨rZero, rfl⟩
-  add_mem := fun ⟨a, ha⟩ ⟨b, hb⟩ => ⟨rAdd a b, by funext i; simp [vAdd, ha, hb]⟩
-  scale_mem := fun s _ ⟨a, ha⟩ => ⟨rMul s a, by funext i; simp [vScale, ha]⟩
+  add_mem := fun ⟨a, ha⟩ ⟨b, hb⟩ => ⟨rAdd a b, by funext i; change rAdd _ _ = _; rw [ha, hb]⟩
+  scale_mem := fun s _ ⟨a, ha⟩ => ⟨rMul s a, by funext i; change rMul _ _ = _; rw [ha]⟩
 
 private def f8_pairs : Fin 12 → Fin 5 × Fin 5 := fun m =>
   (#[⟨0, by decide⟩, ⟨0, by decide⟩, ⟨0, by decide⟩, ⟨0, by decide⟩, ⟨0, by decide⟩,
@@ -728,18 +733,18 @@ public theorem t3b_gf8_classical_saturated_nonclifford_refutation :
   zero_mem := ⟨fun _ => rZero, by funext j; symm; exact finSum_eq_zero _ (fun _ => rZero_mul _)⟩
   add_mem := fun ⟨c1, h1⟩ ⟨c2, h2⟩ =>
     ⟨fun k => rAdd (c1 k) (c2 k), by
-      funext j; simp only [vAdd, h1, h2]
+      funext j; change rAdd _ _ = _; rw [h1, h2]
       rw [← finSum_add]; apply finSum_congr; intro k; exact (rRight_distrib _ _ _).symm⟩
   scale_mem := fun s _ ⟨c, hc⟩ =>
     ⟨fun k => rMul s (c k), by
-      funext j; simp only [vScale, hc]
+      funext j; change rMul _ _ = _; rw [hc]
       rw [← finSum_mul_left]; apply finSum_congr; intro k; exact (rMul_assoc _ _ _).symm⟩
 
 @[expose] public def f8_cyc7_CX : Subspace GF8 7 where
   mem x := ∃ lam : GF8, x = fun _ => lam
   zero_mem := ⟨rZero, rfl⟩
-  add_mem := fun ⟨a, ha⟩ ⟨b, hb⟩ => ⟨rAdd a b, by funext i; simp [vAdd, ha, hb]⟩
-  scale_mem := fun s _ ⟨a, ha⟩ => ⟨rMul s a, by funext i; simp [vScale, ha]⟩
+  add_mem := fun ⟨a, ha⟩ ⟨b, hb⟩ => ⟨rAdd a b, by funext i; change rAdd _ _ = _; rw [ha, hb]⟩
+  scale_mem := fun s _ ⟨a, ha⟩ => ⟨rMul s a, by funext i; change rMul _ _ = _; rw [ha]⟩
 
 private def f8_cyc7_pairs : Fin 7 → Fin 3 × Fin 3 := fun m =>
   (#[⟨0, by decide⟩, ⟨1, by decide⟩, ⟨0, by decide⟩, ⟨1, by decide⟩,
@@ -837,16 +842,20 @@ public theorem t3c_gf8_reverse_separation_cyc7 :
 /-- Elements of `𝔽₉ = 𝔽₃[i]/(i² + 1)` encoded as `a + 3*b ∈ Fin 9` (`i = 3`). -/
 public abbrev GF9 : Type := Fin 9
 
+public theorem mod3_pair_lt (a b : Nat) : a % 3 + 3 * (b % 3) < 9 :=
+  Nat.add_lt_add_of_lt_of_le (Nat.mod_lt a (by decide))
+    (Nat.mul_le_mul_left 3 (Nat.le_of_lt_succ (Nat.mod_lt b (by decide))))
+
 @[expose] public def gf9Add (x y : GF9) : GF9 :=
-  ⟨((x.val % 3 + y.val % 3) % 3) + 3 * ((x.val / 3 + y.val / 3) % 3), by omega⟩
+  ⟨((x.val % 3 + y.val % 3) % 3) + 3 * ((x.val / 3 + y.val / 3) % 3), mod3_pair_lt _ _⟩
 
 @[expose] public def gf9Neg (x : GF9) : GF9 :=
-  ⟨((3 - x.val % 3) % 3) + 3 * ((3 - x.val / 3) % 3), by omega⟩
+  ⟨((3 - x.val % 3) % 3) + 3 * ((3 - x.val / 3) % 3), mod3_pair_lt _ _⟩
 
 @[expose] public def gf9Mul (x y : GF9) : GF9 :=
   let a1 := x.val % 3; let b1 := x.val / 3
   let a2 := y.val % 3; let b2 := y.val / 3
-  ⟨((a1 * a2 + 2 * b1 * b2) % 3) + 3 * ((a1 * b2 + b1 * a2) % 3), by omega⟩
+  ⟨((a1 * a2 + 2 * b1 * b2) % 3) + 3 * ((a1 * b2 + b1 * a2) % 3), mod3_pair_lt _ _⟩
 
 @[expose] public def gf9Inv (x : GF9) : GF9 :=
   match x.val with
@@ -900,11 +909,11 @@ public instance instCFieldGF9 : CField GF9 where
   zero_mem := ⟨fun _ => rZero, by funext j; symm; exact finSum_eq_zero _ (fun _ => rZero_mul _)⟩
   add_mem := fun ⟨c1, h1⟩ ⟨c2, h2⟩ =>
     ⟨fun a => rAdd (c1 a) (c2 a), by
-      funext j; simp only [vAdd, h1, h2]
+      funext j; change rAdd _ _ = _; rw [h1, h2]
       rw [← finSum_add]; apply finSum_congr; intro a; exact (rRight_distrib _ _ _).symm⟩
   scale_mem := fun s _ ⟨c, hc⟩ =>
     ⟨fun a => rMul s (c a), by
-      funext j; simp only [vScale, hc]
+      funext j; change rMul _ _ = _; rw [hc]
       rw [← finSum_mul_left]; apply finSum_congr; intro a; exact (rMul_assoc _ _ _).symm⟩
 
 private def f9_D6_pairs : Fin 6 → Fin 3 × Fin 3 := fun m =>
@@ -928,11 +937,11 @@ private def f9_D6_Minv : Fin 6 → Fin 6 → GF9 := fun j m =>
   zero_mem := ⟨fun _ => rZero, by funext j; symm; exact finSum_eq_zero _ (fun _ => rZero_mul _)⟩
   add_mem := fun ⟨c1, h1⟩ ⟨c2, h2⟩ =>
     ⟨fun k => rAdd (c1 k) (c2 k), by
-      funext j; simp only [vAdd, h1, h2]
+      funext j; change rAdd _ _ = _; rw [h1, h2]
       rw [← finSum_add]; apply finSum_congr; intro k; exact (rRight_distrib _ _ _).symm⟩
   scale_mem := fun s _ ⟨c, hc⟩ =>
     ⟨fun k => rMul s (c k), by
-      funext j; simp only [vScale, hc]
+      funext j; change rMul _ _ = _; rw [hc]
       rw [← finSum_mul_left]; apply finSum_congr; intro k; exact (rMul_assoc _ _ _).symm⟩
 
 private def f9_cyc8_pairs : Fin 8 → Fin 3 × Fin 3 := fun m =>

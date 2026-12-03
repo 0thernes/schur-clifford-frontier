@@ -97,7 +97,7 @@ def T3a_GF8FrobeniusCeiling : Prop :=
     (∀ w : Fin n → GF8, InSchurProd D.mem (frob2Img D.mem) w) →
     ∀ α : Fin n → Fin 8 → GF8,
       StrictCSSPreserving CX D (localPolyPhase8 α) →
-      (∀ j : Fin n, α j ⟨7, by decide⟩ = rZero) ∧
+      (∀ j : Fin n, α j ⟨7, lt_7_8⟩ = rZero) ∧
       IsDegLe2 (R := GF8) vZero vAdd (localPolyPhase8 α)
 
 /-- **T3b**: Refutation #1 (`[[12,4,2]]₈`) — classical Schur saturation fails to block non-Clifford gates over `𝔽₈`. -/
@@ -125,7 +125,7 @@ def T3d_GF9DisjunctionCeiling : Prop :=
     ((∀ w, InSchurProd D.mem D.mem w) ∨ (∀ w, InSchurProd D.mem (frob3Img D.mem) w)) →
     ∀ α : Fin n → Fin 9 → GF9,
       StrictCSSPreserving CX D (localPolyPhase9 α) →
-      (∀ j, α j ⟨5, by decide⟩ = rZero ∧ α j ⟨7, by decide⟩ = rZero ∧ α j ⟨8, by decide⟩ = rZero) ∧
+      (∀ j, α j ⟨5, lt_5_9⟩ = rZero ∧ α j ⟨7, lt_7_9⟩ = rZero ∧ α j ⟨8, lt_8_9⟩ = rZero) ∧
       IsDegLe2 (R := GF9) vZero vAdd (localPolyPhase9 α)) ∧
   ((∀ w : Fin 6 → GF9, InSchurProd f9_D6.mem f9_D6.mem w) ∧
    (¬ ∀ w : Fin 6 → GF9, InSchurProd f9_D6.mem (frob3Img f9_D6.mem) w)) ∧

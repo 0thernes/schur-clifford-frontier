@@ -443,12 +443,18 @@ end UniversalTwoLocal
   let c := (x.val / 16 + y.val / 16) % 4
   ⟨a + 4 * b + 16 * c, by omega⟩
 
+public theorem mod4_triple_lt (a b c : Nat) : a % 4 + 4 * (b % 4) + 16 * (c % 4) < 64 :=
+  Nat.add_lt_add_of_lt_of_le
+    (Nat.add_lt_add_of_lt_of_le (Nat.mod_lt a (by decide))
+      (Nat.mul_le_mul_left 4 (Nat.le_of_lt_succ (Nat.mod_lt b (by decide)))))
+    (Nat.mul_le_mul_left 16 (Nat.le_of_lt_succ (Nat.mod_lt c (by decide))))
+
 /-- Negation in `G = (ℤ₄)³`. -/
 @[expose] public def gNeg (x : Fin 64) : Fin 64 :=
   let a := (4 - x.val % 4) % 4
   let b := (4 - (x.val / 4) % 4) % 4
   let c := (4 - x.val / 16) % 4
-  ⟨a + 4 * b + 16 * c, by omega⟩
+  ⟨a + 4 * b + 16 * c, mod4_triple_lt (4 - x.val % 4) (4 - (x.val / 4) % 4) (4 - x.val / 16)⟩
 
 /-- Exact character `χ_γ(g) = 2^{γ · g mod 4} ∈ 𝔽₅` (since `2` has multiplicative order 4 in `𝔽₅*`). -/
 @[expose] public def charVec (γ : Fin 64) : Fin 64 → Fin 5 := fun g =>
@@ -456,11 +462,11 @@ end UniversalTwoLocal
   rPow ⟨2, by decide⟩ e
 
 /-- Spectral generator set `A₃* = {(1,0,0), (0,1,0), (0,0,1), (1,1,1)}` in `(ℤ₄)³`. -/
-@[expose] public def q3_A : Fin 4 → Fin 64
-  | 0 => ⟨1, by decide⟩
-  | 1 => ⟨4, by decide⟩
-  | 2 => ⟨16, by decide⟩
-  | 3 => ⟨21, by decide⟩
+@[expose] public def q3_A (i : Fin 4) : Fin 64 :=
+  if i.val = 0 then ⟨1, by decide⟩
+  else if i.val = 1 then ⟨4, by decide⟩
+  else if i.val = 2 then ⟨16, by decide⟩
+  else ⟨21, by decide⟩
 
 @[expose] public def isInA (γ : Fin 64) : Bool :=
   γ.val == 1 || γ.val == 4 || γ.val == 16 || γ.val == 21
@@ -477,11 +483,11 @@ end UniversalTwoLocal
   zero_mem := ⟨fun _ => rZero, by funext g; symm; exact finSum_eq_zero _ (fun _ => rZero_mul _)⟩
   add_mem := fun ⟨c1, h1⟩ ⟨c2, h2⟩ =>
     ⟨fun t => rAdd (c1 t) (c2 t), by
-      funext g; simp only [vAdd, h1, h2]
+      funext g; change rAdd _ _ = _; rw [h1, h2]
       rw [← finSum_add]; apply finSum_congr; intro t; exact (rRight_distrib _ _ _).symm⟩
   scale_mem := fun s _ ⟨c, hc⟩ =>
     ⟨fun t => rMul s (c t), by
-      funext g; simp only [vScale, hc]
+      funext g; change rMul _ _ = _; rw [hc]
       rw [← finSum_mul_left]; apply finSum_congr; intro t; exact (rMul_assoc _ _ _).symm⟩
 
 /-- `D = C_Z^⊥ = { r ∈ 𝔽₅^{64} | ∀ a ∈ A₃*, ⟨χ_a, r⟩ = 0 }` of `Q₃* = [[64, 56, 3]]₅`. -/
@@ -954,32 +960,28 @@ rows `0..5` are the 6 X-stabilizer generators spanning `C_X`, and row `6` is the
   | 6, j => #[1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0][j.val]!
 
 @[expose] public def hgp13_CX : Subspace (Fin 5) 13 where
-  mem x := ∃ c : Fin 6 → Fin 5, x = fun j => finSum (fun a : Fin 6 => rMul (c a) (hgp13_basis ⟨a.val, by omega⟩ j))
+  mem x := ∃ c : Fin 6 → Fin 5, x = fun j => finSum (fun a : Fin 6 => rMul (c a) (hgp13_basis ⟨a.val, Nat.lt_succ_of_lt a.isLt⟩ j))
   zero_mem := ⟨fun _ => rZero, by funext j; symm; exact finSum_eq_zero _ (fun _ => rZero_mul _)⟩
-  add_mem := by
-    intro u v ⟨c1, h1⟩ ⟨c2, h2⟩
-    refine ⟨fun a => rAdd (c1 a) (c2 a), ?_⟩
-    funext j; simp only [vAdd, h1, h2]
-    rw [← finSum_add]; apply finSum_congr; intro a; exact (rRight_distrib _ _ _).symm
-  scale_mem := by
-    intro s u ⟨c, hc⟩
-    refine ⟨fun a => rMul s (c a), ?_⟩
-    funext j; simp only [vScale, hc]
-    rw [← finSum_mul_left]; apply finSum_congr; intro a; exact (rMul_assoc _ _ _).symm
+  add_mem := fun ⟨c1, h1⟩ ⟨c2, h2⟩ =>
+    ⟨fun a => rAdd (c1 a) (c2 a), by
+      funext j; change rAdd _ _ = _; rw [h1, h2]
+      rw [← finSum_add]; apply finSum_congr; intro a; exact (rRight_distrib _ _ _).symm⟩
+  scale_mem := fun s _ ⟨c, hc⟩ =>
+    ⟨fun a => rMul s (c a), by
+      funext j; change rMul _ _ = _; rw [hc]
+      rw [← finSum_mul_left]; apply finSum_congr; intro a; exact (rMul_assoc _ _ _).symm⟩
 
 @[expose] public def hgp13_D : Subspace (Fin 5) 13 where
   mem x := ∃ c : Fin 7 → Fin 5, x = fun j => finSum (fun a : Fin 7 => rMul (c a) (hgp13_basis a j))
   zero_mem := ⟨fun _ => rZero, by funext j; symm; exact finSum_eq_zero _ (fun _ => rZero_mul _)⟩
-  add_mem := by
-    intro u v ⟨c1, h1⟩ ⟨c2, h2⟩
-    refine ⟨fun a => rAdd (c1 a) (c2 a), ?_⟩
-    funext j; simp only [vAdd, h1, h2]
-    rw [← finSum_add]; apply finSum_congr; intro a; exact (rRight_distrib _ _ _).symm
-  scale_mem := by
-    intro s u ⟨c, hc⟩
-    refine ⟨fun a => rMul s (c a), ?_⟩
-    funext j; simp only [vScale, hc]
-    rw [← finSum_mul_left]; apply finSum_congr; intro a; exact (rMul_assoc _ _ _).symm
+  add_mem := fun ⟨c1, h1⟩ ⟨c2, h2⟩ =>
+    ⟨fun a => rAdd (c1 a) (c2 a), by
+      funext j; change rAdd _ _ = _; rw [h1, h2]
+      rw [← finSum_add]; apply finSum_congr; intro a; exact (rRight_distrib _ _ _).symm⟩
+  scale_mem := fun s _ ⟨c, hc⟩ =>
+    ⟨fun a => rMul s (c a), by
+      funext j; change rMul _ _ = _; rw [hc]
+      rw [← finSum_mul_left]; apply finSum_congr; intro a; exact (rMul_assoc _ _ _).symm⟩
 
 /-- General homogeneous 2-local cubic polynomial on `n` qudits:
 `F_{a,b}(x) = ∑_i a_i x_i³ + ∑_{i ≠ j} b_{i,j} x_i² x_j`. -/

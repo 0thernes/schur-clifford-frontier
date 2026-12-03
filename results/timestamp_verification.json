@@ -1,15 +1,8 @@
 {
-  "timestamp_utc": "2026-11-27T19:06:07Z",
+  "timestamp_utc": "2026-12-03T11:00:33Z",
   "targets": {
     "data/MANIFEST.sha256": {
       "sha256": "86af832f7de755171a5f2620883c90480f950e3a87edfc301450f0b20fb5f782",
-      "tsr": "data/MANIFEST.sha256.tsr",
-      "ots": "data/MANIFEST.sha256.ots",
-      "ots_calendars": [
-        "https://a.pool.opentimestamps.org/digest",
-        "https://b.pool.opentimestamps.org/digest",
-        "https://a.pool.eternitywall.com/digest"
-      ],
       "verify_tsr": {
         "ok": true,
         "detail": "RFC 3161 SHA-256 imprint AND OpenSSL X.509 signature verified (CAfile=ca-bundle.crt)"
@@ -21,21 +14,14 @@
       "negative_tamper_rejected": true
     },
     "MANIFEST.sha256": {
-      "sha256": "633831e9786dd078e445ae447230fd840a1dec2137118c95dee9a21191295866",
-      "tsr": "MANIFEST.sha256.tsr",
-      "ots": "MANIFEST.sha256.ots",
-      "ots_calendars": [
-        "https://a.pool.opentimestamps.org/digest",
-        "https://b.pool.opentimestamps.org/digest",
-        "https://a.pool.eternitywall.com/digest"
-      ],
+      "sha256": "4adce1b4585f96419b227be5adc225f2e6b3faa45de6e8979a2a1d76fc4fefae",
       "verify_tsr": {
         "ok": true,
         "detail": "RFC 3161 SHA-256 imprint AND OpenSSL X.509 signature verified (CAfile=ca-bundle.crt)"
       },
       "verify_ots": {
         "ok": true,
-        "detail": "OTS v1 digest matches SHA-256 (810 bytes)"
+        "detail": "OTS v1 digest matches SHA-256 (705 bytes)"
       },
       "negative_tamper_rejected": true
     }

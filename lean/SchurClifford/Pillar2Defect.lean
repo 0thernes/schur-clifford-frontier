@@ -304,29 +304,29 @@ end UniversalDefectPromotion
 
 @[expose] public def block4_CX : Subspace (Fin 5) 4 where
   mem x := ∃ a : Fin 5, ∀ i : Fin 4, x i = a
-  zero_mem := ⟨0, fun _ => rfl⟩
-  add_mem := fun ⟨a, ha⟩ ⟨b, hb⟩ => ⟨rAdd a b, fun i => by simp [vAdd, ha i, hb i]⟩
-  scale_mem := fun c _ ⟨a, ha⟩ => ⟨rMul c a, fun i => by simp [vScale, ha i]⟩
+  zero_mem := ⟨rZero, fun _ => rfl⟩
+  add_mem := fun ⟨a, ha⟩ ⟨b, hb⟩ => ⟨rAdd a b, fun i => (ha i) ▸ (hb i) ▸ rfl⟩
+  scale_mem := fun c _ ⟨a, ha⟩ => ⟨rMul c a, fun i => (ha i) ▸ rfl⟩
 
 @[expose] public def block4_D : Subspace (Fin 5) 4 where
   mem x := x 0 = x 1 ∧ x 2 = x 3
   zero_mem := ⟨rfl, rfl⟩
-  add_mem := fun ⟨h1, h2⟩ ⟨g1, g2⟩ => ⟨by simp [vAdd, h1, g1], by simp [vAdd, h2, g2]⟩
-  scale_mem := fun c _ ⟨h1, h2⟩ => ⟨by simp [vScale, h1], by simp [vScale, h2]⟩
+  add_mem := fun ⟨h1, h2⟩ ⟨g1, g2⟩ => ⟨(congrArg (rAdd · _) h1).trans (congrArg (rAdd _) g1), (congrArg (rAdd · _) h2).trans (congrArg (rAdd _) g2)⟩
+  scale_mem := fun c _ ⟨h1, h2⟩ => ⟨congrArg (rMul c) h1, congrArg (rMul c) h2⟩
 
-@[expose] public def rs10_pt (i : Fin 10) : Fin 11 := ⟨i.val + 1, by omega⟩
+@[expose] public def rs10_pt (i : Fin 10) : Fin 11 := ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩
 
 @[expose] public def rs10_CX : Subspace (Fin 11) 10 where
   mem x := ∃ a0 a1 : Fin 11, ∀ i : Fin 10, x i = rAdd a0 (rMul a1 (rs10_pt i))
   zero_mem := ⟨rZero, rZero, fun i => by change rZero = rAdd rZero (rMul rZero (rs10_pt i)); rw [rZero_mul, rAdd_zero]⟩
   add_mem := fun ⟨a0, a1, ha⟩ ⟨b0, b1, hb⟩ =>
     ⟨rAdd a0 b0, rAdd a1 b1, fun i => by
-      simp only [vAdd, ha i, hb i]
-      rw [rRight_distrib, rAdd_swap4]⟩
+      change rAdd _ _ = _
+      rw [ha i, hb i, rRight_distrib, rAdd_swap4]⟩
   scale_mem := fun c _ ⟨a0, a1, ha⟩ =>
     ⟨rMul c a0, rMul c a1, fun i => by
-      simp only [vScale, ha i]
-      rw [rLeft_distrib, rMul_assoc]⟩
+      change rMul _ _ = _
+      rw [ha i, rLeft_distrib, rMul_assoc]⟩
 
 @[expose] public def rs10_D : Subspace (Fin 11) 10 where
   mem x := ∃ a0 a1 a2 : Fin 11,
@@ -336,14 +336,14 @@ end UniversalDefectPromotion
     rw [rZero_mul, rZero_mul, rAdd_zero, rAdd_zero]⟩
   add_mem := fun ⟨a0, a1, a2, ha⟩ ⟨b0, b1, b2, hb⟩ =>
     ⟨rAdd a0 b0, rAdd a1 b1, rAdd a2 b2, fun i => by
-      simp only [vAdd, ha i, hb i]
-      rw [rRight_distrib a1 b1, rRight_distrib a2 b2, rAdd_swap4]
+      change rAdd _ _ = _
+      rw [ha i, hb i, rRight_distrib a1 b1, rRight_distrib a2 b2, rAdd_swap4]
       congr 1
       exact rAdd_swap4 _ _ _ _⟩
   scale_mem := fun c _ ⟨a0, a1, a2, ha⟩ =>
     ⟨rMul c a0, rMul c a1, rMul c a2, fun i => by
-      simp only [vScale, ha i]
-      rw [rLeft_distrib, rLeft_distrib, rMul_assoc, rMul_assoc]⟩
+      change rMul _ _ = _
+      rw [ha i, rLeft_distrib, rLeft_distrib, rMul_assoc, rMul_assoc]⟩
 
 @[expose] public def rs10_alpha : Fin 10 → Fin 11 := fun i => rPow (rs10_pt i) 4
 

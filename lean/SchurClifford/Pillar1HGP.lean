@@ -39,7 +39,7 @@ variable {F : Type} [CField F]
     else
       let off := idx.val - n1 * n2
       if hr2 : 0 < r2 then
-        have hoff : off < r1 * r2 := by omega
+        have hoff : off < r1 * r2 := Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt h) idx.isLt
         v ⟨off / r2, Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq hoff (Nat.mul_comm r1 r2))⟩
           ⟨off % r2, Nat.mod_lt _ hr2⟩
       else rZero

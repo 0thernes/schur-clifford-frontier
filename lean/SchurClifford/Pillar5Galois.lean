@@ -584,33 +584,32 @@ public inductive AglEquiv : Nat × Nat → Nat × Nat → Prop where
   else
     let qm := qTruthMask q
     let bit := fun (x : Nat) => (qm / (2 ^ x)) % 2
-    let countH := fun (c : Nat) =>
-      let rec loopA (a acc : Nat) : Nat :=
-        match a with
-        | 0 => acc
-        | a' + 1 =>
-          if dot4 p a' ≠ 0 then loopA a' acc
+    let countH : Nat → Nat := fun (c : Nat) =>
+      Nat.rec (motive := fun _ => Nat → Nat)
+        (fun (acc : Nat) => acc)
+        (fun a' ihA (acc : Nat) =>
+          if dot4 p a' ≠ 0 then ihA acc
           else
-            let rec loopB (b accB : Nat) : Nat :=
-              match b with
-              | 0 => accB
-              | b' + 1 =>
-                if dot4 p b' ≠ 0 then loopB b' accB
+            let accA : Nat := Nat.rec (motive := fun _ => Nat → Nat)
+              (fun (accB : Nat) => accB)
+              (fun b' ihB (accB : Nat) =>
+                if dot4 p b' ≠ 0 then ihB accB
                 else
-                  let rec checkX (x : Nat) : Bool :=
-                    match x with
-                    | 0 => true
-                    | x' + 1 =>
-                      if dot4 p x' ≠ c then checkX x'
+                  let ok : Bool := Nat.rec (motive := fun _ => Bool)
+                    true
+                    (fun x' ihX =>
+                      if dot4 p x' ≠ c then ihX
                       else
                         let d := (bit x' + bit (x' ^^^ a') + bit (x' ^^^ b') + bit ((x' ^^^ a') ^^^ b')) % 2
-                        if d = 0 then checkX x' else false
-                  loopB b' (if checkX 16 then accB + 1 else accB)
-            loopA a' (loopB 16 acc)
-      loopA 16 0
-    let c0 := countH 0
-    let c1 := countH 1
-    if c0 ≤ c1 then (c0, c1) else (c1, c0)
+                        if d = 0 then ihX else false)
+                    16
+                  ihB (cond ok (accB + 1) accB))
+              16 acc
+            ihA accA)
+        16 0
+    let c0 : Nat := countH 0
+    let c1 : Nat := countH 1
+    cond (Nat.ble c0 c1) (c0, c1) (c1, c0)
 
 @[expose] public def agl42Inv (p q : Nat) : Nat × Bool × (Nat × Nat) :=
   (qOrb q, p == 0, hPairInv p q)
@@ -884,13 +883,12 @@ public theorem t5a_agl42_21_orbit_collapse :
   let ev := fun x => (qm / (2 ^ x)) % 2
   let e := fun x => (ev (x ^^^ a) + ev x + pa * dot4 p x) % 2
   let e0 := e 0
-  let rec go (x acc : Nat) : Nat :=
-    match x with
-    | 0 => acc
-    | k + 1 =>
+  Nat.rec (motive := fun _ => Nat → Nat)
+    (fun acc => acc)
+    (fun k ih acc =>
       let bit := (e (k + 1) + e0) % 2
-      go k (if bit = 1 then acc ^^^ (2 ^ k) else acc)
-  go 15 0
+      ih (if bit = 1 then acc ^^^ (2 ^ k) else acc))
+    15 0
 
 @[expose] public def quarticInvCerts : Array (Nat × Nat × Array Nat) := #[
   (0, 1024, #[8192, 4096, 2048, 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1]),
@@ -902,11 +900,12 @@ public theorem t5a_agl42_21_orbit_collapse :
   (1, 1036, #[5300, 2534, 15155, 1016, 12077, 383, 10794, 13451, 7742, 13148, 6545, 11606, 1925, 10964])
 ]
 
-@[expose] public def combMaskAux (fn : Nat → Nat) (sel : Nat) : Nat → Nat → Nat
-  | 0, acc => acc
-  | k + 1, acc =>
-    let acc' := if (sel / (2 ^ k)) % 2 = 1 then acc ^^^ (fn (k + 1)) else acc
-    combMaskAux fn sel k acc'
+@[expose] public def combMaskAux (fn : Nat → Nat) (sel : Nat) : Nat → Nat → Nat :=
+  Nat.rec (motive := fun _ => Nat → Nat)
+    (fun acc => acc)
+    (fun k ih acc =>
+      let acc' := if (sel / (2 ^ k)) % 2 = 1 then acc ^^^ (fn (k + 1)) else acc
+      ih acc')
 
 @[expose] public def combDerivMask (p q sel : Nat) : Nat :=
   combMaskAux (cocycleDerivMask p q) sel 15 0
@@ -936,7 +935,8 @@ private theorem combDerivMask_eq_from (p q sel : Nat) :
     | zero => intro _ acc; rfl
     | succ j ih =>
       intro hj acc
-      unfold combMaskAux
+      change combMaskAux f sel j (if (sel / (2 ^ j)) % 2 = 1 then acc ^^^ (f (j + 1)) else acc) =
+        combMaskAux (fun j => dms[j - 1]!) sel j (if (sel / (2 ^ j)) % 2 = 1 then acc ^^^ (dms[j + 1 - 1]!) else acc)
       have hSub : j + 1 - 1 = j := Nat.add_sub_cancel j 1
       rw [hSub, hAt j (Nat.lt_of_succ_le hj)]
       exact ih (Nat.le_of_succ_le hj) _
@@ -1149,9 +1149,10 @@ private def e6CycInv : Array (Array Nat) := #[
   #[16, 34, 53, 4, 63, 61]
 ]
 
-@[expose] public def polyMulGo (p q : Nat) : Nat → Nat → Nat
-  | 0, acc => acc
-  | j + 1, acc => polyMulGo p q j (if (q / (2 ^ j)) % 2 = 1 then acc ^^^ (p * (2 ^ j)) else acc)
+@[expose] public def polyMulGo (p q : Nat) : Nat → Nat → Nat :=
+  Nat.rec (motive := fun _ => Nat → Nat)
+    (fun acc => acc)
+    (fun j ih acc => ih (if (q / (2 ^ j)) % 2 = 1 then acc ^^^ (p * (2 ^ j)) else acc))
 
 @[expose] public def polyMulF2 (p q : Nat) : Nat :=
   polyMulGo p q 7 0
@@ -1193,10 +1194,12 @@ private theorem testBit_mul_two_pow (p j t : Nat) :
 private theorem polyMulGo_testBit (p q t : Nat) :
     ∀ k acc, (polyMulGo p q k acc).testBit t = xor (acc.testBit t) (polyMulBit p q t k) := by
   intro k; induction k with
-  | zero => intro acc; unfold polyMulGo polyMulBit; simp
+  | zero => intro acc; change acc.testBit t = xor (acc.testBit t) false; simp
   | succ j ih =>
     intro acc
-    unfold polyMulGo polyMulBit; dsimp only
+    change (polyMulGo p q j (if (q / (2 ^ j)) % 2 = 1 then acc ^^^ (p * (2 ^ j)) else acc)).testBit t =
+      xor (acc.testBit t) (polyMulBit p q t (j + 1))
+    unfold polyMulBit; dsimp only
     rw [ih]
     by_cases hq : (q / 2 ^ j) % 2 = 1
     · have hqT : Nat.beq ((q / 2 ^ j) % 2) 1 = true := Nat.beq_eq.mpr hq

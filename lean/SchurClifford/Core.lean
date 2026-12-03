@@ -568,4 +568,7 @@ public instance instCFieldFin11 : CField (Fin 11) :=
     (fun a => ⟨(a.val ^ 9) % 11, Nat.mod_lt _ (by decide)⟩)
     (by decide)
 
+public instance (priority := high) instNeZero5 : NeZero 5 := ⟨by decide⟩
+public instance (priority := high) instNeZero11 : NeZero 11 := ⟨by decide⟩
+
 end SchurClifford
