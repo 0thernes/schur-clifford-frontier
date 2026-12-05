@@ -16,26 +16,26 @@ BP = SITE / "blueprint"
 
 NODES = [
     ("Core", "Core.lean", "CRing, CField, checkPow2, countPow2, StrictCSSPreserving, IsDegLe2, diff3", 0, 2, []),
-    ("T1a", "Pillar1HGP.lean", "t1a_hgp_block1_basis_saturation (Universal Block-1 basis)", 1, 0, ["Core"]),
-    ("T1b", "Pillar1HGP.lean", "t1b_hgp_full_schur_saturation (Universal HGP saturation)", 2, 0, ["T1a"]),
+    ("T1a", "Pillar1HGP.lean", "t1a_hgp_block1_basis_saturation (First-block saturation: H1 no-zero-col + ker H2 support)", 1, 0, ["Core"]),
+    ("T1b", "Pillar1HGP.lean", "t1b_hgp_full_schur_saturation (Both-block saturation: + H2 full row rank)", 2, 0, ["T1a"]),
     ("T1c", "Pillar1HGP.lean", "t1c_hgp_rep3_13_1_3_saturated (HGP [[13,1,3]]_5)", 3, 0, ["T1b"]),
-    ("T1d", "Pillar1HGP.lean", "t1d_hgp_sharpness_obstructions (3 sharp counterexamples)", 3, 1, ["Core"]),
+    ("T1d", "Pillar1HGP.lean", "t1d_hgp_sharpness_obstructions (3 sharp counterexamples incl. H_dup)", 3, 1, ["Core"]),
     ("T2a", "Pillar2Defect.lean", "t2a_schur_defect_auto_css_promotion (Universal auto-CSS)", 1, 1, ["Core"]),
-    ("T2b", "Pillar2Defect.lean", "t2b_cubic_defect_logical_nonclifford (6*F != 0 -> non-Clifford)", 2, 1, ["T2a"]),
+    ("T2b", "Pillar2Defect.lean", "t2b_cubic_defect_logical_nonclifford (6*F != 0 -> ¬IsDegLe2)", 2, 1, ["T2a"]),
     ("T2c", "Pillar2Defect.lean", "t2c_defect_trivial_vs_nontrivial_separation ([[4,1,2]]_5 vs RS10)", 3, 2, ["T2b"]),
-    ("T3a", "Pillar3PrimePower.lean", "t3a_gf8_frobenius_schur_ceiling (Universal GF(8) Frob ceiling)", 1, 2, ["Core"]),
+    ("T3a", "Pillar3PrimePower.lean", "t3a_gf8_frobenius_schur_ceiling (Full CX support + GF(8) Frob sat -> IsDegLe2)", 1, 2, ["Core"]),
     ("T3b", "Pillar3PrimePower.lean", "t3b_gf8_classical_saturated_nonclifford_refutation ([[12,4,2]]_8)", 2, 2, ["Core"]),
     ("T3c", "Pillar3PrimePower.lean", "t3c_gf8_reverse_separation_cyc7 (Cyclic-7 reverse sep.)", 2, 3, ["T3a"]),
-    ("T3d", "Pillar3PrimePower.lean", "t3d_gf9_disjunction_ceiling_and_separation (GF(9) disjunction)", 3, 3, ["Core"]),
-    ("T4a", "Pillar4TwoLocal.lean", "t4a_universal_2local_level3_escape_and_addressability", 1, 3, ["Core"]),
-    ("T4b", "Pillar4TwoLocal.lean", "t4b_universal_2local_level4_escape (Q_unif^2)", 1, 4, ["Core"]),
-    ("T4Q3", "Pillar4TwoLocal.lean", "t4a_q3_star_all_56_modes_escape (56/56 modes on Q3*)", 2, 4, ["T4a", "T4b"]),
-    ("T4c", "Pillar4TwoLocal.lean", "t4c_1local_addressability_and_3copy_ccz_nogo", 3, 4, ["Core"]),
-    ("T4d", "Pillar4TwoLocal.lean", "t4d_hgp13_2local_cubic_rigidity (dim Q3^(2) = 0)", 3, 5, ["Core"]),
-    ("T5a", "Pillar5Galois.lean", "t5a_agl42_21_orbit_collapse (21 orbits / 32,768 cocycles)", 1, 5, ["Core"]),
-    ("T5b", "Pillar5Galois.lean", "t5b_quartic_universal_full_rank_14 (7/7 quartic rank 14)", 2, 5, ["T5a"]),
-    ("T5c", "Pillar5Galois.lean", "t5c_rank2_stabilizer_hyperplane (Arbitrary n codim-1)", 1, 6, ["Core"]),
-    ("T5d", "Pillar5Galois.lean", "t5d_e6_sp6_f2_irreducibility (0/135 Lagrangians)", 2, 6, ["Core"]),
+    ("T3d", "Pillar3PrimePower.lean", "t3d_gf9_disjunction_ceiling_and_separation (Full CX support + GF(9) disjunction)", 3, 3, ["Core"]),
+    ("T4a", "Pillar4TwoLocal.lean", "t4a_universal_2local_level3_escape_and_addressability (Conditional CSS + witness-gated ¬IsDegLe2)", 1, 3, ["Core"]),
+    ("T4b", "Pillar4TwoLocal.lean", "t4b_universal_2local_level4_escape (Conditional CSS + witness-gated ¬IsDegLe3)", 1, 4, ["Core"]),
+    ("T4Q3", "Pillar4TwoLocal.lean", "t4a_q3_star_all_56_modes_escape (56/56 linear-factor modes on Q3* = [[64,56,2]]_5)", 2, 4, ["T4a", "T4b"]),
+    ("T4c", "Pillar4TwoLocal.lean", "t4c_1local_addressability_and_3copy_ccz_nogo (Coord. trilinear & Q3* weighted-square uniformity)", 3, 4, ["Core"]),
+    ("T4d", "Pillar4TwoLocal.lean", "t4d_hgp13_2local_cubic_rigidity (dim Q3^(2) = 0 on HGP13)", 3, 5, ["Core"]),
+    ("T5a", "Pillar5Galois.lean", "t5a_agl42_21_orbit_collapse (Finite 21-rep reduction & table checks / 32,768 pairs)", 1, 5, ["Core"]),
+    ("T5b", "Pillar5Galois.lean", "t5b_quartic_universal_full_rank_14 (Rank-14 checks on 7 explicit quartic rep inputs)", 2, 5, ["T5a"]),
+    ("T5c", "Pillar5Galois.lean", "t5c_rank2_stabilizer_hyperplane (Arbitrary-n binary hyperplane lemma)", 1, 6, ["Core"]),
+    ("T5d", "Pillar5Galois.lean", "t5d_e6_sp6_f2_irreducibility (No proper invariant subspace of F_2^6)", 2, 6, ["Core"]),
     ("NV", "NonVacuity.lean", "7 explicit hypothesis-inhabitation witnesses (every universal bundle)", 4, 2, ["T1b", "T2b", "T3a", "T3d", "T4Q3", "T4c", "T5c"]),
     ("ADV", "AdversarialTests.lean", "6 explicit false-variant refutations (Pillars I-V)", 4, 4, ["T1d", "T2c", "T3b", "T4c", "T5d"]),
 ]
@@ -145,7 +145,7 @@ def main() -> int:
     <span class="badge ok">6-Engine Bit-for-Bit SHA-256 Verified</span>
     <span class="badge num">Research Preprint (Unrefereed)</span>
     <h1>Breaking and Mapping the Clifford Ceiling</h1>
-    <p>Universal HGP Schur Saturation, Prime-Power Frobenius Obstructions, Two-Local Escape (56/56 Logical Modes), and the Exact 21-Orbit AGL(4,2) Galois Reduction.</p>
+    <p>Conditional HGP Schur Saturation (OP1(a) partial progress), Prime-Power Frobenius Obstructions, Two-Local Escape on Q₃* = [[64,56,2]]₅, and a Finite 21-Representative AGL(4,2) Cocycle Reduction.</p>
     <p><strong>Author:</strong> Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA)</p>
     <p><strong>Golden 6-Engine Canonical SHA-256:</strong> <code>{digest}</code></p>
   </section>
@@ -154,18 +154,18 @@ def main() -> int:
     <div class="card"><div class="kpi">20 + 13</div><div>20 Headline Theorems + 7 Non-Vacuity + 6 Adversarial Refutations (Lean 4.35.0)</div></div>
     <div class="card"><div class="kpi">6 / 6</div><div>Exact Engines Matching Bit-for-Bit (C11+ASM, C++20, Safe Rust, Zig 0.17, Python, Oracle)</div></div>
     <div class="card"><div class="kpi">{certs['pillar3_prime_power']['gf8_12_4_2_css_violations']} / {certs['pillar3_prime_power']['gf8_12_4_2_css_transitions_checked']:,}</div><div>CSS Violations on Refutation #1 [[12,4,2]]₈ (Classical Rank 12, Frobenius Rank 11)</div></div>
-    <div class="card"><div class="kpi">{certs['pillar4_two_local']['q3_star_modes_escaping_2local']} / {certs['pillar4_two_local']['q3_star_logical_modes']}</div><div>Addressable Logical Modes Escaping via 2-Local Gates on Q₃* = [[64,56,3]]₅</div></div>
-    <div class="card"><div class="kpi">{certs['pillar5_galois']['agl42_orbit_count']} Orbits</div><div>Exact AGL(4,2) Partition of all {certs['pillar5_galois']['agl42_orbit_size_sum']:,} Cocycles (7/7 Quartic Rank 14)</div></div>
+    <div class="card"><div class="kpi">{certs['pillar4_two_local']['q3_star_modes_escaping_2local']} / {certs['pillar4_two_local']['q3_star_logical_modes']}</div><div>Linear-Factor-Selected Logical Modes Escaping via 2-Local Phases on Q₃* = [[64,56,2]]₅</div></div>
+    <div class="card"><div class="kpi">{certs['pillar5_galois']['agl42_orbit_count']} Reps</div><div>Finite 21-Representative Reduction (Table Sum {certs['pillar5_galois']['agl42_orbit_size_sum']:,}; 7 Quartic Reps Rank 14)</div></div>
     <div class="card"><div class="kpi">{certs['pillar5_galois']['e6_invariant_lagrangians']} / {certs['pillar5_galois']['e6_total_lagrangians']}</div><div>E₆-Invariant Lagrangians in Sp(6, F₂) (z⁶+z³+1 Irreducible)</div></div>
   </section>
 
   <section>
     <h2>Publication Figures (Generated Directly from Canonical Data)</h2>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr));">
-      <figure class="card"><img class="fig" src="figures/fig1_hgp_schur_map.png" alt="Pillar I HGP/LP/BB Schur Saturation and Pillar II Defect Separation"/><figcaption><strong>Fig. 1:</strong> Pillar I universal qLDPC saturation &amp; Pillar II defect separation.</figcaption></figure>
+      <figure class="card"><img class="fig" src="figures/fig1_hgp_schur_map.png" alt="Pillar I Conditional HGP Saturation and LP/BB Instances and Pillar II Defect Separation"/><figcaption><strong>Fig. 1:</strong> Pillar I OP1(a) partial progress (HGP + 3 LP/BB instances) &amp; Pillar II defect separation.</figcaption></figure>
       <figure class="card"><img class="fig" src="figures/fig2_f8_f9_separation.png" alt="Pillar III GF(8) and GF(9) Classical vs Frobenius Schur Rank Separation"/><figcaption><strong>Fig. 2:</strong> Pillar III prime-power Refutation #1 &amp; two-way separation.</figcaption></figure>
-      <figure class="card"><img class="fig" src="figures/fig3_2local_escape_addressability.png" alt="Pillar IV 56 of 56 Q3* Logical Modes Escaping via Two-Local Gates"/><figcaption><strong>Fig. 3:</strong> Pillar IV 56/56 escaping modes on Q₃* vs HGP13 rigidity.</figcaption></figure>
-      <figure class="card"><img class="fig" src="figures/fig4_agl42_21orbits.png" alt="Pillar V Exact 21-Orbit AGL(4,2) Cardinality Spectrum"/><figcaption><strong>Fig. 4:</strong> Pillar V 21-orbit AGL(4,2) decomposition (sum = 32,768).</figcaption></figure>
+      <figure class="card"><img class="fig" src="figures/fig3_2local_escape_addressability.png" alt="Pillar IV 56 of 56 Q3* Logical Modes Escaping via Two-Local Phases"/><figcaption><strong>Fig. 3:</strong> Pillar IV 56/56 escaping linear-factor modes on Q₃* = [[64,56,2]]₅ vs HGP13 rigidity.</figcaption></figure>
+      <figure class="card"><img class="fig" src="figures/fig4_agl42_21orbits.png" alt="Pillar V 21-Representative AGL(4,2) Cocycle Table Spectrum"/><figcaption><strong>Fig. 4:</strong> Pillar V 21-representative AGL(4,2) table spectrum (sum = 32,768; 7 quartic reps rank 14).</figcaption></figure>
     </div>
   </section>
 

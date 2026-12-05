@@ -24,7 +24,8 @@ open SchurClifford.Pillar5
 
 @[expose] public section
 
-/-- **T1a**: Universal Block-1 coordinate-basis Schur saturation of HGP codes over any `CField`. -/
+/-- **T1a**: Conditional first-block coordinate-basis Schur saturation of HGP codes over any `CField`
+(assuming `H1` has no zero column and `ker H2` has full coordinate support). -/
 def T1a_HGPBlock1Saturation : Prop :=
   ∀ {F : Type} [CField F] {r1 n1 r2 n2 : Nat}
     (H1 : Fin r1 → Fin n1 → F) (H2 : Fin r2 → Fin n2 → F),
@@ -33,7 +34,8 @@ def T1a_HGPBlock1Saturation : Prop :=
     ∀ (i1 : Fin n1) (j2 : Fin n2),
       InSchurProd (hgpInDual H1 H2) (hgpInDual H1 H2) (basisVec (idxBlock1 i1 j2))
 
-/-- **T1b**: Universal full Schur saturation of HGP codes over any `CField`. -/
+/-- **T1b**: Conditional full both-block Schur saturation of HGP codes over any `CField`
+(additionally assuming `H2` has full row rank). -/
 def T1b_HGPFullSaturation : Prop :=
   ∀ {F : Type} [CField F] {r1 n1 r2 n2 : Nat}
     (H1 : Fin r1 → Fin n1 → F) (H2 : Fin r2 → Fin n2 → F),
@@ -65,7 +67,7 @@ def T2a_SchurDefectAutoCSS : Prop :=
     ∀ {d : Nat}, 1 ≤ d → ∀ {α : Fin n → R}, InSchurDefect CX D d α →
     StrictCSSPreserving CX D (localPowerPhase α d)
 
-/-- **T2b**: Universal cubic Schur-defect promotion to strictly non-Clifford logical gate. -/
+/-- **T2b**: Universal cubic Schur-defect additive-degree->2 criterion (`6 * F(r) ≠ 0 → ¬ IsDegLe2`). -/
 def T2b_CubicDefectNonClifford : Prop :=
   ∀ {R : Type} [CRing R] {n : Nat} {CX D : Subspace R n},
     (∀ {x}, CX.mem x → D.mem x) →
@@ -90,7 +92,7 @@ def T2c_DefectSeparation : Prop :=
        (fun a b => ⟨vAdd a.val b.val, rs10_D.add_mem a.property b.property⟩)
        (fun a => localPowerPhase rs10_alpha 3 a.val))
 
-/-- **T3a**: Universal `𝔽₈` Frobenius–Schur Clifford ceiling (`D * D^(2) = 𝔽₈ⁿ`). -/
+/-- **T3a**: Universal `𝔽₈` Frobenius–Schur additive-degree-2 ceiling (requiring full `C_X` support and `D * D^(2) = 𝔽₈ⁿ`). -/
 def T3a_GF8FrobeniusCeiling : Prop :=
   ∀ {n : Nat} {CX D : Subspace GF8 n},
     (∀ j : Fin n, ∃ c : Fin n → GF8, CX.mem c ∧ c j ≠ rZero) →
@@ -100,7 +102,7 @@ def T3a_GF8FrobeniusCeiling : Prop :=
       (∀ j : Fin n, α j ⟨7, lt_7_8⟩ = rZero) ∧
       IsDegLe2 (R := GF8) vZero vAdd (localPolyPhase8 α)
 
-/-- **T3b**: Refutation #1 (`[[12,4,2]]₈`) — classical Schur saturation fails to block non-Clifford gates over `𝔽₈`. -/
+/-- **T3b**: Refutation #1 (`[[12,4,2]]₈`) — classical Schur saturation fails to enforce `IsDegLe2` over `𝔽₈`. -/
 def T3b_GF8Refutation1 : Prop :=
   (∀ w : Fin 12 → GF8, InSchurProd f8_12_D.mem f8_12_D.mem w) ∧
   (¬ ∀ w : Fin 12 → GF8, InSchurProd f8_12_D.mem (frob2Img f8_12_D.mem) w) ∧
@@ -110,7 +112,7 @@ def T3b_GF8Refutation1 : Prop :=
       (fun a b => ⟨vAdd a.val b.val, f8_12_D.add_mem a.property b.property⟩)
       (fun a => localPowerPhase (fun _ => rOne) 7 a.val)
 
-/-- **T3c**: Reverse separation on cyclic-7 over `𝔽₈` (Frobenius-saturated, classically unsaturated, Clifford-ceiled). -/
+/-- **T3c**: Reverse separation on cyclic-7 over `𝔽₈` (full `C_X` support, Frobenius-saturated, classically unsaturated, `IsDegLe2`). -/
 def T3c_GF8ReverseSep : Prop :=
   (¬ ∀ w : Fin 7 → GF8, InSchurProd f8_cyc7_D.mem f8_cyc7_D.mem w) ∧
   (∀ w : Fin 7 → GF8, InSchurProd f8_cyc7_D.mem (frob2Img f8_cyc7_D.mem) w) ∧
@@ -118,7 +120,7 @@ def T3c_GF8ReverseSep : Prop :=
     StrictCSSPreserving f8_cyc7_CX f8_cyc7_D (localPolyPhase8 α) →
     IsDegLe2 (R := GF8) vZero vAdd (localPolyPhase8 α))
 
-/-- **T3d**: Universal `𝔽₉` disjunction Clifford ceiling (`D*D = 𝔽₉ⁿ ∨ D*D^(3) = 𝔽₉ⁿ`) and two-way separation. -/
+/-- **T3d**: Universal `𝔽₉` disjunction additive-degree-2 ceiling (requiring full `C_X` support and `D*D = 𝔽₉ⁿ ∨ D*D^(3) = 𝔽₉ⁿ`) and two-way separation. -/
 def T3d_GF9DisjunctionCeiling : Prop :=
   (∀ {n : Nat} {CX D : Subspace GF9 n},
     (∀ j : Fin n, ∃ c, CX.mem c ∧ c j ≠ rZero) →
@@ -132,7 +134,7 @@ def T3d_GF9DisjunctionCeiling : Prop :=
   ((¬ ∀ w : Fin 8 → GF9, InSchurProd f9_cyc8_D.mem f9_cyc8_D.mem w) ∧
    (∀ w : Fin 8 → GF9, InSchurProd f9_cyc8_D.mem (frob3Img f9_cyc8_D.mem) w))
 
-/-- **T4a**: Universal 2-local level-3 escape & addressability theorem. -/
+/-- **T4a**: Conditional 2-local cubic CSS preservation & witness-gated `¬ IsDegLe2` theorem. -/
 def T4a_Universal2LocalEscape : Prop :=
   ∀ {R : Type} [CRing R] {n : Nat} {CX D : Subspace R n},
     StrictCSSPreserving CX D (unifQuad (R := R)) →
@@ -146,7 +148,7 @@ def T4a_Universal2LocalEscape : Prop :=
           (fun a b => ⟨vAdd a.val b.val, D.add_mem a.property b.property⟩)
           (fun a => twoLocalEscape χ a.val))
 
-/-- **T4b**: Universal 2-local level-4 escape theorem (`Q_unif²`). -/
+/-- **T4b**: Conditional 2-local quartic CSS preservation & witness-gated `¬ IsDegLe3` theorem (`Q_unif²`). -/
 def T4b_UniversalLevel4Escape : Prop :=
   ∀ {R : Type} [CRing R] {n : Nat} {CX D : Subspace R n},
     StrictCSSPreserving CX D (unifQuad (R := R)) →
@@ -157,7 +159,7 @@ def T4b_UniversalLevel4Escape : Prop :=
           (fun a b => ⟨vAdd a.val b.val, D.add_mem a.property b.property⟩)
           (fun a => twoLocalQuartic a.val))
 
-/-- **T4a-Q3***: Exhaustive certification that ALL 56/56 logical modes + level-4 escape on `Q₃* = [[64,56,3]]₅`. -/
+/-- **T4a-Q3***: Concrete verified 56/56 linear-factor mode selection & `¬ IsDegLe2`/`¬ IsDegLe3` escape on `Q₃* = [[64,56,2]]₅`. -/
 def T4a_Q3Star56ModesEscape : Prop :=
   ((List.finRange 64).countP isLogicalMode = 56) ∧
   (∀ γ : Fin 64, isLogicalMode γ = true →
@@ -174,7 +176,7 @@ def T4a_Q3Star56ModesEscape : Prop :=
        (fun a b => ⟨vAdd a.val b.val, q3_D.add_mem a.property b.property⟩)
        (fun a => twoLocalQuartic a.val))
 
-/-- **T4c**: Universal 3-copy CCZ no-go and 1-local partial addressability no-go on `Q₃*`. -/
+/-- **T4c**: Coordinatewise trilinear no-go (under full `C_X` support + Schur-square saturation) and weighted-square uniformity on `Q₃* = [[64,56,2]]₅`. -/
 def T4c_1LocalAnd3CopyNoGo : Prop :=
   (∀ {F : Type} [CField F] {n : Nat} {CX D : Subspace F n},
     (∀ j : Fin n, ∃ c, CX.mem c ∧ c j ≠ rZero) →
@@ -192,7 +194,7 @@ def T4d_HGP13Rigidity : Prop :=
     StrictCSSPreserving hgp13_CX hgp13_D (twoLocalCubic a b) →
     ∀ r : Fin 13 → Fin 5, hgp13_D.mem r → twoLocalCubic a b r = rZero
 
-/-- **T5a**: Exact 21-orbit `AGL(4, 2)` collapse of all `32,768` four-qubit Galois cocycles. -/
+/-- **T5a**: Finite 21-representative reduction and table-size verification on all `32,768` encoded `(p, q)` pairs. -/
 def T5a_AGL42Collapse21 : Prop :=
   (∀ qi : Fin 8, countPow2 (fun q => qOrb q == qi.val) 11 0 = qSizes[qi.val]!) ∧
   (∀ (p : Fin 16) (q : Fin 2048),
@@ -209,7 +211,7 @@ def T5a_AGL42Collapse21 : Prop :=
     qSizes[qi]! * (List.finRange 16).countP (fun p => fiberOrb[qi]![p.val]! == oid.val) = sz) ∧
   (((List.finRange 21).map (fun oid => (pqReps21[oid.val]!).2.2)).foldl (· + ·) 0 = 32768)
 
-/-- **T5b**: Universal quartic full-rank-14 theorem across all 7 quartic orbits (`16,384` cocycles). -/
+/-- **T5b**: Explicit derivative-rank-14 right-inverse checks on the 7 listed quartic representative inputs (plus table sum `16,384`). -/
 def T5b_QuarticFullRank14 : Prop :=
   (((List.finRange 21).filter (fun oid => (pqReps21[oid.val]!).2.1 ≥ 1024)).map
     (fun oid => (pqReps21[oid.val]!).2.2)).foldl (· + ·) 0 = 16384 ∧
@@ -221,7 +223,7 @@ def T5b_QuarticFullRank14 : Prop :=
     (∀ c : Fin 14,
       combDerivMask p q (masks[c.val]!) = (2 ^ c.val) ^^^ (2 ^ 14)))
 
-/-- **T5c**: Universal rank-2 stabilizer hyperplane theorem for arbitrary `n`. -/
+/-- **T5c**: Universal arbitrary-`n` binary hyperplane lemma (dot-product kernel and involutive coordinate flip). -/
 def T5c_Rank2Hyperplane : Prop :=
   ∀ {n : Nat} (u1 u2 : Fin n → Bool) (i0 : Fin n), u1 i0 ≠ u2 i0 →
     let d := xorVec u1 u2

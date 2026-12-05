@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "schur-clifford-frontier"
 version = "1.1.0"
-description = "Machine-verified proofs and six-language exact verification of the Clifford ceiling, prime-power Frobenius obstructions, two-local escape, and the 21-orbit AGL(4,2) reduction."
+description = "Machine-verified proofs and six-language exact verification of conditional HGP saturation, prime-power Frobenius obstructions, two-local escape, and a finite 21-representative AGL(4,2) cocycle reduction."
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Alexander Stephen Donahue", email = "0_0@0thernes.art" }]

@@ -82,7 +82,7 @@ def fig1_hgp_schur_map(data: dict) -> None:
     ax1.set_xticklabels(labels, fontsize=8)
     ax1.set_ylabel("Dimension over $\\mathbb{F}_5$")
     ax1.set_ylim(0, 31)
-    ax1.set_title("(a) Universal qLDPC Schur Saturation ($\\dim(D\\ast D)=n$)")
+    ax1.set_title("(a) OP1(a) Partial Progress: HGP (T1b/T1c) & 3 LP/BB Instances")
     ax1.legend(frameon=False, loc="upper left")
     ax1.grid(axis="y", linestyle=":", alpha=0.45)
 
@@ -170,7 +170,7 @@ def fig2_f8_f9_separation(data: dict) -> None:
 
 
 def fig3_2local_escape_addressability(data: dict) -> None:
-    """Pillar IV: 64-character Fourier spectrum of Q3* = [[64,56,3]]_5 & 1-local vs 2-local jump."""
+    """Pillar IV: 64-character Fourier spectrum of Q3* = [[64,56,2]]_5 & 1-local vs 2-local jump."""
     p4 = data["pillar4_two_local"]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.6), gridspec_kw={"width_ratios": [1.2, 1.0]})
 
@@ -198,7 +198,7 @@ def fig3_2local_escape_addressability(data: dict) -> None:
     ax1.set_yticks(range(8))
     ax1.set_xlabel(r"Character index $\gamma \;\mathrm{mod}\; 8$")
     ax1.set_ylabel(r"$\lfloor \gamma / 8 \rfloor$")
-    ax1.set_title(r"(a) $Q_3^* = [[64,56,3]]_5$: All 56/56 Logical Modes Escape (T4a)")
+    ax1.set_title(r"(a) $Q_3^* = [[64,56,2]]_5$: All 56/56 Linear-Factor Modes (T4a)")
     from matplotlib.patches import Patch
     handles = [
         Patch(facecolor=C_GREEN, label="56/56 escaping 2-local modes"),
@@ -257,14 +257,14 @@ def fig4_agl42_21orbits(data: dict) -> None:
 
     ax.set_xticks(xs)
     ax.set_xticklabels([f"O{i}" for i in xs], fontsize=7.5)
-    ax.set_xlabel("Canonical $\\mathrm{AGL}(4, 2)$ Orbit Index (Total = 21 orbits, $\\sum = 32{,}768$)")
-    ax.set_ylabel("Orbit Cardinality (log scale)")
-    ax.set_title("Exact 21-Orbit $\\mathrm{AGL}(4,2)$ Decomposition of Four-Qubit Galois Cocycles (T5a–T5b)")
+    ax.set_xlabel("Canonical $\\mathrm{AGL}(4, 2)$ Representative Index (21 reps, table $\\sum = 32{,}768$)")
+    ax.set_ylabel("Table Cardinality (log scale)")
+    ax.set_title("21-Representative $\\mathrm{AGL}(4,2)$ Cocycle Table & 7 Quartic Rank-14 Checks (T5a–T5b)")
     from matplotlib.patches import Patch
     handles = [
-        Patch(facecolor=C_ORANGE, label="Degree $\\leq 2$ (7 orbits, 1,024 cocycles)"),
-        Patch(facecolor=C_BLUE, label="Cubic (7 orbits, 15,360 cocycles)"),
-        Patch(facecolor=C_VERM, label="Quartic — ALL rank 14 (7 orbits, 16,384 cocycles)"),
+        Patch(facecolor=C_ORANGE, label="Degree $\\leq 2$ (7 reps, table sum 1,024)"),
+        Patch(facecolor=C_BLUE, label="Cubic (7 reps, table sum 15,360)"),
+        Patch(facecolor=C_VERM, label="Quartic — 7/7 reps rank 14 (table sum 16,384)"),
     ]
     ax.legend(handles=handles, frameon=False, loc="upper left", fontsize=8)
     ax.grid(axis="y", linestyle=":", alpha=0.45)
@@ -288,8 +288,8 @@ def write_social_preview() -> None:
   <text x="86" y="138" fill="#5BC0BE" font-family="system-ui,Segoe UI,sans-serif" font-size="22" font-weight="700" letter-spacing="2">0THERNES RESEARCH · ZERO-MATHLIB LEAN 4.35.0 · 6-ENGINE EXACT VERIFICATION</text>
   <text x="86" y="220" fill="#FFFFFF" font-family="Georgia,serif" font-size="52" font-weight="700">Breaking and Mapping the</text>
   <text x="86" y="284" fill="#FFFFFF" font-family="Georgia,serif" font-size="52" font-weight="700">Clifford Ceiling</text>
-  <text x="86" y="348" fill="#C7D5E0" font-family="system-ui,Segoe UI,sans-serif" font-size="24">Five Linked Pillars: HGP Saturation · Schur Defect · Prime-Power Refutation #1 ·</text>
-  <text x="86" y="384" fill="#C7D5E0" font-family="system-ui,Segoe UI,sans-serif" font-size="24">Two-Local Escape (56/56 Modes) · Exact 21-Orbit AGL(4,2) &amp; E₆ Irreducibility</text>
+  <text x="86" y="348" fill="#C7D5E0" font-family="system-ui,Segoe UI,sans-serif" font-size="24">Five Linked Pillars: Conditional HGP Saturation · Schur Defect · F₈ Refutation #1 ·</text>
+  <text x="86" y="384" fill="#C7D5E0" font-family="system-ui,Segoe UI,sans-serif" font-size="24">Two-Local Escape (Q₃* [[64,56,2]]₅) · 21-Rep AGL(4,2) Reduction &amp; E₆ Irreducibility</text>
   <rect x="86" y="440" width="240" height="74" rx="10" fill="#1F3B4D" stroke="#5BC0BE"/>
   <text x="206" y="472" fill="#5BC0BE" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle">20 Theorems</text>
   <text x="206" y="498" fill="#E0FBFC" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">6-Kernel Lean 4.35.0</text>
@@ -300,7 +300,7 @@ def write_social_preview() -> None:
   <text x="734" y="472" fill="#009E73" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle">[[12,4,2]]₈</text>
   <text x="734" y="498" fill="#E0FBFC" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">Refutation #1 · 0/262,144 err</text>
   <rect x="878" y="440" width="280" height="74" rx="10" fill="#1F3B4D" stroke="#CC79A7"/>
-  <text x="1018" y="472" fill="#CC79A7" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle">21 Orbits / 32,768</text>
+  <text x="1018" y="472" fill="#CC79A7" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle">21 Reps / 32,768</text>
   <text x="1018" y="498" fill="#E0FBFC" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">AGL(4,2) &amp; 0/135 E₆ Lagrangians</text>
   <text x="86" y="562" fill="#8DA9C4" font-family="system-ui,sans-serif" font-size="18">Alexander Stephen Donahue · ORCID 0009-0006-8168-9648 · github.com/0thernes/schur-clifford-frontier</text>
 </svg>

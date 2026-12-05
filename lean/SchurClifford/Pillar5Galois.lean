@@ -5,34 +5,37 @@ module
 public import SchurClifford.Core
 
 /-!
-# Pillar V: Exact 21-Orbit AGL(4, 2) Galois Reduction, Quartic Full-Rank-14 Theorem, Rank-2 Stabilizer Hyperplane, and E₆ Sp(6, 𝔽₂) Irreducibility
+# Pillar V: Finite 21-Representative AGL(4, 2) Cocycle Reduction, 7-Input Quartic Rank-14 Checks, Binary Hyperplane Lemma, and E₆ Sp(6, 𝔽₂) Irreducibility
 
 Linked frontier results on Wang & Zhang (`arXiv:2610.06402v1`, Oct 2026,
 *"When is the Clifford hierarchy generalized semi-Clifford?"*):
 
-1. **Exact 21-Orbit `AGL(4, 2)` Collapse (`t5a_agl42_21_orbit_collapse`)**:
-   All `32,768 = 2⁴ · 2¹¹` four-qubit Galois cocycles `(p, q mod RM(1, 4))` partition under
-   `AGL(4, 2)` into **EXACTLY 21** orbits — via exact 8-orbit decomposition of `q ∈ Fin 2048`
-   (sizes `1, 35, 28, 120, 840, 16, 560, 448`), explicit 128-entry stabilizer fiber certificates,
-   and an `AGL(4, 2)`-invariant separating all 21 canonical representatives — with exact
-   orbit sizes summing to `32,768`.
-2. **Universal Quartic Full-Rank-14 Theorem (`t5b_quartic_universal_full_rank_14`)**:
-   All 7 quartic `AGL(4, 2)`-orbit representatives (covering all `16,384` quartic cocycles)
-   have cocycle derivative span equal to ALL of the 14-dimensional even-weight Boolean subspace.
-3. **Rank-2 Stabilizer Hyperplane Theorem (`t5c_rank2_stabilizer_hyperplane`)**:
-   Universal for ANY `n : Nat` and ANY distinct `u₁ ≠ u₂ : Fin n → Bool`: the stabilizer set
-   `{ v | ⟨u₁ ⊕ u₂, v⟩ = 0 }` is a linear codimension-1 hyperplane admitting an explicit
-   involutive bijection onto its complement (exact half-space cardinality `2^(n-1)`).
+1. **Finite 21-Representative Reduction (`t5a_agl42_21_orbit_collapse`)**:
+   On all `32,768 = 2⁴ · 2¹¹` encoded `(p, q)` pairs, certifies `qOrb` bucket counts
+   `(1, 35, 28, 120, 840, 16, 560, 448)`, explicit `aglGen` steps (`AglEquiv`) to
+   `(p', qReps[qOrb q])` plus an `Aff4` witness to one of 21 listed pairs `pqReps21`,
+   distinct `agl42Inv` values on those 21 pairs, and fiber-table size arithmetic summing
+   to `32,768` (without formalizing `Aff4` invertibility/generator membership, `agl42Inv`
+   invariance, or equivalence-class bijection inside the Lean statement; full `AGL(4,2)`
+   orbit classification is verified in the paper and six exact engines).
+2. **Explicit Derivative-Rank-14 Checks on 7 Quartic Representative Inputs (`t5b_quartic_universal_full_rank_14`)**:
+   Certifies that the 7 quartic table sizes sum to `16,384` and checks even-weight derivatives
+   plus explicit 14-row right-inverse certificates on those 7 explicit representative inputs
+   (without formalized orbit-wide rank-preservation transport).
+3. **Universal Binary Hyperplane Lemma (`t5c_rank2_stabilizer_hyperplane`)**:
+   For ANY `n : Nat` and ANY two binary vectors `u₁, u₂ : Fin n → Bool` differing at `i₀`,
+   `{ v | ⟨u₁ ⊕ u₂, v⟩ = 0 }` is a linear hyperplane whose two cosets are exchanged by the
+   involutive coordinate flip `v ↦ v ⊕ e_{i₀}`.
 4. **Independent `E₆` `Sp(6, 𝔽₂)` Irreducibility Certificate (`t5d_e6_sp6_f2_irreducibility`)**:
-   Certifies `A_cols = [6, 3, 61, 36, 10, 63]` (order 12) and `B_cols = [34, 22, 8, 4, 2, 1]`
-   (order 12) preserve `ω`, `M = A B²` has order 9 with `M⁶ + M³ + I = 0` (`z⁶ + z³ + 1`
-   irreducible over `𝔽₂`), and NO proper nonzero subspace of ANY dimension — in particular **0 of
-   the 135 Lagrangians** — is jointly invariant under `A` and `B`.
+   Certifies `A_cols = [6, 3, 61, 36, 10, 63]` and `B_cols = [34, 22, 8, 4, 2, 1]`
+   (order 12) preserve `ω`, `M = A B²` satisfies `M⁶ + M³ + I = 0` (`z⁶ + z³ + 1`
+   irreducible over `𝔽₂`), and NO proper nonzero subspace of `𝔽₂⁶` is jointly invariant
+   under `A` and `B` (implying 0 invariant Lagrangians in the paper).
 -/
 
 namespace SchurClifford.Pillar5
 
-/-! ### Part 1: `AGL(4, 2)` Exact Action & 21-Orbit Collapse of All 32,768 Four-Qubit Cocycles -/
+/-! ### Part 1: Finite 21-Representative Reduction on All 32,768 Encoded `(p, q)` Pairs -/
 
 @[expose] public def dot4 (a b : Nat) : Nat :=
   let x := a &&& b
@@ -894,7 +897,8 @@ public theorem q_reaches_rep (p : Fin 16) (q : Fin 2048) :
   exact hGen (qDepth q.val) p q (Nat.le_refl _)
 
 /-- **Theorem T5a (`agl42_21_orbit_collapse`)**:
-Exact 21-orbit classification of ALL `32,768` four-qubit Galois cocycles under `AGL(4, 2)`. -/
+Finite 21-representative reduction, distinct `agl42Inv` labels on the 21 listed pairs,
+and table-size arithmetic summing to `32,768` across `Fin 16 × Fin 2048`. -/
 public theorem t5a_agl42_21_orbit_collapse :
     (∀ qi : Fin 8, countPow2 (fun q => qOrb q == qi.val) 11 0 = qSizes[qi.val]!) ∧
     (∀ (p : Fin 16) (q : Fin 2048),
@@ -920,7 +924,7 @@ public theorem t5a_agl42_21_orbit_collapse :
   refine ⟨p', ⟨entry.1, hFv.1⟩, g, hReach, ?_, hFv.2.2.2⟩
   exact hFv.2.1.trans hFv.2.2.1.symm
 
-/-! ### Part 2: Universal Quartic Full-Rank-14 Theorem (All 16,384 Quartic Cocycles) -/
+/-! ### Part 2: Explicit Derivative-Rank-14 Checks on 7 Listed Quartic Representative Inputs -/
 
 @[expose] public def cocycleDerivMask (p q a : Nat) : Nat :=
   let pa := dot4 p a
@@ -988,8 +992,8 @@ private theorem combDerivMask_eq_from (p q sel : Nat) :
   exact hGo 15 (Nat.le_refl 15) 0
 
 /-- **Theorem T5b (`quartic_universal_full_rank_14`)**:
-All 7 quartic `AGL(4, 2)`-orbit representatives (covering all `16,384` quartic cocycles)
-have exact cocycle derivative rank **14** (spanning the entire 14-dim even-weight subspace). -/
+Table-size sum `16,384` for the 7 listed quartic entries plus explicit even-weight and
+14-row right-inverse derivative-rank-14 checks on those 7 explicit representative inputs. -/
 public theorem t5b_quartic_universal_full_rank_14 :
     (((List.finRange 21).filter (fun oid => (pqReps21[oid.val]!).2.1 ≥ 1024)).map
       (fun oid => (pqReps21[oid.val]!).2.2)).foldl (· + ·) 0 = 16384 ∧
@@ -1017,7 +1021,7 @@ public theorem t5b_quartic_universal_full_rank_14 :
       ∀ j : Fin 14, combDerivMaskFrom dms (masks[j.val]!) = (2 ^ j.val) ^^^ (2 ^ 14) := by decide +kernel
   exact hCheck idx c
 
-/-! ### Part 3: Universal Rank-2 Stabilizer Hyperplane Theorem (Arbitrary `n`) -/
+/-! ### Part 3: Universal Binary Hyperplane Lemma (Arbitrary `n`) -/
 
 @[expose] public def innerBool {n : Nat} (u v : Fin n → Bool) : Bool :=
   Fin.foldl n (fun acc i => xor acc (u i && v i)) false
@@ -1076,7 +1080,7 @@ private theorem innerBool_basis {n : Nat} (a : Fin n → Bool) (i0 : Fin n) :
   exact hFull
 
 /-- **Theorem T5c (`rank2_stabilizer_hyperplane`)**:
-Universal codimension-1 stabilizer hyperplane theorem for ANY `n : Nat` and ANY distinct `u₁ ≠ u₂`. -/
+Universal binary hyperplane lemma for ANY `n : Nat` and ANY two binary vectors `u₁, u₂` differing at `i₀`. -/
 public theorem t5c_rank2_stabilizer_hyperplane {n : Nat}
     (u1 u2 : Fin n → Bool) (i0 : Fin n) (hNe : u1 i0 ≠ u2 i0) :
     let d := xorVec u1 u2

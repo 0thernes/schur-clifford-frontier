@@ -2,23 +2,11 @@
 
 ## Completed in `v1.0.0`
 
-- **Pillar I (`T1a`–`T1c`):** Universal Schur-product characterization of the
-  1-local Clifford ceiling and explicit saturation of $\mathrm{HGP}(H_{\mathrm{rep}3}, H_{\mathrm{rep}3}) = [[13,1,3]]_p$
-  for all primes $p \ge 5$ (zero-Mathlib Lean 4.35.0).
-- **Pillar II (`T2a`–`T2c`):** Universal 1-local defect algebra, exact defect
-  classification $\dim \mathcal{D} = 1$ on $\mathrm{RS}_{10}$ over $\mathbb{F}_{11}$,
-  and generalized Reed-Solomon cubic escape criterion.
-- **Pillar III (`T3a`–`T3b`):** Universal prime-power Frobenius bypass
-  over $\mathbb{F}_{p^r}$ ($r \ge 2$) with explicit $\mathbb{F}_8$ and
-  $\mathbb{F}_9$ CSS-preserving non-Clifford witnesses.
-- **Pillar IV (`T4a`–`T4d`):** Universal 2-local level-3 and level-4 escape,
-  complete 56/56 mode addressability on $Q_3^* = [[64,56,3]]_5$, universal 3-copy
-  CCZ / 1-local no-go, and sharp contrast with 2-local cubic rigidity on
-  $\mathrm{HGP}[[13,1,3]]_5$.
-- **Pillar V (`T5a`–`T5d`):** Exact 21-orbit $\mathrm{AGL}(4,2)$ collapse of
-  all 32,768 four-qubit Galois cocycles, universal quartic full-rank-14 theorem
-  (16,384 cocycles), universal rank-2 stabilizer hyperplane for arbitrary $n$,
-  and independent $E_6$ $\mathrm{Sp}(6,\mathbb{F}_2)$ irreducibility certificate.
+- **Pillar I (`T1a`–`T1d`):** Partial progress on OP1(a): conditional HGP Schur saturation over any field $F$ (`T1a` first-block, `T1b` full both-block), explicit saturation of $\mathrm{HGP}(H_{\mathrm{rep}3}, H_{\mathrm{rep}3}) = [[13,1,3]]_5$ (`T1c`), and 3 sharp hypothesis-drop obstructions (`T1d`), plus 3 computed LP/BB instances over $\mathbb{F}_5$ (family-level LP/BB remains open).
+- **Pillar II (`T2a`–`T2c`):** Universal Schur-defect auto-CSS promotion (`T2a`), cubic additive-degree-$>2$ criterion (`T2b`), and $[[4,1,2]]_5$ vs. $\mathrm{RS}[[10,1,3]]_{11}$ separation (`T2c`).
+- **Pillar III (`T3a`–`T3d`):** Universal $\mathbb{F}_8$ Frobenius ceiling (`T3a`) and $\mathbb{F}_9$ disjunction ceiling (`T3d`) under full $C_X$ coordinate support, plus $\mathbb{F}_8$ Refutation \#1 ($[[12,4,2]]_8$, `T3b`) and two-way separation witnesses (`T3c`, `T3d`).
+- **Pillar IV (`T4a`–`T4d`):** Conditional general 2-local cubic/quartic CSS preservation and witness-gated additive-degree escape (`T4a`–`T4b`), concrete verified 56/56 linear-factor mode selection on $Q_3^* = [[64,56,2]]_5$ (corrected from `[[64,56,3]]_5` in erratum), coordinatewise trilinear & $Q_3^*$ weighted-square no-go (`T4c`), and sharp contrast with 2-local homogeneous cubic rigidity on $\mathrm{HGP}[[13,1,3]]_5$ (`T4d`).
+- **Pillar V (`T5a`–`T5d`):** Finite 21-representative reduction of all 32,768 encoded four-qubit cocycles (`T5a`), explicit derivative-rank-14 checks on 7 quartic representative inputs (`T5b`; full $\mathrm{AGL}(4,2)$ BFS orbit partition and transport verified in exact engines), arbitrary-$n$ binary hyperplane lemma (`T5c`), and independent $E_6$ $\mathrm{Sp}(6,\mathbb{F}_2)$ irreducibility certificate (`T5d`).
 - **Multi-Engine Verification:** 6-way bit-for-bit SHA-256 agreement (Python,
   Naive Oracle, C11+x86-64 NASM, C++20, safe Rust, Zig 0.17) + Tsotchke
   QGTL/QRNG, Moonlab WASM, and Eshkol AD numerical companion checks.
@@ -31,6 +19,6 @@
 2. **Higher-Dimensional Lifted Product & Quantum Tanner Codes:** Test whether
    2-local uniform invariants $Q_{\mathrm{unif}}$ persist on asymptotically good
    qLDPC families over prime and prime-power fields.
-3. **Fault-Tolerant Circuit Synthesis:** Compile the 56 individually addressable
-   2-local cubic gates $F_{\chi_{-\gamma}}$ on $Q_3^*$ into depth-minimized
-   transversal / folded physical schedules with circuit-level noise decoding.
+3. **Fault-Tolerant Circuit Synthesis:** Compile the 56 linear-factor-selected
+   2-local cubic phases $F_{\chi_{-\gamma}}$ on $Q_3^* = [[64,56,2]]_5$ (and higher-distance generalizations) into depth-minimized
+   folded physical schedules with circuit-level noise decoding.

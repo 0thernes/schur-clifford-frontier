@@ -16,8 +16,8 @@ Machine-checked negative / adversarial tests verifying that:
 1. Dropping any hypothesis of T1b breaks Schur saturation (`adv_hgp_false_variant_refuted`).
 2. Dropping the non-triviality hypothesis of T2b (`6 * F_α(r) ≠ 0`) breaks non-Cliffordness (`adv_defect_false_variant_refuted`).
 3. Replacing Frobenius saturation by classical Schur saturation in T3a is FALSE over `𝔽₈` (`adv_gf8_naive_classical_ceiling_refuted`).
-4. Replacing 2-local by 1-local in T4a fails partial addressability on `Q₃*` (`adv_q3_1local_addressability_refuted`).
-5. Dropping orthogonality `χ ∈ C_X^⊥` in T4a breaks strict CSS preservation on `Q₃*` (`adv_2local_nonorth_chi_refuted`).
+4. No non-uniform strictly preserving weighted-square phase exists on `Q₃* = [[64,56,2]]₅` (`adv_q3_1local_addressability_refuted`).
+5. Dropping orthogonality `χ ∈ C_X^⊥` in T4a breaks strict CSS preservation on `Q₃* = [[64,56,2]]₅` (`adv_2local_nonorth_chi_refuted`).
 6. Claiming `E₆` preserves a Lagrangian subspace of `𝔽₂⁶` is FALSE (`adv_e6_lagrangian_invariance_refuted`).
 -/
 
@@ -68,7 +68,7 @@ public theorem adv_gf8_naive_classical_ceiling_refuted :
     t3b_gf8_classical_saturated_nonclifford_refutation.2.2.1
   exact t3b_gf8_classical_saturated_nonclifford_refutation.2.2.2 hDeg
 
-/-- Adversarial Refutation 4: No non-uniform 1-local quadratic phase can preserve CSS on `Q₃* = [[64,56,3]]₅`. -/
+/-- Adversarial Refutation 4: No non-uniform strictly preserving weighted-square phase exists on `Q₃* = [[64,56,2]]₅`. -/
 public theorem adv_q3_1local_addressability_refuted :
     ¬ (∃ α : Fin 64 → Fin 5,
         StrictCSSPreserving q3_CX q3_D (localPowerPhase α 2) ∧
@@ -77,7 +77,7 @@ public theorem adv_q3_1local_addressability_refuted :
   exact hNe (t4c_1local_addressability_and_3copy_ccz_nogo.2 α hPres (1 : Fin 64))
 
 /-- Adversarial Refutation 5: Dropping orthogonality `χ ∈ C_X^⊥` from T4a breaks strict CSS preservation
-of `twoLocalEscape χ` on `Q₃* = [[64,56,3]]₅` (explicit witness `χ = χ_{-a₀}`, `r = χ₀`, `c = χ_{a₀}`). -/
+of `twoLocalEscape χ` on `Q₃* = [[64,56,2]]₅` (explicit witness `χ = χ_{-a₀}`, `r = χ₀`, `c = χ_{a₀}`). -/
 public theorem adv_2local_nonorth_chi_refuted :
     ¬ StrictCSSPreserving q3_CX q3_D (twoLocalEscape (charVec (gNeg (q3_A 0)))) := by
   intro hPres

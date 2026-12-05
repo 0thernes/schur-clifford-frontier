@@ -10,7 +10,7 @@
 |  Core -> Pillar1HGP, Pillar2Defect, Pillar3PrimePower,                  |
 |          Pillar4TwoLocal, Pillar5Galois                                 |
 |  NonVacuity (7 witnesses) | AdversarialTests (6 sharpness refutations)  |
-|  VerifyAxioms (33 targets) | VerifyAllDecls (742 SchurClifford.* decls) |
+|  VerifyAxioms (33 targets) | VerifyAllDecls (718 SchurClifford.* decls) |
 |  PalomarChallenge <-> PalomarSolution -> 6-Kernel Comparator (CI)       |
 +-------------------------------------------------------------------------+
                                    |
@@ -47,13 +47,13 @@
 ## 2. Module Dependency Graph (`lean/SchurClifford/`)
 
 - `Core.lean`: Zero-Mathlib commutative ring (`CRing`), field (`CField`), Schur product, strict CSS preservation (`StrictCSSPreserving`), discrete 3rd finite difference (`diff3`), `IsDegLe2` obstruction theorem (`not_degLe2_of_diff3_ne_zero`), and binary-tree / divide-and-conquer `checkPow2` / `countPow2` soundness lemmas.
-- `Pillar1HGP.lean`: Universal HGP saturation (`t1a`, `t1b`), concrete $\mathrm{HGP}[[13,1,3]]_5$ (`t1c`), and 3 sharp hypothesis-drop counterexamples (`t1d`).
-- `Pillar2Defect.lean`: Universal Schur-defect auto-CSS (`t2a`), cubic non-Clifford criterion (`t2b`), and $[[4,1,2]]_5$ vs. $\mathrm{RS}[[10,1,3]]_{11}$ separation (`t2c`).
-- `Pillar3PrimePower.lean`: Exact $\mathbb{F}_8$ and $\mathbb{F}_9$ finite fields, universal $\mathbb{F}_8$ Frobenius ceiling (`t3a`), Refutation \#1 $[[12,4,2]]_8$ (`t3b`), reverse $\mathbb{F}_8$ separation (`t3c`), and universal $\mathbb{F}_9$ disjunction ceiling with two-way witnesses (`t3d`).
-- `Pillar4TwoLocal.lean`: 4th finite difference (`diff4`), `IsDegLe3` & `not_degLe3_of_diff4_ne_zero`, universal 2-local level-3 (`t4a`) and level-4 (`t4b`) escape, exhaustive 56/56 addressable mode escape on $Q_3^* = [[64,56,3]]_5$, 3-copy CCZ & 1-local addressability no-go (`t4c`), and 29-term dual tensor rigidity certificate on $\mathrm{HGP}[[13,1,3]]_5$ (`t4d`).
-- `Pillar5Galois.lean`: Exact 21-orbit $\mathrm{AGL}(4,2)$ collapse of all 32,768 cocycles (`t5a`), universal quartic full-rank-14 (`t5b`), universal arbitrary-$n$ rank-2 stabilizer hyperplane (`t5c`), and $E_6 \le \mathrm{Sp}(6,\mathbb{F}_2)$ irreducibility via $z^6+z^3+1$ (`t5d`).
+- `Pillar1HGP.lean`: Conditional HGP Schur saturation (`t1a` first-block under $H_1$ no-zero-column + $\ker H_2$ full support; `t1b` both-block adding $H_2$ full row rank), concrete $\mathrm{HGP}[[13,1,3]]_5$ (`t1c`), and 3 sharp hypothesis-drop counterexamples including duplicate rows (`t1d`).
+- `Pillar2Defect.lean`: Universal Schur-defect auto-CSS (`t2a`), cubic additive-degree-$>2$ criterion (`t2b`), and $[[4,1,2]]_5$ vs. $\mathrm{RS}[[10,1,3]]_{11}$ separation (`t2c`).
+- `Pillar3PrimePower.lean`: Exact $\mathbb{F}_8$ and $\mathbb{F}_9$ finite fields, universal $\mathbb{F}_8$ Frobenius ceiling requiring full $C_X$ coordinate support (`t3a`), Refutation \#1 $[[12,4,2]]_8$ (`t3b`), reverse $\mathbb{F}_8$ separation (`t3c`), and universal $\mathbb{F}_9$ disjunction ceiling requiring full $C_X$ support with two-way witnesses (`t3d`).
+- `Pillar4TwoLocal.lean`: 4th finite difference (`diff4`), `IsDegLe3` & `not_degLe3_of_diff4_ne_zero`, conditional general 2-local cubic (`t4a`) and quartic (`t4b`) CSS preservation and witness-gated additive-degree escape, concrete verified 56/56 linear-factor mode selection on $Q_3^* = [[64,56,2]]_5$ (`t4a-Q3*`), coordinatewise trilinear & $Q_3^*$ weighted-square uniformity no-go (`t4c`), and 29-term dual tensor rigidity certificate on $\mathrm{HGP}[[13,1,3]]_5$ (`t4d`).
+- `Pillar5Galois.lean`: Finite 21-representative reduction & table verification of all 32,768 encoded $(p,q)$ pairs (`t5a`), explicit derivative-rank-14 checks on 7 quartic representative inputs (`t5b`), universal arbitrary-$n$ binary hyperplane lemma (`t5c`), and $E_6 \le \mathrm{Sp}(6,\mathbb{F}_2)$ irreducibility via $z^6+z^3+1$ (`t5d`).
 - `NonVacuity.lean` (7 witnesses) & `AdversarialTests.lean` (6 sharpness refutations): Explicit witness habitation and hypothesis-drop refutations.
-- `VerifyAxioms.lean` (33 targets) & `VerifyAllDecls.lean` (742 `SchurClifford.*` declarations): Complete axiom audits.
+- `VerifyAxioms.lean` (33 targets) & `VerifyAllDecls.lean` (718 `SchurClifford.*` declarations): Complete axiom audits.
 - `PalomarChallenge.lean` & `PalomarSolution.lean`: Frozen public interface for six-kernel `lake comparator --config comparator.json --paranoid`.
 
 ## 3. Data & Artifact Flow

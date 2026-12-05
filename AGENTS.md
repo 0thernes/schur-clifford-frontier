@@ -9,7 +9,7 @@ This file is the single canonical entry point for all AI coding agents (`CLAUDE.
 - **Affiliation Rule:** Always use `Independent Researcher, Spokane, WA, USA`. Never write an LLC or institutional affiliation.
 - **Dual License:** `Apache-2.0` (`LICENSE`) for code/Lean/native/CI; `CC-BY-4.0` (`LICENSE-DOCS`) for manuscript/docs/figures/site (`REUSE.toml`).
 - **Epistemic Integrity:** Never blur verification tiers:
-  1. **Kernel-checked Lean 4 theorems** (`lean/SchurClifford/*.lean`, zero Mathlib, `lake build --wfail`, zero `sorry`/`admit`/`native_decide`, standard axioms only across 33 named targets and 742 exhaustive `VerifyAllDecls.lean` declarations).
+  1. **Kernel-checked Lean 4 theorems** (`lean/SchurClifford/*.lean`, zero Mathlib, `lake build --wfail`, zero `sorry`/`admit`/`native_decide`, standard axioms only across 33 named targets and 718 exhaustive `VerifyAllDecls.lean` declarations).
   2. **Six-way exact algebraic certificates** (Python, Naive Oracle, C11+x86-64 NASM, C++20, safe Rust `#![forbid(unsafe_code)]`, Zig 0.17) sharing SHA-256 `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439`.
   3. **Numerical approximations** (`tsotchke_quantum_bridge.c` QGTL/QRNG, `scripts/run_moonlab_e6.mjs` Moonlab WASM, `eshkol/clifford_ceiling_ad.esk` native `eshkol-run -r` / R7RS AD) — explicitly tagged `"epistemic_tier": "numerical_approximation"`.
   4. **Open problems** — Wang & Zhang Conjecture 2 (`C_k(4) <= GSC(4)`) remains OPEN; `0 / 2,000` Mega-Atlas grand open problems are claimed retired.

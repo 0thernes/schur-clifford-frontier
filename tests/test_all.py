@@ -37,11 +37,13 @@ from schur_clifford.engine import (  # noqa: E402
     GF5,
     GF8,
     GF9,
+    dot_gf5,
     fpow,
     frob_rows,
     gf8_mul_raw,
     matrix_rank,
     nullspace,
+    q3_char,
     schur_rank,
     verify_all_pillars,
 )
@@ -156,6 +158,72 @@ def test_pillar1_to_5_exact_claims() -> None:
     assert res["pillar5_galois"]["e6_m_order"] == 9
     assert res["pillar5_galois"]["e6_total_lagrangians"] == 135
     assert res["pillar5_galois"]["e6_invariant_lagrangians"] == 0
+
+
+def test_q3_star_exact_distance_is_2_erratum_verification() -> None:
+    """Independently verify that Q3* over G = Z_4^3 with A = {1,4,16,21} has exact
+    CSS distance d_X = d_Z = 2 ([[64, 56, 2]]_5): no weight-1 logical exists, while
+    e_0 + e_{(2,2,2)} (index 42) lies in D \\ C_X."""
+    a_set = [1, 4, 16, 21]
+    chars = [q3_char(g) for g in range(64)]
+    cx_gens = [chars[a] for a in a_set]
+    assert matrix_rank(cx_gens, GF5) == 4
+    # No weight-1 vector in D = C_Z^perp (every check character is nowhere zero)
+    for g in range(64):
+        assert any(chars[a][g] != 0 for a in a_set)
+    # Weight-2 logical operator e_0 + e_{(2,2,2)} (index 2 + 4*2 + 16*2 = 42)
+    g222 = 2 + 4 * 2 + 16 * 2
+    assert g222 == 42
+    w2 = [1 if i in (0, g222) else 0 for i in range(64)]
+    assert all(chars[a][0] == 1 and chars[a][g222] == 4 for a in a_set)
+    assert all(dot_gf5(chars[a], w2) == 0 for a in a_set)  # w2 in D
+    assert all(sum(c) % 5 == 0 for c in cx_gens)
+    assert sum(w2) % 5 == 2  # hence w2 not in C_X
+    assert matrix_rank(cx_gens + [w2], GF5) == 5
+
+    # Verify linear-factor selection vs non-isolated cubic phase on gamma = 0
+    chi0, chi2 = chars[0], chars[2]
+    x_sum = [(chi0[i] + chi2[i]) % 5 for i in range(64)]
+    assert dot_gf5(chi0, chi0) == 4
+    assert dot_gf5(chi0, x_sum) == 4
+    f_chi0 = (dot_gf5(chi0, chi0) * dot_gf5(chi0, chi0)) % 5
+    f_sum = (dot_gf5(x_sum, x_sum) * dot_gf5(chi0, x_sum)) % 5
+    assert f_chi0 == 1 and f_sum == 2 and f_chi0 != f_sum
+
+
+def test_gf8_trace_phase_character_distinction() -> None:
+    """Verify over F_8 = F_2[a]/(a^3+a+1) that Tr(a * x^7) == 0 identically (since Tr(a)=0),
+    whereas T3b's F(x) = sum x_i^7 satisfies Tr(diff3 F(d1, a*d1, d2)) == 1 != 0."""
+    def tr8(x: int) -> int:
+        return int(x ^ GF8.frob_tbl[x] ^ GF8.frob_tbl[GF8.frob_tbl[x]])
+
+    assert tr8(2) == 0
+    assert all(tr8(GF8.mul_tbl[2][fpow(GF8, x, 7)]) == 0 for x in range(8))
+    assert tr8(1) == 1
+    d1 = F8_12_D[1]
+    ad1 = [GF8.mul_tbl[2][v] for v in d1]
+    d2 = F8_12_D[2]
+
+    def f7(vec: list[int]) -> int:
+        acc = 0
+        for v in vec:
+            acc ^= fpow(GF8, v, 7)
+        return acc
+
+    def vadd(u: list[int], v: list[int]) -> list[int]:
+        return [a ^ b for a, b in zip(u, v, strict=False)]
+
+    diff3 = (
+        f7(vadd(vadd(d1, ad1), d2))
+        ^ f7(vadd(d1, ad1))
+        ^ f7(vadd(d1, d2))
+        ^ f7(vadd(ad1, d2))
+        ^ f7(d1)
+        ^ f7(ad1)
+        ^ f7(d2)
+    )
+    assert diff3 == 1
+    assert tr8(diff3) == 1
 
 
 # ---------------------------------------------------------------------------

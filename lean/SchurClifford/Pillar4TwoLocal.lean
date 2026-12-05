@@ -6,27 +6,25 @@ public import SchurClifford.Core
 public import SchurClifford.Pillar1HGP
 
 /-!
-# Pillar IV: Universal 2-Local Clifford-Ceiling Escape, Individual Addressability, 1-Local / 3-Copy No-Go, and Sharp HGP 2-Local Contrast
+# Pillar IV: Conditional 2-Local Escape, Linear-Factor Mode Selection on Q₃* = [[64,56,2]]₅, Restricted Trilinear/Weighted-Square No-Go, and HGP13 Rigidity
 
-Resolves Open Problems 3(a) and 4 of Guzmán-Vega, Jiménez-Cervantes, & Sarmiento-Rosales (`arXiv:2611.31953v1`, 2026):
+Addresses Open Problems 3(a) and 4 of Guzmán-Vega, Jiménez-Cervantes, & Sarmiento-Rosales (`arXiv:2611.31953v1`, 2026):
 
-1. **REFUTATION #2 — Universal 2-Local Level-3 Escape & Individual Qudit Addressability (`t4a_universal_2local_level3_escape_and_addressability`, `t4a_q3_star_all_56_modes_escape`)**:
-   Whenever a CSS code `C_X ⊆ D` supports the uniform 1-local quadratic phase `Q_unif(x) = ∑_i x_i²`
-   (true for EVERY symmetric self-orthogonal spectral CSS code `Q(A)`), multiplying `Q_unif` by
-   ANY logical linear mode `L_γ(x) = ⟨χ, x⟩` (`χ ∈ C_X^⊥`) produces a strictly **2-local** cubic
-   phase `F_γ(x) = Q_unif(x) · L_γ(x) = ∑_{i,j} χ_j x_i² x_j` that is strictly CSS-preserving AND
-   genuinely non-Clifford (`¬ IsDegLe2`), individually addressing every single logical qudit —
-   certified exhaustively for **ALL 56 / 56** logical qudits of the flagship `Q₃* = [[64, 56, 3]]₅`.
-2. **Universal 2-Local Level-4 Escape (`t4b_universal_2local_level4_escape`)**:
-   The strictly **2-local** quartic phase `F^{(4)}(x) = Q_unif(x)² = ∑_{i,j} x_i² x_j²` is strictly
-   CSS-preserving AND strictly **Clifford level 4** (`diff4 F^{(4)} u u u u = 24 (u·u)² ≠ 0`,
-   hence `¬ IsDegLe3`), instantiated on `Q₃* = [[64, 56, 3]]₅`!
-3. **1-Local Partial Addressability No-Go & 3-Copy Transversal CCZ No-Go (`t4c_1local_addressability_and_3copy_ccz_nogo`)**:
-   - Proves universally over ANY field `F` that classical Schur saturation `D * D = F^n` kills
-     identical 3-copy transversal CCZ `F(x, y, z) = ∑_i α_i x_i y_i z_i` identically (`α = 0`).
-   - Proves via exact discrete Fourier inversion on `(ℤ₄)³` and `Stab(A₃*) = {0}` that EVERY
-     strictly CSS-preserving 1-local quadratic phase `∑_g α_g x_g²` on `Q₃* = [[64, 56, 3]]₅` is
-     a scalar multiple of `Q_unif` (`∀ g, α_g = α_0`) — zero 1-local partial addressability.
+1. **Conditional 2-Local Cubic Escape & Concrete `Q₃*` Linear-Factor Mode Selection (`t4a_universal_2local_level3_escape_and_addressability`, `t4a_q3_star_all_56_modes_escape`)**:
+   Conditionally, whenever `Q_unif(x) = ∑_i x_i²` is strictly CSS-preserving and `χ ∈ C_X^⊥`, the
+   2-local cubic phase `F_χ(x) = Q_unif(x) · ⟨χ, x⟩` is strictly CSS-preserving and (given an
+   explicit nonvanishing third-difference witness) satisfies `¬ IsDegLe2`. Concretely, on the
+   verified code `Q₃* = [[64, 56, 2]]₅` (exact distance `d = 2` via weight-2 logical `e₀ + e_{(2,2,2)}`),
+   all **56 / 56** logical modes `γ` satisfy strict CSS preservation, `¬ IsDegLe2`, and exact mode
+   selection in the **linear factor** `⟨χ_{-γ}, x⟩` (not isolated single-mode action).
+2. **Conditional 2-Local Quartic Escape (`t4b_universal_2local_level4_escape`)**:
+   Whenever `Q_unif` is strictly CSS-preserving, `F^{(4)}(x) = Q_unif(x)²` is strictly CSS-preserving
+   and (given `u ∈ D` with `24 (u·u)² ≠ 0`) satisfies `¬ IsDegLe3`, verified concretely on `Q₃* = [[64, 56, 2]]₅`.
+3. **Coordinatewise Trilinear & Weighted-Square Uniformity No-Go (`t4c_1local_addressability_and_3copy_ccz_nogo`)**:
+   - Over ANY field `F`, under full `C_X` coordinate support and Schur-square saturation `D * D = F^n`,
+     any coordinatewise trilinear form `∑_i α_i x_i y_i z_i` annihilating `C_X × D × D` has `α = 0`.
+   - Every strictly CSS-preserving weighted-square phase `∑_g α_g x_g²` on `Q₃* = [[64, 56, 2]]₅` is
+     uniform (`∀ g, α_g = α_0`), forcing a scalar multiple of `Q_unif`.
 4. **Sharp 2-Local HGP Contrast (`t4d_hgp13_2local_cubic_rigidity`)**:
    Proves via an exact 29-term dual tensor certificate that on `HGP(H_rep3, H_rep3) = [[13, 1, 3]]₅`,
    EVERY strictly CSS-preserving homogeneous 2-local cubic polynomial vanishes identically on `D`
@@ -294,12 +292,11 @@ public theorem diff3_twoLocalEscape {n : Nat} (χ u v w : Fin n → R) :
   rw [hLHS_core, hRHS_core]
 
 /-- **Theorem T4a (`universal_2local_level3_escape_and_addressability`)**:
-Over ANY commutative ring `R` and ANY CSS code `C_X ⊆ D` supporting `Q_unif(x) = x · x`,
-EVERY logical linear functional `L_χ(x) = ⟨χ, x⟩` (`χ ∈ C_X^⊥`) produces a strictly **2-local**
-cubic phase `F_χ(x) = Q_unif(x) · L_χ(x)` that is:
+Conditional general theorem: over ANY commutative ring `R`, assuming `Q_unif(x) = x · x` is
+strictly CSS-preserving and `χ ∈ C_X^⊥`, the 2-local cubic phase `F_χ(x) = Q_unif(x) · ⟨χ, x⟩` is:
 1. strictly CSS-preserving on `(C_X, D)`;
-2. strictly non-Clifford (`¬ IsDegLe2` on `D`) whenever `∃ u v w ∈ D` with
-   `2 ((u·v) L_χ(w) + (u·w) L_χ(v) + (v·w) L_χ(u)) ≠ 0`. -/
+2. of additive degree `> 2` (`¬ IsDegLe2` on `D`) given a nonvanishing third-difference witness
+   `u, v, w ∈ D` with `2 ((u·v)⟨χ,w⟩ + (u·w)⟨χ,v⟩ + (v·w)⟨χ,u⟩) ≠ 0`. -/
 public theorem t4a_universal_2local_level3_escape_and_addressability {n : Nat}
     {CX D : Subspace R n}
     (hQ : StrictCSSPreserving CX D (unifQuad (R := R)))
@@ -408,9 +405,9 @@ public theorem diff4_twoLocalQuartic_diag {n : Nat} (u : Fin n → R) :
   exact hSubNat 220 196 (by decide)
 
 /-- **Theorem T4b (`universal_2local_level4_escape`)**:
-Over ANY commutative ring `R` and ANY CSS code `C_X ⊆ D` supporting `Q_unif`, the strictly
-**2-local** quartic phase `F^{(4)}(x) = Q_unif(x)²` is strictly CSS-preserving AND strictly
-**Clifford level 4** (`¬ IsDegLe3` on `D`) whenever `∃ u ∈ D, 24 · Q_unif(u)² ≠ 0`! -/
+Conditional general theorem: over ANY commutative ring `R`, assuming `Q_unif` is strictly
+CSS-preserving, `F^{(4)}(x) = Q_unif(x)²` is strictly CSS-preserving and (given a witness
+`u ∈ D` with `24 · Q_unif(u)² ≠ 0`) has additive degree `> 3` (`¬ IsDegLe3` on `D`). -/
 public theorem t4b_universal_2local_level4_escape {n : Nat}
     {CX D : Subspace R n}
     (hQ : StrictCSSPreserving CX D (unifQuad (R := R))) :
@@ -434,7 +431,7 @@ public theorem t4b_universal_2local_level4_escape {n : Nat}
 
 end UniversalTwoLocal
 
-/-! ### Part 2: Flagship `Q₃* = [[64, 56, 3]]₅` Instantiation (ALL 56/56 Modes + Level 4 + 1-Local No-Go) -/
+/-! ### Part 2: Concrete `Q₃* = [[64, 56, 2]]₅` Instantiation (ALL 56/56 Modes + Quartic + Weighted-Square Uniformity) -/
 
 /-- Addition in `G = (ℤ₄)³` encoded in `Fin 64` as `x₀ + 4 x₁ + 16 x₂`. -/
 @[expose] public def gAdd (x y : Fin 64) : Fin 64 :=
@@ -477,7 +474,7 @@ public theorem mod4_triple_lt (a b c : Nat) : a % 4 + 4 * (b % 4) + 16 * (c % 4)
 @[expose] public def isLogicalMode (γ : Fin 64) : Bool :=
   !(isInA γ) && !(isInNegA γ)
 
-/-- `C_X = C_Z = span { χ_a | a ∈ A₃* }` of `Q₃* = [[64, 56, 3]]₅`. -/
+/-- `C_X = C_Z = span { χ_a | a ∈ A₃* }` of `Q₃* = [[64, 56, 2]]₅` (distance `d = 2` via `e₀ + e_{(2,2,2)}`). -/
 @[expose] public def q3_CX : Subspace (Fin 5) 64 where
   mem x := ∃ c : Fin 4 → Fin 5, x = fun g => finSum (fun t : Fin 4 => rMul (c t) (charVec (q3_A t) g))
   zero_mem := ⟨fun _ => rZero, by funext g; symm; exact finSum_eq_zero _ (fun _ => rZero_mul _)⟩
@@ -490,7 +487,7 @@ public theorem mod4_triple_lt (a b c : Nat) : a % 4 + 4 * (b % 4) + 16 * (c % 4)
       funext g; change rMul _ _ = _; rw [hc]
       rw [← finSum_mul_left]; apply finSum_congr; intro t; exact (rMul_assoc _ _ _).symm⟩
 
-/-- `D = C_Z^⊥ = { r ∈ 𝔽₅^{64} | ∀ a ∈ A₃*, ⟨χ_a, r⟩ = 0 }` of `Q₃* = [[64, 56, 3]]₅`. -/
+/-- `D = C_Z^⊥ = { r ∈ 𝔽₅^{64} | ∀ a ∈ A₃*, ⟨χ_a, r⟩ = 0 }` of `Q₃* = [[64, 56, 2]]₅`. -/
 @[expose] public def q3_D : Subspace (Fin 5) 64 where
   mem r := ∀ t : Fin 4, dot (charVec (q3_A t)) r = rZero
   zero_mem := fun _ => finSum_eq_zero _ (fun _ => rMul_zero _)
@@ -665,16 +662,16 @@ public theorem q3_unifQuad_preserving : StrictCSSPreserving q3_CX q3_D (unifQuad
   change rAdd (dot r r) (rAdd rZero (rAdd rZero rZero)) = dot r r
   rw [rAdd_zero, rAdd_zero, rAdd_zero]
 
-/-- **Theorem T4a-Flagship (`q3_star_all_56_modes_escape`) — REFUTATION #2**:
-Certifies on the flagship symmetric spectral code `Q₃* = [[64, 56, 3]]₅` that:
+/-- **Theorem T4a-Flagship (`q3_star_all_56_modes_escape`)**:
+Concrete verified escape on the symmetric spectral code `Q₃* = [[64, 56, 2]]₅` (distance `d = 2`):
 1. There are **EXACTLY 56** logical modes `γ ∈ L = (ℤ₄)³ \ (A₃* ∪ (-A₃*))`;
 2. For **EVERY SINGLE ONE of the 56 / 56** logical modes `γ`, the strictly **2-local** cubic
    phase `F_γ(x) = Q_unif(x) · ⟨χ_{-γ}, x⟩` is:
    - strictly CSS-preserving on `(C_X, D)`;
-   - strictly non-Clifford (`¬ IsDegLe2` on `D`);
-   - individually selective (`⟨χ_{-γ}, χ_γ⟩ = 4 ≠ 0` and `⟨χ_{-γ}, χ_δ⟩ = 0` for all `δ ≠ γ`);
+   - of additive degree `> 2` (`¬ IsDegLe2` on `D`);
+   - mode-selective in its **linear factor** (`⟨χ_{-γ}, χ_γ⟩ = 4 ≠ 0` and `⟨χ_{-γ}, χ_δ⟩ = 0` for `δ ≠ γ`);
 3. The strictly **2-local** quartic phase `F^{(4)}(x) = Q_unif(x)²` is strictly CSS-preserving AND
-   strictly **Clifford level 4** (`¬ IsDegLe3` on `D`)! -/
+   of additive degree `> 3` (`¬ IsDegLe3` on `D`). -/
 public theorem t4a_q3_star_all_56_modes_escape :
     ((List.finRange 64).countP isLogicalMode = 56) ∧
     (∀ γ : Fin 64, isLogicalMode γ = true →
@@ -750,16 +747,15 @@ public theorem t4a_q3_star_all_56_modes_escape :
     have hg0 : gAdd (0 : Fin 64) (0 : Fin 64) = (0 : Fin 64) := by decide
     simp only [hg0, ↓reduceIte]; decide
 
-/-! ### Part 3: 3-Copy Transversal CCZ No-Go & 1-Local Partial Addressability No-Go -/
+/-! ### Part 3: Coordinatewise Trilinear No-Go & Weighted-Square Uniformity on Q₃* = [[64, 56, 2]]₅ -/
 
 /-- **Theorem T4c (`1local_addressability_and_3copy_ccz_nogo`)**:
-1. **Universal 3-Copy Identical Transversal CCZ No-Go**: Over ANY field `F`, ANY length `n`,
-   and ANY CSS code `C_X ⊆ D` with full `C_X`-support and classical Schur saturation `D * D = F^n`,
-   every identical 3-copy transversal CCZ phase `F(x, y, z) = ∑_i α_i x_i y_i z_i` preserving
-   `C_X` in the first register (`∀ c ∈ C_X, ∀ y z ∈ D, ∑_i α_i c_i y_i z_i = 0`) has `α = 0`.
-2. **1-Local Partial Addressability No-Go for `Q₃* = [[64, 56, 3]]₅`**:
-   EVERY strictly CSS-preserving 1-local quadratic phase `Q_α(x) = ∑_g α_g x_g²` on `Q₃*`
-   MUST be uniform (`∀ g : Fin 64, α g = α 0`) — zero 1-local partial addressability! -/
+1. **Coordinatewise Trilinear Form No-Go**: Over ANY field `F`, ANY length `n`,
+   under full `C_X`-support and classical Schur-square saturation `D * D = F^n`,
+   any weight `α` satisfying `∀ c ∈ C_X, ∀ y z ∈ D, ∑_i α_i c_i y_i z_i = 0` has `α = 0`.
+2. **Weighted-Square Uniformity on `Q₃* = [[64, 56, 2]]₅`**:
+   EVERY strictly CSS-preserving weighted-square phase `Q_α(x) = ∑_g α_g x_g²` on `Q₃*`
+   MUST have uniform weights (`∀ g : Fin 64, α g = α 0`). -/
 public theorem t4c_1local_addressability_and_3copy_ccz_nogo :
     (∀ {F : Type} [CField F] {n : Nat} {CX D : Subspace F n},
       (∀ j : Fin n, ∃ c, CX.mem c ∧ c j ≠ rZero) →
@@ -771,7 +767,7 @@ public theorem t4c_1local_addressability_and_3copy_ccz_nogo :
       StrictCSSPreserving q3_CX q3_D (localPowerPhase α 2) →
       ∀ g : Fin 64, α g = α (0 : Fin 64)) := by
   refine ⟨?_, ?_⟩
-  · -- (1) 3-copy CCZ no-go
+  · -- (1) coordinatewise trilinear form no-go
     intro F _ n CX D hSuppCX hSat α hCCZ j
     obtain ⟨c, hcMem, hcj⟩ := hSuppCX j
     let target : Fin n → F := fun i => rMul (α i) (c i)
@@ -793,7 +789,7 @@ public theorem t4c_1local_addressability_and_3copy_ccz_nogo :
     have hCancel := congrArg (fun z => rMul z (fInv (c j))) hEj
     rw [rMul_assoc, fMul_inv_cancel hcj, rMul_one, rZero_mul] at hCancel
     exact hCancel
-  · -- (2) 1-local partial addressability no-go on Q₃* = [[64, 56, 3]]₅ via exact Fourier inversion!
+  · -- (2) weighted-square uniformity on Q₃* = [[64, 56, 2]]₅ via exact Fourier inversion
     intro α hPres
     -- Step A: For every c ∈ C_X and r ∈ D, polarization of localPowerPhase α 2 gives `2 ∑ α_g c_g r_g = 0`,
     -- hence `∑ α_g c_g r_g = 0`!

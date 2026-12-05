@@ -107,7 +107,7 @@ public theorem nv_pillar3_gf9_hypotheses_inhabited :
     have hjv' : jv = 0 ∨ jv = 1 ∨ jv = 2 ∨ jv = 3 ∨ jv = 4 ∨ jv = 5 ∨ jv = 6 ∨ jv = 7 := by omega
     rcases hjv' with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +revert
 
-/-- Non-vacuity witness 5 (**T4a / T4b**): `Q₃* = [[64,56,3]]₅` directly inhabits EVERY universal
+/-- Non-vacuity witness 5 (**T4a / T4b**): `Q₃* = [[64,56,2]]₅` directly inhabits EVERY universal
 hypothesis of `t4a` and `t4b`: `StrictCSSPreserving q3_CX q3_D unifQuad`, orthogonality
 `∀ c ∈ q3_CX, ⟨χ₀, c⟩ = 0`, `charVec 0 ∈ q3_D`, and non-vanishing `24 * Q_unif(charVec 0)² ≠ 0`. -/
 public theorem nv_pillar4_2local_hypotheses_inhabited :
@@ -158,7 +158,7 @@ public theorem nv_pillar4_2local_hypotheses_inhabited :
     rw [hdot]
     decide
 
-/-- Non-vacuity witness 6 (**T4c**, 3-copy CCZ no-go): `[[12,4,2]]₈` over `CField GF8` directly inhabits
+/-- Non-vacuity witness 6 (**T4c**, coordinatewise trilinear no-go): `[[12,4,2]]₈` over `CField GF8` directly inhabits
 full `C_X`-support and classical Schur saturation `D * D = 𝔽₈¹²`. -/
 public theorem nv_pillar4_3copy_nogo_hypotheses_inhabited :
     (∀ j : Fin 12, ∃ c : Fin 12 → GF8, f8_12_CX.mem c ∧ c j ≠ rZero) ∧
@@ -167,8 +167,8 @@ public theorem nv_pillar4_3copy_nogo_hypotheses_inhabited :
   intro j
   exact ⟨fun _ => rOne, ⟨rOne, rfl⟩, by decide +revert⟩
 
-/-- Non-vacuity witness 7 (**T5c**): explicit distinct 3-bit strings `(true, false, false)` vs `(false, false, false)`
-inhabit `u1 i0 ≠ u2 i0` for `t5c_rank2_stabilizer_hyperplane`. -/
+/-- Non-vacuity witness 7 (**T5c**, binary hyperplane lemma): explicit distinct 3-bit strings
+`(true, false, false)` vs `(false, false, false)` inhabit `u1 i0 ≠ u2 i0`. -/
 public theorem nv_pillar5_rank2_hypotheses_inhabited :
     ∃ (u1 u2 : Fin 3 → Bool) (i0 : Fin 3), u1 i0 ≠ u2 i0 :=
   ⟨fun i => decide (i = 0), fun _ => false, 0, by decide⟩

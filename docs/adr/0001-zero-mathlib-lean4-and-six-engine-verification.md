@@ -6,7 +6,7 @@
 
 ## Context
 
-Formalizing five linked open-problem clusters across prime fields, prime-power finite fields ($\mathbb{F}_8, \mathbb{F}_9$), 2-local diagonal gates on $Q_3^* = [[64,56,3]]_5$, and the 32,768-element $\mathrm{AGL}(4,2)$ Galois cocycle space presents a classic verification dilemma:
+Formalizing five linked open-problem clusters across prime fields, prime-power finite fields ($\mathbb{F}_8, \mathbb{F}_9$), 2-local diagonal phases on $Q_3^* = [[64,56,2]]_5$, and the 32,768-element $\mathrm{AGL}(4,2)$ Galois cocycle space presents a classic verification dilemma:
 
 1. Importing Mathlib speeds up boilerplate ring/matrix tactics, but pulls millions of lines of transitive dependencies, slows clean-room CI, complicates multi-kernel verification (`nanoda`, `lean4lean`, `con-leche`, `con-ron`), and risks subtle definition mismatches against external checkers.
 2. Large finite checks (e.g., 2,048 Boolean quotient functions or 262,144 $\mathbb{F}_8$ transitions) tempt authors to use `native_decide`, which adds `Lean.ofReduceBool` to the trusted code base (relying on the C compiler instead of the Lean kernel).

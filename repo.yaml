@@ -1,6 +1,6 @@
 standard: "1.2.0"
 name: schur-clifford-frontier
-description: "Zero-Mathlib Lean 4.35.0 proofs and six-engine exact verification resolving four Clifford-ceiling open problems and reducing the 32,768 four-qubit Galois cocycles to 21 AGL(4,2)-orbits."
+description: "Zero-Mathlib Lean 4.35.0 proofs and six-engine exact verification addressing Clifford-ceiling open problems (partial progress on OP1a) and certifying a finite 21-representative AGL(4,2) cocycle reduction."
 owner: 0thernes
 year: 2026
 project_type: research
@@ -95,7 +95,7 @@ items:
   B19: { status: n/a, note: "All exact engines and Lean proofs are single-threaded deterministic (concurrent: false)" }
   B20: { status: done, evidence: "Float64 diagnostics quarantined under numerical_approximation with <= 5.33e-15 analytic agreement; core algebra is 100% exact integer arithmetic" }
   B21: { status: n/a, note: "No runtime service for fault injection (service: false)" }
-  B22: { status: done, evidence: "lean/ zero-Mathlib Lean 4.35.0 suite with lake build --wfail, 33 audited named targets, exhaustive 742-decl VerifyAllDecls.lean sweep, lake check --paranoid, and 6-kernel comparator with live sorry & custom-axiom tamper tests" }
+  B22: { status: done, evidence: "lean/ zero-Mathlib Lean 4.35.0 suite with lake build --wfail, 33 audited named targets, exhaustive 718-decl VerifyAllDecls.lean sweep, lake check --paranoid, and 6-kernel comparator with live sorry & custom-axiom tamper tests" }
   B23: { status: done, evidence: "spec/SchurCliffordStateMachine.tla and spec/SchurCliffordStateMachine.cfg TLA+ verification-pipeline specification (TLC not preinstalled on default runners; mathematical soundness rests on Lean 4.35.0)" }
   B24: { status: done, evidence: "Zero-Mathlib Lean 4.35.0 kernel proofs + safe Rust (#![forbid(unsafe_code)]) + Zig ReleaseSafe" }
   B25: { status: done, evidence: "native/c/cbmc_harness.c exhaustive GF(8)/GF(9)/E6 bounded model-checking harness compiled and executed in C11 & ASan/UBSan CI and CBMC-ready via -DCBMC" }

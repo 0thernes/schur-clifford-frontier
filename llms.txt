@@ -1,6 +1,6 @@
 # schur-clifford-frontier
 
-> Breaking and Mapping the Clifford Ceiling: Universal HGP Schur Saturation, Prime-Power Frobenius Obstructions, Two-Local Escape, and the Exact 21-Orbit AGL(4,2) Reduction — verified in zero-Mathlib Lean 4.35.0 and six bit-for-bit identical exact implementations (SHA-256 `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439`).
+> Breaking and Mapping the Clifford Ceiling: Conditional HGP Schur Saturation, Prime-Power Frobenius Obstructions, Two-Local Escape, and a Finite 21-Representative AGL(4,2) Cocycle Reduction — verified in zero-Mathlib Lean 4.35.0 and six bit-for-bit identical exact implementations (SHA-256 `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439`).
 
 ## Start Here
 - [README.md](README.md): Overview, quickstart, verbatim Lean `#print axioms` output, and verification summary
@@ -13,7 +13,7 @@
 - [lean/PalomarChallenge.lean](lean/PalomarChallenge.lean): Frozen public theorem statements (`module` isolated)
 - [lean/PalomarSolution.lean](lean/PalomarSolution.lean): Solution export audited by 6-kernel `lake comparator --paranoid`
 - [lean/VerifyAxioms.lean](lean/VerifyAxioms.lean): Verbatim `#print axioms` audit across all 33 named targets (20 headline + 7 non-vacuity + 6 adversarial)
-- [lean/VerifyAllDecls.lean](lean/VerifyAllDecls.lean): Exhaustive `Lean.collectAxioms` sweep across all 742 `SchurClifford.*` declarations
+- [lean/VerifyAllDecls.lean](lean/VerifyAllDecls.lean): Exhaustive `Lean.collectAxioms` sweep across all 718 `SchurClifford.*` declarations
 - [results/lean_axioms.txt](results/lean_axioms.txt): Captured verbatim kernel axiom audit
 
 ## Manuscript & Documentation

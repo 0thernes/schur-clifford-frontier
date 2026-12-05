@@ -2,7 +2,7 @@
 # AI-Contribution Statement and Venue Integrity Compliance (`docs/AI.md`)
 
 Repository: **`schur-clifford-frontier`** (`0TH-2026-026`, `v1.1.0`)  
-Title: *Breaking and Mapping the Clifford Ceiling: Universal HGP Schur Saturation, Prime-Power Frobenius Obstructions, Two-Local Escape, and the Exact 21-Orbit AGL(4,2) Reduction*
+Title: *Breaking and Mapping the Clifford Ceiling: Conditional HGP Schur Saturation, Prime-Power Frobenius Obstructions, Two-Local Escape, and a Finite 21-Representative AGL(4,2) Cocycle Reduction*
 
 Following the Defensible Independent AI-Assisted Research Playbook (v1.3) and current COPE, ICMJE, arXiv, Nature Portfolio, Zenodo, JOSS, and Palomar Registry disclosure norms:
 

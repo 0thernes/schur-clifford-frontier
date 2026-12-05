@@ -446,7 +446,7 @@ def verify_pillar3() -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Pillar IV: 2-Local Escape on Q3* = [[64, 56, 3]]_5 & HGP13 Rigidity
+# Pillar IV: 2-Local Escape on Q3* = [[64, 56, 2]]_5 & HGP13 Rigidity
 # ---------------------------------------------------------------------------
 
 
@@ -483,7 +483,7 @@ def verify_pillar4() -> dict[str, Any]:
     logical_modes = [g for g in range(64) if g not in a_set and g not in neg_a_set]
     chars = [q3_char(g) for g in range(64)]
 
-    # Verify all 56 logical modes escape 2-local level-3 ceiling & are individually addressable
+    # Verify all 56 logical modes escape additive degree 2 & are selected in the linear factor
     chi0 = chars[0]
     escaping = 0
     for gamma in logical_modes:

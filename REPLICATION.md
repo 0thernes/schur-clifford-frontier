@@ -33,7 +33,7 @@ lake env leanchecker --fresh PalomarSolution
 cd ..
 python scripts/check_readme_axioms.py
 ```
-Expected result: zero warnings, zero errors, zero `sorryAx`, zero `Lean.ofReduceBool`, all 33 named targets and all 742 `SchurClifford.*` declarations strictly within `[propext, Classical.choice, Quot.sound]`, and byte-for-byte match against `README.md`.
+Expected result: zero warnings, zero errors, zero `sorryAx`, zero `Lean.ofReduceBool`, all 33 named targets and all 718 `SchurClifford.*` declarations strictly within `[propext, Classical.choice, Quot.sound]`, and byte-for-byte match against `README.md`.
 
 ### 3. Verify 6-Engine Bit-for-Bit Canonical SHA-256 Digest
 ```bash
