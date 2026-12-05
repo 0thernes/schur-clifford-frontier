@@ -37,7 +37,7 @@ jobs:
       commit: ${{ github.sha }}
       pipeline_commit: 687b776a5ce2569d837ee27842d0d8921e29a0ff
       challenge_sha256: ${{ needs.hash-challenge.outputs.challenge_sha256 }}
-      request_id: "0123456789cd"
+      request_id: "0123456789abcdef0123456789abcdef"
       execution_profile: palomar-standard-v1
       project_path: lean
       challenge_path: lean/PalomarChallenge.lean
