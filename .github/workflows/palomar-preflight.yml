@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+# Official Palomar Registry mechanical preflight + Challenge renderability workflow
 name: Palomar Mechanical Preflight
 
 on:
@@ -9,12 +10,38 @@ permissions:
 
 jobs:
   palomar-preflight:
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@687b776a5ce2569d837ee27842d0d8921e29a0ff
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
-      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      pipeline_commit: 687b776a5ce2569d837ee27842d0d8921e29a0ff
       request_id: scfpreflight
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"lean","comparator_config_path":"lean/comparator.json","formalization_metadata_path":"formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  hash-challenge:
+    runs-on: ubuntu-latest
+    outputs:
+      challenge_sha256: ${{ steps.hash.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: hash
+        run: echo "sha=$(sha256sum lean/PalomarChallenge.lean | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+
+  palomar-render:
+    needs: hash-challenge
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/render-challenge.yml@687b776a5ce2569d837ee27842d0d8921e29a0ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 687b776a5ce2569d837ee27842d0d8921e29a0ff
+      challenge_sha256: ${{ needs.hash-challenge.outputs.challenge_sha256 }}
+      request_id: "0123456789cd"
+      execution_profile: palomar-standard-v1
+      project_path: lean
+      challenge_path: lean/PalomarChallenge.lean
+      solution_path: lean/PalomarSolution.lean
+      comparator_config_path: lean/comparator.json
+      lakefile_path: lean/lakefile.toml
+      lean_toolchain_path: lean/lean-toolchain

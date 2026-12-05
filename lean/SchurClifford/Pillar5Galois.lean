@@ -543,9 +543,54 @@ open BTree in
 @[expose] public def qSub31 : BTree := BTree.N (BTree.N (BTree.N (BTree.N (BTree.N (BTree.N (BTree.L 465) (BTree.L 606)) (BTree.N (BTree.L 324) (BTree.L 534))) (BTree.N (BTree.N (BTree.L 268) (BTree.L 534)) (BTree.N (BTree.L 468) (BTree.L 487)))) (BTree.N (BTree.N (BTree.N (BTree.L 412) (BTree.L 598)) (BTree.N (BTree.L 524) (BTree.L 391))) (BTree.N (BTree.N (BTree.L 524) (BTree.L 343)) (BTree.N (BTree.L 532) (BTree.L 479))))) (BTree.N (BTree.N (BTree.N (BTree.N (BTree.L 412) (BTree.L 598)) (BTree.N (BTree.L 460) (BTree.L 479))) (BTree.N (BTree.N (BTree.L 516) (BTree.L 407)) (BTree.N (BTree.L 460) (BTree.L 463)))) (BTree.N (BTree.N (BTree.N (BTree.L 539) (BTree.L 542)) (BTree.N (BTree.L 588) (BTree.L 478))) (BTree.N (BTree.N (BTree.L 604) (BTree.L 398)) (BTree.N (BTree.L 668) (BTree.L 478)))))) (BTree.N (BTree.N (BTree.N (BTree.N (BTree.N (BTree.L 402) (BTree.L 543)) (BTree.N (BTree.L 388) (BTree.L 471))) (BTree.N (BTree.N (BTree.L 348) (BTree.L 471)) (BTree.N (BTree.L 540) (BTree.L 598)))) (BTree.N (BTree.N (BTree.N (BTree.L 348) (BTree.L 535)) (BTree.N (BTree.L 596) (BTree.L 734))) (BTree.N (BTree.N (BTree.L 604) (BTree.L 654)) (BTree.N (BTree.L 539) (BTree.L 470))))) (BTree.N (BTree.N (BTree.N (BTree.N (BTree.L 420) (BTree.L 479)) (BTree.N (BTree.L 532) (BTree.L 670))) (BTree.N (BTree.N (BTree.L 604) (BTree.L 710)) (BTree.N (BTree.L 539) (BTree.L 478)))) (BTree.N (BTree.N (BTree.N (BTree.L 540) (BTree.L 606)) (BTree.N (BTree.L 587) (BTree.L 542))) (BTree.N (BTree.N (BTree.L 603) (BTree.L 550)) (BTree.N (BTree.L 667) (BTree.L 477))))))
 @[expose] public def qDataTree : BTree := BTree.N (BTree.N (BTree.N (BTree.N (BTree.N (qSub0) (qSub16)) (BTree.N (qSub8) (qSub24))) (BTree.N (BTree.N (qSub4) (qSub20)) (BTree.N (qSub12) (qSub28)))) (BTree.N (BTree.N (BTree.N (qSub2) (qSub18)) (BTree.N (qSub10) (qSub26))) (BTree.N (BTree.N (qSub6) (qSub22)) (BTree.N (qSub14) (qSub30))))) (BTree.N (BTree.N (BTree.N (BTree.N (qSub1) (qSub17)) (BTree.N (qSub9) (qSub25))) (BTree.N (BTree.N (qSub5) (qSub21)) (BTree.N (qSub13) (qSub29)))) (BTree.N (BTree.N (BTree.N (qSub3) (qSub19)) (BTree.N (qSub11) (qSub27))) (BTree.N (BTree.N (qSub7) (qSub23)) (BTree.N (qSub15) (qSub31)))))
 
-@[expose] public def qOrb (q : Nat) : Nat := qDataTree.get q % 8
+@[expose] public def qOrbChunk : Nat → Nat
+  | 0 => 1682925976781698038602490841775980424450304302205620228680
+  | 1 => 3586915277363817579334736813261523666344203111122303039195
+  | 2 => 3586915277363817579334736813261523623842902232020557121819
+  | 3 => 3586915277363817579334736813250382205980258395097088018715
+  | 4 => 3586915277363817579248336988385673571178273708622635747555
+  | 5 => 3586915277363814748185422937347519853330228373660724512995
+  | 6 => 3586723341265349904229448750068204878853929127352126818083
+  | 7 => 2800745058322859227007841656416833307924516352981814364380
+  | 8 => 3586915277272451426256356525652870007639018450303155583267
+  | 9 => 3586915230584347203204174977437106191434893169232603920675
+  | 10 => 3574654938892471268199250783025095778312722954387662686499
+  | 11 => 2802253615197656105212142825305402627318843759259500558620
+  | 12 => 3488835188603981535688634774112686456637720452660418464035
+  | 13 => 2802274567285129230166065884947208499202456063842880469220
+  | 14 => 2802277186296063327143949921638546911374282208151419898148
+  | 15 => 2802277186296063327144095305395988749529085439399227967780
+  | 16 => 6166570073486470012770911858352885007380558191108502023605
+  | 17 => 6166570073486470012770911858352885007380558191108502023605
+  | 18 => 6166570073486470012770911858352885007380558191108502023605
+  | 19 => 5490904577945937120066982784736102211438219920869846379950
+  | 20 => 6166570073486470012770911858352885007380558191108502023605
+  | 21 => 5490904577945934643416298030387918145193152010436904447350
+  | 22 => 5490739580247254382423376030869728662735538117335335304630
+  | 23 => 5490739580247251904563093728237708515403783726392007458230
+  | 24 => 6166570073486470012770911858352885007380558191108502023605
+  | 25 => 5490904537653463612501566788943314983542139293823946939830
+  | 26 => 5480179728810373028482845290646371128478879844657155502070
+  | 27 => 5480179687238773377820105268310155198176187217324061716470
+  | 28 => 5394380935725860992537850059864222903801929353456051285950
+  | 29 => 5394380883921249012831034261141842684332772553202897514430
+  | 30 => 5380372595337463964010027941824651094171575077802990075390
+  | 31 => 4595735199135437258476398811409990698213193634214077001655
+  | _ => 0
+@[expose] public def qOrb (q : Nat) : Nat := (qOrbChunk (q / 64) / (8 ^ (q % 64))) % 8
 @[expose] public def qParent (q : Nat) : Nat := (qDataTree.get q / 8) % 8
 @[expose] public def qDepth (q : Nat) : Nat := qDataTree.get q / 64
+
+@[expose] public def fiberOrb : Array (Array Nat) := #[
+  #[0, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
+  #[1, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
+  #[2, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11],
+  #[3, 12, 12, 12, 12, 12, 12, 12, 15, 15, 15, 15, 15, 15, 15, 15],
+  #[4, 13, 14, 14, 14, 14, 14, 14, 16, 16, 16, 16, 16, 16, 16, 16],
+  #[5, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],
+  #[6, 18, 18, 18, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19],
+  #[7, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20]
+]
 
 @[expose] public def fiberTbl : Array (Array (Nat × (Nat × Nat × Nat × Nat) × Nat)) := #[
   #[(0, (1, 2, 4, 8), 0), (8, (1, 2, 4, 8), 0), (8, (2, 1, 4, 8), 0), (8, (3, 2, 4, 8), 0), (8, (8, 2, 1, 4), 0), (8, (3, 8, 2, 4), 0), (8, (8, 3, 2, 4), 0), (8, (11, 8, 2, 4), 0), (8, (4, 8, 2, 1), 0), (8, (2, 4, 8, 3), 0), (8, (4, 3, 8, 2), 0), (8, (6, 4, 8, 3), 0), (8, (4, 8, 3, 2), 0), (8, (11, 4, 8, 2), 0), (8, (4, 11, 8, 2), 0), (8, (15, 4, 8, 2), 0)],
@@ -616,7 +661,7 @@ public inductive AglEquiv : Nat × Nat → Nat × Nat → Prop where
 
 private def qAllStepOk (t : Nat) : Bool :=
   let v := qDataTree.get t
-  let o := v % 8
+  let o := qOrb t
   let p := (v / 8) % 8
   let d := v / 64
   let g0 := actQGenFast ⟨0, by decide⟩ t
@@ -640,7 +685,7 @@ private theorem qAllValid : checkPow2 qAllStepOk 11 0 = true := by decide +kerne
 
 private theorem qStep_sound (q : Fin 2048) :
     let v := qDataTree.get q.val
-    let o := v % 8
+    let o := qOrb q.val
     let p := (v / 8) % 8
     let d := v / 64
     let g0 := actQGenFast ⟨0, by decide⟩ q.val
@@ -779,7 +824,7 @@ private theorem pqSizes_exact :
     ∀ oid : Fin 21,
       let (_, qr, sz) := pqReps21[oid.val]!
       let qi := qOrb qr
-      qSizes[qi]! * (List.finRange 16).countP (fun p => (fiberTbl[qi]![p.val]!).1 == oid.val) = sz := by decide +kernel
+      qSizes[qi]! * (List.finRange 16).countP (fun p => fiberOrb[qi]![p.val]! == oid.val) = sz := by decide +kernel
 
 private theorem pqSizes_sum_32768 :
     ((List.finRange 21).map (fun oid => (pqReps21[oid.val]!).2.2)).foldl (· + ·) 0 = 32768 := by decide
@@ -863,7 +908,7 @@ public theorem t5a_agl42_21_orbit_collapse :
     (∀ oid : Fin 21,
       let (_, qr, sz) := pqReps21[oid.val]!
       let qi := qOrb qr
-      qSizes[qi]! * (List.finRange 16).countP (fun p => (fiberTbl[qi]![p.val]!).1 == oid.val) = sz) ∧
+      qSizes[qi]! * (List.finRange 16).countP (fun p => fiberOrb[qi]![p.val]! == oid.val) = sz) ∧
     (((List.finRange 21).map (fun oid => (pqReps21[oid.val]!).2.2)).foldl (· + ·) 0 = 32768) := by
   refine ⟨qSizes_exact, ?_, all_21_invariants_distinct, pqSizes_exact, pqSizes_sum_32768⟩
   intro p q

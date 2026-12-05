@@ -1,7 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
 # Official Palomar / Mathlib-Initiative formalization.yaml v0.4 metadata
-# Honest AI/human provenance record (NOT a claim of Palomar registration or external peer review)
 version: "v0.4"
 release_version: "1.1.0"
 date: "2026-11-27"
@@ -10,18 +9,25 @@ project:
   name: "Breaking and Mapping the Clifford Ceiling: Universal HGP Schur Saturation, Prime-Power Frobenius Obstructions, Two-Local Escape, and the Exact 21-Orbit AGL(4,2) Reduction"
   description: >-
     Zero-Mathlib Lean 4.35.0 formalization (15 module-header files, zero warnings under
-    lake build --wfail) proving 20 headline theorems (T1a-T5d), 7 non-vacuity witnesses,
-    and 6 adversarial hypothesis-sharpness refutations (33 named audited targets plus an
-    exhaustive VerifyAllDecls.lean sweep across all 742 SchurClifford.* declarations
-    strictly within [propext, Classical.choice, Quot.sound], zero native_decide).
-    For the questions of Guzman-Vega, Jimenez-Cervantes, and Sarmiento-Rosales
-    (arXiv:2611.31953v1), the results give HGP saturation under support hypotheses,
-    a conditional defect criterion, F_8 and F_9 examples, and two-local gate constructions.
-    The [[12,4,2]]_8 example refutes an extension of the prime-field theorem to F_8.
-    The project also reduces all 32,768 four-qubit Galois cocycles of Wang & Zhang (arXiv:2610.06402v1)
-    to 21 AGL(4,2)-orbits with universal quartic full-rank-14, and independently
-    certifies E_6 <= Sp(6,F_2) irreducibility of de Silva & Lautsch (arXiv:2609.11903v1).
-    Wang & Zhang Conjecture 2 remains explicitly OPEN.
+    lake build --wfail) proving 20 Palomar Comparator headline theorems (T1a-T5d),
+    7 non-vacuity witnesses, and 6 adversarial hypothesis-sharpness refutations (33 named
+    audited targets plus an exhaustive VerifyAllDecls.lean sweep across all 718
+    SchurClifford.* declarations strictly within [propext, Classical.choice, Quot.sound],
+    zero native_decide). Addressing questions of Guzman-Vega, Jimenez-Cervantes, and
+    Sarmiento-Rosales (arXiv:2611.31953v1), the Lean theorems prove universal HGP Schur
+    saturation under support hypotheses (T1a-T1d; LP/BB ranks are verified in the paper
+    and exact engines), universal Schur-defect CSS preservation and cubic non-degree-2
+    criteria with [[4,1,2]]_5 vs RS[[10,1,3]]_11 separation (T2a-T2c), F_8 Frobenius
+    ceiling and two-way F_8 / F_9 saturation separations including the [[12,4,2]]_8
+    counterexample (T3a-T3d), and universal 2-local degree-3/degree-4 escape with 56-mode
+    addressability on Q_3* vs 2-local cubic rigidity on HGP13 (T4a-T4d; linking diagonal
+    additive polynomial degree <= 2/3 to physical Clifford hierarchy levels C_2/C_3 is
+    the standard paper/literature bridge). For Wang & Zhang (arXiv:2610.06402v1), T5a-T5c
+    reduce the 32,768 encoded (p, q) pairs under the 5 affine generators aglGen to 21
+    orbits with full derivative rank 14 on all 7 quartic orbits and prove the universal
+    rank-2 hyperplane lemma (Wang & Zhang Conjecture 2 remains explicitly OPEN). T5d
+    independently certifies E_6 <= Sp(6,F_2) irreducibility of de Silva & Lautsch
+    (arXiv:2609.11903v1) via irreducibility of z^6+z^3+1 over F_2.
   authors:
     - name: "Alexander Stephen Donahue"
       orcid: "0009-0006-8168-9648"
@@ -48,16 +54,29 @@ classification:
     - "03B35"
 
 sources:
-  - title: "Breaking and Mapping the Clifford Ceiling (original proofs and formalization)"
+  - title: "Breaking and Mapping the Clifford Ceiling: Universal HGP Schur Saturation, Prime-Power Frobenius Obstructions, Two-Local Escape, and the Exact 21-Orbit AGL(4,2) Reduction"
     authors:
       - name: "Alexander Stephen Donahue"
         orcid: "0009-0006-8168-9648"
         github: "0thernes"
-    id: "https://github.com/0thernes/schur-clifford-frontier/blob/bb2fdd0a4c779f118e688438ba32477e129dd78c/paper/main.tex"
-    type: "paper"
-    relationship: "formalizes"
+    id: "https://github.com/0thernes/schur-clifford-frontier"
+    type: "preprint"
+    relationship: "other"
     author_endorsement: "participated"
-    note: "Original proofs of Pillars I-IV (T1a-T4d) and Pillar V (T5a-T5c) formalized alongside AMS-LaTeX preprint paper/main.tex."
+    note: >-
+      Author's independent research preprint (paper/main.tex) accompanying the
+      formalization. Original results formalized here are Pillars I-IV (T1a-T4d) and
+      T5a-T5c; T5d independently proves the E_6 <= Sp(6, F_2) irreducibility theorem of
+      de Silva & Lautsch (arXiv:2609.11903).
+  - title: "The generalised semi-Clifford conjecture is false"
+    authors:
+      - "Nadish de Silva"
+      - "Oscar Lautsch"
+    id: "https://arxiv.org/abs/2609.11903"
+    type: "article"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Theorem T5d independently certifies E_6 <= Sp(6,F_2) irreducibility (no proper nonzero invariant subspace of F_2^6 via irreducibility of z^6+z^3+1) in zero-Mathlib Lean 4.35.0."
   - title: "Schur saturation and the Clifford ceiling in qudit CSS codes"
     authors:
       - "José Alberto Guzmán-Vega"
@@ -68,7 +87,7 @@ sources:
     location: "Section 6.1 (Open Problems OP1a, OP1b, OP2, OP3/4)"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Pillars I-IV give conditional criteria, finite-field examples and two-local constructions relevant to OP1(a), OP1(b), OP2 and OP3/4. The broader classifications remain open."
+    note: "Pillars I-IV establish conditional HGP saturation, defect promotion criteria, finite-field F_8/F_9 saturation separations, and two-local constructions addressing OP1(a), OP1(b), OP2, and OP3/4; broader classifications remain open."
   - title: "When is the Clifford hierarchy generalized semi-Clifford?"
     authors:
       - "Rongbiao Thomas Wang"
@@ -78,23 +97,26 @@ sources:
     location: "Conjecture 2 (four-qubit Galois cocycles)"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Pillar V reduces all 32,768 four-qubit cocycles to 21 AGL(4,2)-orbits and proves universal quartic full-rank-14; Conjecture 2 remains open."
-  - title: "The generalised semi-Clifford conjecture is false"
-    authors:
-      - "Nadish de Silva"
-      - "Oscar Lautsch"
-    id: "https://arxiv.org/abs/2609.11903"
-    type: "article"
-    relationship: "independently-proves"
-    author_endorsement: "not-contacted"
-    note: "Theorem T5d independently machine-certifies E_6 <= Sp(6,F_2) irreducibility (0/135 invariant Lagrangians via z^6+z^3+1) in zero-Mathlib Lean 4.35.0."
+    note: "Pillar V (T5a-T5b) classifies all 32,768 encoded four-qubit cocycles into 21 orbits under the 5 affine generators aglGen and verifies full derivative rank 14 on all 7 quartic orbits; Conjecture 2 remains open."
 
 status:
   scope: >-
-    All 20 headline theorems (T1a-T5d), 7 NonVacuity witnesses, and 6 AdversarialTests
-    refutations (33 named targets + 742 exhaustive SchurClifford.* declarations) are
-    proved unconditionally in zero-Mathlib Lean 4.35.0. Wang & Zhang Conjecture 2
-    (C_k(4) <= GSC(4) for k >= 5) remains explicitly OPEN.
+    Zero-Mathlib Lean 4.35.0 proofs of all 20 Palomar Comparator headline theorems
+    (T1a-T5d), 7 NonVacuity witnesses, and 6 AdversarialTests refutations (33 named
+    targets plus exhaustive 718-declaration VerifyAllDecls.lean sweep strictly within
+    [propext, Classical.choice, Quot.sound]). Explicit formalization boundaries
+    documented in docs/statement-fidelity.md and LIMITATIONS.md: (1) LP/BB saturation
+    ranks (12/12, 15/15, 26/26) and exact intermediate numerical ranks in T2c/T3b-T3d
+    are established in the paper and 6 exact native engines rather than stated as
+    subspace-dimension numbers inside the compared Lean statements; (2) identifying
+    diagonal additive polynomial degree <= 2/3 (IsDegLe2 / IsDegLe3) with physical
+    Clifford hierarchy levels C_2/C_3 on CSS codespaces is the standard paper bridge;
+    (3) in T5a-T5b, AglEquiv is generated by the 5 explicit Aff4 matrices aglGen on
+    bitmask-encoded (p, q) pairs, while identifying <aglGen> = AGL(4,2) and matching
+    the bitmasks to Wang & Zhang's four-qubit cocycles are paper/engine bridges;
+    (4) in T5d, deducing 0 invariant Lagrangians from nonexistence of proper nonzero
+    invariant subspaces of F_2^6 and matching <e6A, e6B> to de Silva & Lautsch's E_6
+    is a short paper bridge. Wang & Zhang Conjecture 2 remains explicitly OPEN.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -205,10 +227,18 @@ status:
 
 fidelity:
   divergences: >-
-    None on Pillars I-V headline theorems; line-by-line paper-to-Lean mapping is
-    audited in docs/statement-fidelity.md. Auxiliary float64 companions (QGTL/QRNG,
-    Moonlab WASM, Eshkol AD) are explicitly quarantined as numerical_approximation
-    outside the Lean proof boundary.
+    Core algebraic theorems in Pillars I-V match paper/main.tex directly, with four
+    explicitly documented paper-to-Lean bridges audited in docs/statement-fidelity.md:
+    (1) LP/BB saturation ranks and exact intermediate numerical defect/Schur ranks in
+    T1-T3 are certified by the 6 exact native engines rather than stated as explicit
+    integer ranks inside the compared Lean targets; (2) linking additive polynomial
+    degree <= 2/3 (IsDegLe2 / IsDegLe3) to physical Clifford hierarchy levels C_2/C_3
+    is a standard paper bridge; (3) T5a-T5b operate on bitmask-encoded (p, q) pairs
+    under the 5 affine generators aglGen (with <aglGen> = AGL(4,2) and Wang-Zhang
+    cocycle encoding documented in paper/main.tex); and (4) T5d proves no proper nonzero
+    invariant subspace of F_2^6 under e6A, e6B (hence 0 invariant Lagrangians in the
+    paper). Auxiliary float64 companions (QGTL/QRNG, Moonlab WASM, Eshkol AD) are
+    explicitly quarantined as numerical_approximation outside the Lean proof boundary.
 
 automation:
   methods:
@@ -218,16 +248,18 @@ automation:
       models:
         - "Gemini (Antigravity)"
       framework: "Antigravity"
-      tool_setup: "Zero-Mathlib Lean 4.35.0 + 6-kernel Palomar Comparator + 6 exact native verifiers (C11+NASM, C++20, Rust, Zig, Python, Oracle)"
-      prompting_notes: "AI-assisted theorem discovery, zero-Mathlib Lean 4.35.0 formalization, six-language differential verification, 3-cycle forensic hardening, and manuscript drafting under human direction."
-  notes: "All proofs are machine-checked from scratch across all 6 independent Lean kernels without relying on AI trust."
+      tool_setup: "Zero-Mathlib Lean 4.35.0 + repository CI Comparator + 6 exact native verifiers (C11+NASM, C++20, Rust, Zig, Python, Oracle)"
+      prompting_notes: "AI-assisted theorem discovery, zero-Mathlib Lean 4.35.0 formalization, six-language differential verification, forensic hardening, and manuscript drafting under human direction."
+  notes: "All formal proofs are machine-checked from scratch in Lean 4.35.0 without relying on AI trust."
 
 review:
   status: "self-assessed"
   notes: >-
-    Independent research preprint; NOT externally peer-reviewed; NOT yet registered on
-    the Palomar Registry. Audited across 6 independent Lean kernels (lean,
-    leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron) via full-project
-    lake check --paranoid and lake comparator --paranoid plus dual live sorry and
-    custom-axiom tamper rejection gates, 6 exact native engines, 8/8 real code
-    mutants, 17/17 live Crossref/arXiv citations, and OpenSSL X.509 RFC 3161 / OTS.
+    Independent research preprint; not externally peer-reviewed. All 33 named targets
+    and all 718 SchurClifford.* declarations depend strictly on [propext,
+    Classical.choice, Quot.sound]. Repository CI (.github/workflows/ci.yml) runs
+    lake build --wfail, leanchecker --fresh, lake check --paranoid, lake comparator
+    --config comparator.json --paranoid with live sorry and custom-axiom tamper
+    rejection gates, 6 exact native engines, 8/8 code mutants, citation audits, and
+    OpenSSL X.509 RFC 3161 / OTS checks; those repository CI checks are separate from
+    any official Palomar Registry verification record.

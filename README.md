@@ -19,7 +19,7 @@ Zero-Mathlib Lean 4.35.0 formal proofs and six-language exact verification resol
 
 ## 5-Second Proof Verification (Verbatim Lean 4.35.0 `#print axioms`)
 
-All **20 headline theorems**, **7 non-vacuity witnesses**, and **6 adversarial sharpness refutations** (33 named targets total, backed by an exhaustive `VerifyAllDecls.lean` metaprogram sweep across all **742** `SchurClifford.*` declarations) compile with `lake build --wfail` in pure zero-Mathlib **Lean 4.35.0** with **zero warnings**, **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero `Lean.ofReduceBool`**, and **zero custom axioms**, independently verified by `leanchecker --fresh` and CI's 6-kernel Palomar Comparator (`lean`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`).
+All **20 headline theorems**, **7 non-vacuity witnesses**, and **6 adversarial sharpness refutations** (33 named targets total, backed by an exhaustive `VerifyAllDecls.lean` metaprogram sweep across all **718** `SchurClifford.*` declarations) compile with `lake build --wfail` in pure zero-Mathlib **Lean 4.35.0** with **zero warnings**, **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero `Lean.ofReduceBool`**, and **zero custom axioms**, verified in repository CI via `leanchecker --fresh` and `lake comparator --config comparator.json --paranoid` (see [`docs/statement-fidelity.md`](docs/statement-fidelity.md) for exact paper-to-Lean bridges).
 
 The block below is verified byte-for-byte against [`results/lean_axioms.txt`](results/lean_axioms.txt) by `python scripts/check_readme_axioms.py` in CI:
 
@@ -77,7 +77,7 @@ The block below is verified byte-for-byte against [`results/lean_axioms.txt`](re
 
 | Pillar | Frontier Target | Key Verified Results | Lean Module |
 | --- | --- | --- | --- |
-| **I** | OP1(a) qLDPC / HGP Saturation | Universal HGP Schur saturation $D * D = F^{n_1 n_2 + r_1 r_2}$ over **any field $F$** (`T1a`–`T1b`), concrete $\mathrm{HGP}[[13,1,3]]_5$ (`T1c`), 3 sharp hypothesis-drop counterexamples (`T1d`), plus LP/BB saturation (`12/12`, `15/15`, `26/26`). | `Pillar1HGP.lean` |
+| **I** | OP1(a) qLDPC / HGP Saturation | Universal HGP Schur saturation $D * D = F^{n_1 n_2 + r_1 r_2}$ over **any field $F$** (`T1a`–`T1b`), concrete $\mathrm{HGP}[[13,1,3]]_5$ (`T1c`), 3 sharp hypothesis-drop counterexamples (`T1d`), plus LP/BB saturation (`12/12`, `15/15`, `26/26` verified in the 6 exact engines outside Lean). | `Pillar1HGP.lean` |
 | **II** | OP1(b) Schur-Defect Promotion | Universal automatic strict CSS promotion of $A_d(C_X,D)$ over **any commutative ring $R$** (`T2a`), cubic non-Clifford criterion $6 F_\alpha^{(3)}(r) \ne 0$ (`T2b`), and separation between trivial $[[4,1,2]]_5$ ($\kappa_3=2, \dim Q_3=0$) and non-Clifford $\mathrm{RS}[[10,1,3]]_{11}$ ($\kappa_3=4, \dim Q_3=1$) (`T2c`). | `Pillar2Defect.lean` |
 | **III** | OP2 Prime-Power Fields ($\mathbb{F}_8, \mathbb{F}_9$) | **Refutation \#1 (`T3b`):** Explicit $[[12,4,2]]_8$ code with classical rank $12$ yet Frobenius rank $11$, admitting strictly CSS-preserving non-Clifford $F(x)=\sum x_i^7$ ($0 / 262{,}144$ CSS violations, $\Delta^3 \ne 0$). Universal $\mathbb{F}_8$ Frobenius ceiling (`T3a`), reverse $\mathbb{F}_8$ separation (`T3c`), and universal $\mathbb{F}_9$ disjunction ceiling with two-way witnesses $(6,5)$ & $(5,8)$ (`T3d`). | `Pillar3PrimePower.lean` |
 | **IV** | OP3/4 Two-Local Escape & Addressability | Universal 2-local level-3 ($Q_{\mathrm{unif}}\langle \chi,x\rangle$, `T4a`) and level-4 ($Q_{\mathrm{unif}}^2$, `T4b`) escape; **all 56/56** logical modes individually addressable on $Q_3^* = [[64,56,3]]_5$ (`T4a-Q3*`); universal 3-copy CCZ & 1-local addressability no-go (`T4c`); sharp contrast with complete 2-local cubic rigidity ($\dim Q_3^{(2)}=0$) on $\mathrm{HGP}[[13,1,3]]_5$ (`T4d`). | `Pillar4TwoLocal.lean` |
@@ -130,7 +130,7 @@ pip install -r requirements.lock.txt
 pip install --no-deps -e .
 pytest -v
 
-# 2. Zero-Mathlib Lean 4.35.0 proofs + 33-target & exhaustive 742-decl axiom audit + fresh leanchecker
+# 2. Zero-Mathlib Lean 4.35.0 proofs + 33-target & exhaustive 718-decl axiom audit + fresh leanchecker
 cd lean
 lake build --wfail
 lake build PalomarChallenge

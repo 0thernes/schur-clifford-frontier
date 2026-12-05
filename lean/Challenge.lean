@@ -206,7 +206,7 @@ def T5a_AGL42Collapse21 : Prop :=
   (∀ oid : Fin 21,
     let (_, qr, sz) := pqReps21[oid.val]!
     let qi := qOrb qr
-    qSizes[qi]! * (List.finRange 16).countP (fun p => (fiberTbl[qi]![p.val]!).1 == oid.val) = sz) ∧
+    qSizes[qi]! * (List.finRange 16).countP (fun p => fiberOrb[qi]![p.val]! == oid.val) = sz) ∧
   (((List.finRange 21).map (fun oid => (pqReps21[oid.val]!).2.2)).foldl (· + ·) 0 = 32768)
 
 /-- **T5b**: Universal quartic full-rank-14 theorem across all 7 quartic orbits (`16,384` cocycles). -/
