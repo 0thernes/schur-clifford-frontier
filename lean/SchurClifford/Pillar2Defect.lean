@@ -15,12 +15,13 @@ and **every** degree `d ≥ 1`:
    EVERY vector `α ∈ A_d(C_X, C_Z) = (C_X * D^{*(d-1)})^⊥` unconditionally produces a
    **strictly CSS-preserving** degree-`d` local-diagonal gate `F_α(x) = ∑_i α_i x_i^d`
    (no extra algebraic structure is needed for CSS preservation!).
-2. **Exact Logical Non-Clifford Promotion Criterion (`t2b_cubic_defect_logical_nonclifford`)**:
-   Whenever `6` is cancellative (every prime field `𝔽_p`, `p ≥ 5`), a cubic defect vector
-   `α ∈ A_3` acts as a **genuinely non-Clifford** logical gate on `D / C_X` (certified by
-   `diff3 F_α r r r = 6 F_α(r) ≠ 0`, hence `¬ IsDegLe2`) **if and only if** `∃ r ∈ D, F_α(r) ≠ 0`
-   (i.e. `α ∉ (D^{*3})^⊥`).
-3. **Sharp Separation Witnesses (`t2c_defect_trivial_vs_nontrivial_separation`)**:
+2. **Exact Cubic Additive-Degree Criterion (`t2b_cubic_defect_logical_nonclifford`)**:
+   Whenever `6` is cancellative (every field with `char F ∉ {2, 3}`, in particular prime fields `𝔽_p`, `p ≥ 5`),
+   a cubic defect vector `α ∈ A_3` satisfies `diff3 F_α r r r = 6 F_α(r) ≠ 0` (hence `¬ IsDegLe2` on `D`)
+   **if and only if** `∃ r ∈ D, F_α(r) ≠ 0`, i.e., `α ∉ (span { r^{⊙3} : r ∈ D })^⊥` (which equals
+   `(D^{*3})^⊥` when `char F ∉ {2, 3}` by polarization, whereas in characteristic 3 the coordinatewise-cube
+   span can be strictly smaller than `D^{*3}`).
+3. **Two Concrete Separation Examples (`t2c_defect_trivial_vs_nontrivial_separation`)**:
    Exhibits both (i) a `[[4, 1, 2]]₅` block-subalgebra CSS code with `κ₃ = 2 > 0` where EVERY
    defect vector acts identically as zero on `D` (`dim Q₃ = 0`), and (ii) the `[[10, 1, 3]]₁₁`
    Reed–Solomon CSS code with `κ₃ = 4 > 0` and explicit `α_i = x_i^4 ∈ A_3` promoting directly
@@ -270,9 +271,9 @@ public theorem diff3_localCubic_diag {n : Nat} (α r : Fin n → R) :
 
 /-- **Theorem T2b (`cubic_defect_logical_nonclifford`)**:
 Answers the second half of Open Problem 1(b) of `arXiv:2611.31953v1`:
-if `α ∈ A_3(C_X, D)` and `∃ r ∈ D` with `6 * F_α(r) ≠ 0` (which for any prime field `𝔽_p`, `p ≥ 5`,
-is equivalent to `α ∉ (D^{*3})^⊥`), then `F_α` is strictly CSS-preserving AND cannot equal ANY
-degree-≤2 (logical Clifford/Pauli) polynomial on `D`! -/
+if `α ∈ A_3(C_X, D)` and `∃ r ∈ D` with `6 * F_α(r) ≠ 0` (which over any field with
+`char F ∉ {2, 3}` is equivalent to `α ∉ (span { r^{⊙3} : r ∈ D })^⊥ = (D^{*3})^⊥`),
+then `F_α` is strictly CSS-preserving AND cannot equal ANY additive-degree-≤2 polynomial on `D`! -/
 public theorem t2b_cubic_defect_logical_nonclifford {n : Nat}
     {CX D : Subspace R n} (hCSS : ∀ {x}, CX.mem x → D.mem x)
     {α : Fin n → R} (hα : InSchurDefect CX D 3 α)

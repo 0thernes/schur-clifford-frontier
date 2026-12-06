@@ -79,7 +79,7 @@ def T2b_CubicDefectNonClifford : Prop :=
         (fun a b => ⟨vAdd a.val b.val, D.add_mem a.property b.property⟩)
         (fun a => localPowerPhase α 3 a.val)
 
-/-- **T2c**: Sharp separation between logically trivial (`[[4,1,2]]₅`) and nontrivial (`RS [[10,1,3]]₁₁`) defects. -/
+/-- **T2c**: Concrete separation examples: logically trivial defect on `[[4,1,2]]₅` vs. additive-degree->2 defect on `RS [[10,1,3]]₁₁`. -/
 def T2c_DefectSeparation : Prop :=
   (InSchurDefect block4_CX block4_D 3 (fun i => match i with | 0 => 1 | 1 => 4 | 2 => 0 | 3 => 0) ∧
    InSchurDefect block4_CX block4_D 3 (fun i => match i with | 0 => 0 | 1 => 0 | 2 => 1 | 3 => 4) ∧
@@ -176,7 +176,7 @@ def T4a_Q3Star56ModesEscape : Prop :=
        (fun a b => ⟨vAdd a.val b.val, q3_D.add_mem a.property b.property⟩)
        (fun a => twoLocalQuartic a.val))
 
-/-- **T4c**: Coordinatewise trilinear no-go (under full `C_X` support + Schur-square saturation) and weighted-square uniformity on `Q₃* = [[64,56,2]]₅`. -/
+/-- **T4c**: Coordinatewise trilinear forms vanishing on `C_X × D × D` (under full `C_X` support + Schur-square saturation) have zero weights, and strictly preserving weighted-square phases on `Q₃* = [[64,56,2]]₅` are uniform. -/
 def T4c_1LocalAnd3CopyNoGo : Prop :=
   (∀ {F : Type} [CField F] {n : Nat} {CX D : Subspace F n},
     (∀ j : Fin n, ∃ c, CX.mem c ∧ c j ≠ rZero) →
@@ -194,14 +194,14 @@ def T4d_HGP13Rigidity : Prop :=
     StrictCSSPreserving hgp13_CX hgp13_D (twoLocalCubic a b) →
     ∀ r : Fin 13 → Fin 5, hgp13_D.mem r → twoLocalCubic a b r = rZero
 
-/-- **T5a**: Finite 21-representative reduction and table-size verification on all `32,768` encoded `(p, q)` pairs. -/
+/-- **T5a**: Bijectivity of all 5 affine generators `aglGen`, direct `AglEquiv` reduction of all `32,768` encoded `(p, q)` pairs to the 21 listed representatives `pqReps21`, distinct `agl42Inv` values, and table-size checks summing to `32,768`. -/
 def T5a_AGL42Collapse21 : Prop :=
+  (∀ gi : Fin 5, ∀ x : Fin 16, applyAff (aglGen gi) x.val < 16 ∧
+    ∀ y : Fin 16, applyAff (aglGen gi) x.val = applyAff (aglGen gi) y.val → x = y) ∧
   (∀ qi : Fin 8, countPow2 (fun q => qOrb q == qi.val) 11 0 = qSizes[qi.val]!) ∧
   (∀ (p : Fin 16) (q : Fin 2048),
-    ∃ (p' : Fin 16) (oid : Fin 21) (g : Aff4),
-      AglEquiv (p.val, q.val) (p'.val, qReps[qOrb q.val]!) ∧
-      actQ g (qReps[qOrb q.val]!) = (pqReps21[oid.val]!).2.1 ∧
-      actP g p'.val = (pqReps21[oid.val]!).1) ∧
+    ∃ oid : Fin 21,
+      AglEquiv (p.val, q.val) ((pqReps21[oid.val]!).1, (pqReps21[oid.val]!).2.1)) ∧
   (∀ i j : Fin 21, i ≠ j →
     agl42Inv (pqReps21[i.val]!).1 (pqReps21[i.val]!).2.1 ≠
     agl42Inv (pqReps21[j.val]!).1 (pqReps21[j.val]!).2.1) ∧
@@ -223,7 +223,7 @@ def T5b_QuarticFullRank14 : Prop :=
     (∀ c : Fin 14,
       combDerivMask p q (masks[c.val]!) = (2 ^ c.val) ^^^ (2 ^ 14)))
 
-/-- **T5c**: Universal arbitrary-`n` binary hyperplane lemma (dot-product kernel and involutive coordinate flip). -/
+/-- **T5c**: Formalized auxiliary arbitrary-`n` binary linear-algebra hyperplane lemma (kernel closure and involutive coordinate flip). -/
 def T5c_Rank2Hyperplane : Prop :=
   ∀ {n : Nat} (u1 u2 : Fin n → Bool) (i0 : Fin n), u1 i0 ≠ u2 i0 →
     let d := xorVec u1 u2

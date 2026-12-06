@@ -13,7 +13,7 @@
 - [lean/PalomarChallenge.lean](lean/PalomarChallenge.lean): Frozen public theorem statements (`module` isolated)
 - [lean/PalomarSolution.lean](lean/PalomarSolution.lean): Solution export audited by 6-kernel `lake comparator --paranoid`
 - [lean/VerifyAxioms.lean](lean/VerifyAxioms.lean): Verbatim `#print axioms` audit across all 33 named targets (20 headline + 7 non-vacuity + 6 adversarial)
-- [lean/VerifyAllDecls.lean](lean/VerifyAllDecls.lean): Exhaustive `Lean.collectAxioms` sweep across all 718 `SchurClifford.*` declarations
+- [lean/VerifyAllDecls.lean](lean/VerifyAllDecls.lean): Exhaustive `Lean.collectAxioms` sweep across all 717 `SchurClifford.*` declarations
 - [results/lean_axioms.txt](results/lean_axioms.txt): Captured verbatim kernel axiom audit
 
 ## Manuscript & Documentation

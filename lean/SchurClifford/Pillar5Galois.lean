@@ -10,22 +10,24 @@ public import SchurClifford.Core
 Linked frontier results on Wang & Zhang (`arXiv:2610.06402v1`, Oct 2026,
 *"When is the Clifford hierarchy generalized semi-Clifford?"*):
 
-1. **Finite 21-Representative Reduction (`t5a_agl42_21_orbit_collapse`)**:
-   On all `32,768 = 2⁴ · 2¹¹` encoded `(p, q)` pairs, certifies `qOrb` bucket counts
-   `(1, 35, 28, 120, 840, 16, 560, 448)`, explicit `aglGen` steps (`AglEquiv`) to
-   `(p', qReps[qOrb q])` plus an `Aff4` witness to one of 21 listed pairs `pqReps21`,
-   distinct `agl42Inv` values on those 21 pairs, and fiber-table size arithmetic summing
-   to `32,768` (without formalizing `Aff4` invertibility/generator membership, `agl42Inv`
-   invariance, or equivalence-class bijection inside the Lean statement; full `AGL(4,2)`
-   orbit classification is verified in the paper and six exact engines).
+1. **Finite 21-Representative `AglEquiv` Reduction (`t5a_agl42_21_orbit_collapse`)**:
+   Certifies that all five explicit affine generators `aglGen 0..4` are bijections on `Fin 16`
+   (invertible four-bit affine maps in `AGL(4,2)`), `qOrb` bucket counts
+   `(1, 35, 28, 120, 840, 16, 560, 448)`, direct `AglEquiv` reachability (via explicit finite
+   chains of `aglGen` steps) from ALL `32,768 = 2⁴ · 2¹¹` encoded `(p, q)` pairs to one of the
+   21 listed canonical representatives `pqReps21`, distinct `agl42Inv` values on those 21 pairs,
+   and fiber-table size arithmetic summing to `32,768` (without formalizing `agl42Inv` invariance
+   or equivalence-class bijection inside the Lean statement; full `AGL(4,2)` orbit classification
+   is verified in the paper and six exact engines).
 2. **Explicit Derivative-Rank-14 Checks on 7 Quartic Representative Inputs (`t5b_quartic_universal_full_rank_14`)**:
    Certifies that the 7 quartic table sizes sum to `16,384` and checks even-weight derivatives
    plus explicit 14-row right-inverse certificates on those 7 explicit representative inputs
    (without formalized orbit-wide rank-preservation transport).
-3. **Universal Binary Hyperplane Lemma (`t5c_rank2_stabilizer_hyperplane`)**:
-   For ANY `n : Nat` and ANY two binary vectors `u₁, u₂ : Fin n → Bool` differing at `i₀`,
-   `{ v | ⟨u₁ ⊕ u₂, v⟩ = 0 }` is a linear hyperplane whose two cosets are exchanged by the
-   involutive coordinate flip `v ↦ v ⊕ e_{i₀}`.
+3. **Formalized Auxiliary Binary Hyperplane Lemma (`t5c_rank2_stabilizer_hyperplane`)**:
+   Auxiliary binary linear-algebra lemma (recording the standard fact for ANY `n : Nat` and ANY
+   two binary vectors `u₁, u₂ : Fin n → Bool` differing at `i₀` that `{ v | ⟨u₁ ⊕ u₂, v⟩ = 0 }`
+   is closed under XOR and its two fibers are exchanged by the involutive coordinate flip
+   `v ↦ v ⊕ e_{i₀}`).
 4. **Independent `E₆` `Sp(6, 𝔽₂)` Irreducibility Certificate (`t5d_e6_sp6_f2_irreducibility`)**:
    Certifies `A_cols = [6, 3, 61, 36, 10, 63]` and `B_cols = [34, 22, 8, 4, 2, 1]`
    (order 12) preserve `ω`, `M = A B²` satisfies `M⁶ + M³ + I = 0` (`z⁶ + z³ + 1`
@@ -595,15 +597,15 @@ open BTree in
   #[7, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20]
 ]
 
-@[expose] public def fiberTbl : Array (Array (Nat × (Nat × Nat × Nat × Nat) × Nat)) := #[
-  #[(0, (1, 2, 4, 8), 0), (8, (1, 2, 4, 8), 0), (8, (2, 1, 4, 8), 0), (8, (3, 2, 4, 8), 0), (8, (8, 2, 1, 4), 0), (8, (3, 8, 2, 4), 0), (8, (8, 3, 2, 4), 0), (8, (11, 8, 2, 4), 0), (8, (4, 8, 2, 1), 0), (8, (2, 4, 8, 3), 0), (8, (4, 3, 8, 2), 0), (8, (6, 4, 8, 3), 0), (8, (4, 8, 3, 2), 0), (8, (11, 4, 8, 2), 0), (8, (4, 11, 8, 2), 0), (8, (15, 4, 8, 2), 0)],
-  #[(1, (1, 2, 4, 8), 0), (9, (1, 2, 4, 8), 0), (9, (2, 1, 4, 8), 0), (9, (3, 2, 4, 8), 0), (10, (1, 2, 4, 8), 0), (10, (1, 2, 5, 8), 0), (10, (2, 1, 5, 8), 0), (10, (3, 2, 5, 8), 0), (10, (1, 2, 8, 4), 0), (10, (1, 2, 8, 5), 0), (10, (2, 1, 8, 5), 0), (10, (3, 2, 8, 5), 0), (10, (1, 2, 12, 8), 0), (10, (2, 1, 14, 8), 0), (10, (1, 2, 14, 8), 0), (10, (3, 1, 14, 8), 0)],
-  #[(2, (1, 2, 4, 8), 0), (11, (1, 2, 4, 8), 0), (11, (4, 1, 8, 2), 0), (11, (3, 2, 12, 8), 0), (11, (4, 8, 1, 2), 0), (11, (3, 12, 2, 8), 0), (11, (4, 9, 8, 2), 0), (11, (3, 14, 12, 8), 0), (11, (8, 4, 2, 1), 0), (11, (8, 2, 4, 9), 0), (11, (12, 3, 8, 2), 0), (11, (10, 2, 13, 9), 0), (11, (12, 8, 3, 2), 0), (11, (12, 8, 3, 14), 0), (11, (12, 8, 11, 2), 0), (11, (13, 14, 10, 8), 0)],
-  #[(3, (1, 2, 4, 8), 0), (12, (1, 2, 4, 8), 0), (12, (2, 1, 4, 8), 0), (12, (3, 2, 4, 8), 1), (12, (2, 4, 1, 8), 0), (12, (2, 4, 3, 8), 4), (12, (2, 5, 4, 8), 2), (12, (7, 4, 2, 8), 0), (15, (1, 2, 4, 8), 0), (15, (1, 2, 4, 9), 0), (15, (2, 1, 4, 9), 0), (15, (3, 2, 4, 9), 1), (15, (2, 4, 1, 9), 0), (15, (1, 2, 4, 13), 0), (15, (2, 5, 4, 9), 2), (15, (7, 2, 4, 9), 0)],
-  #[(4, (1, 2, 4, 8), 0), (13, (1, 2, 4, 8), 0), (14, (1, 2, 4, 8), 0), (14, (1, 3, 4, 8), 2), (14, (1, 4, 2, 8), 0), (14, (1, 4, 3, 8), 4), (14, (1, 6, 4, 8), 2), (14, (1, 7, 4, 8), 0), (16, (1, 2, 4, 8), 0), (16, (1, 2, 4, 9), 0), (16, (1, 2, 6, 10), 0), (16, (1, 2, 4, 11), 4), (16, (1, 6, 2, 10), 0), (16, (1, 6, 4, 13), 0), (16, (1, 4, 6, 10), 2), (16, (1, 5, 6, 10), 0)],
-  #[(5, (1, 2, 4, 8), 0), (17, (1, 2, 4, 8), 0), (17, (2, 1, 4, 8), 0), (17, (3, 2, 4, 8), 1), (17, (8, 2, 1, 4), 0), (17, (3, 8, 2, 4), 1), (17, (8, 3, 2, 4), 2), (17, (11, 8, 2, 4), 0), (17, (4, 8, 2, 1), 0), (17, (2, 4, 8, 3), 8), (17, (4, 3, 8, 2), 2), (17, (7, 4, 8, 2), 0), (17, (4, 8, 3, 2), 4), (17, (11, 4, 8, 2), 0), (17, (4, 11, 8, 2), 0), (17, (15, 4, 8, 2), 1)],
-  #[(6, (1, 2, 4, 8), 0), (18, (1, 2, 4, 8), 0), (18, (2, 1, 4, 8), 0), (18, (3, 2, 4, 8), 1), (19, (1, 2, 4, 8), 0), (19, (1, 2, 5, 8), 4), (19, (2, 1, 5, 8), 4), (19, (3, 2, 5, 8), 5), (19, (1, 2, 8, 4), 0), (19, (1, 2, 8, 5), 8), (19, (2, 1, 8, 5), 8), (19, (2, 1, 8, 7), 0), (19, (1, 2, 12, 8), 4), (19, (2, 1, 14, 8), 0), (19, (1, 2, 14, 8), 0), (19, (3, 1, 14, 8), 1)],
-  #[(7, (1, 2, 4, 8), 0), (20, (1, 2, 4, 8), 0), (20, (4, 1, 8, 2), 0), (20, (3, 2, 12, 8), 5), (20, (4, 8, 1, 2), 0), (20, (3, 14, 2, 8), 1), (20, (4, 9, 8, 2), 2), (20, (2, 11, 8, 12), 8), (20, (8, 4, 2, 1), 0), (20, (8, 2, 4, 9), 8), (20, (12, 3, 8, 2), 3), (20, (11, 2, 12, 8), 4), (20, (12, 8, 3, 2), 5), (20, (13, 14, 4, 8), 0), (20, (12, 8, 11, 2), 1), (20, (13, 14, 10, 8), 4)]
+private def fiberWords : Array (Array (Nat × List (Fin 5))) := #[
+  #[(0, []), (8, []), (8, [0]), (8, [2]), (8, [4, 0]), (8, [0, 4, 2]), (8, [4, 2]), (8, [2, 0, 4, 2]), (8, [1]), (8, [1, 2]), (8, [0, 1, 2]), (8, [2, 1, 2]), (8, [4, 4, 2]), (8, [1, 2, 1, 2]), (8, [4, 2, 0, 4, 2]), (8, [2, 1, 2, 1, 2])],
+  #[(1, []), (9, []), (9, [0]), (9, [2]), (10, []), (10, [0, 4, 0, 2, 0, 1]), (10, [4, 0, 2, 0, 1]), (10, [2, 0, 4, 0, 2, 0, 1]), (10, [1, 0, 4, 0, 1]), (10, [1, 2, 0, 4, 0, 1]), (10, [1, 0, 4, 2, 0, 1]), (10, [2, 1, 2, 0, 4, 0, 1]), (10, [4, 4, 2, 1, 1]), (10, [1, 2, 1, 2, 1, 1]), (10, [0, 1, 2, 1, 2, 1, 1]), (10, [2, 1, 2, 1, 2, 1, 1])],
+  #[(2, []), (11, []), (11, [0, 1, 0]), (11, [2, 1, 1, 2, 4, 4]), (11, [4, 4]), (11, [0, 1, 2, 4, 4, 0, 2]), (11, [4, 2, 0, 4]), (11, [4, 2, 4, 2, 4, 4, 2]), (11, [1, 0, 4]), (11, [1, 2, 0, 4]), (11, [0, 4, 2, 4, 4, 0, 2]), (11, [2, 1, 1, 2, 4, 2, 0, 4]), (11, [2, 4, 4, 2]), (11, [1, 2, 4, 2, 4, 4, 2]), (11, [2, 4, 0, 2, 0, 4, 2]), (11, [2, 4, 2, 4, 2, 0, 4, 0, 2])],
+  #[(3, []), (12, []), (12, [0]), (12, [2, 3]), (12, [4, 0, 1, 0]), (12, [4, 0, 1, 2, 3]), (12, [4, 2, 1, 0, 3]), (12, [4, 2, 1, 0, 2]), (15, []), (15, [1, 2, 4]), (15, [0, 1, 2, 4]), (15, [2, 3, 1, 2, 4]), (15, [4, 4, 0, 2, 4]), (15, [1, 2, 1, 0, 2, 4]), (15, [0, 1, 2, 1, 0, 2, 4]), (15, [2, 3, 1, 2, 1, 0, 2, 4])],
+  #[(4, []), (13, []), (14, []), (14, [0, 2, 3, 0]), (14, [4, 0, 1]), (14, [4, 0, 1, 0, 2, 3, 0]), (14, [4, 2, 3, 1]), (14, [4, 2, 1, 0, 2, 0]), (16, []), (16, [1, 2, 4]), (16, [0, 1, 2, 0, 1, 2, 1]), (16, [2, 1, 2, 1, 3, 4, 4, 2]), (16, [4, 2, 4, 0, 2, 4, 0]), (16, [4, 2, 4, 0, 2, 0, 4, 2, 4]), (16, [4, 2, 0, 3, 4, 3, 0, 2, 4, 0]), (16, [4, 3, 0, 2, 1, 2, 1, 2, 4, 2])],
+  #[(5, []), (17, []), (17, [0]), (17, [2, 3]), (17, [4, 0]), (17, [0, 4, 2, 3]), (17, [4, 2, 3]), (17, [2, 0, 4, 2]), (17, [1]), (17, [1, 2, 3]), (17, [0, 1, 2, 3]), (17, [2, 1, 0, 2]), (17, [4, 4, 2, 3]), (17, [1, 2, 1, 0, 2]), (17, [4, 2, 0, 4, 2]), (17, [2, 1, 0, 2, 1, 2, 3])],
+  #[(6, []), (18, []), (18, [0]), (18, [2, 3]), (19, []), (19, [0, 4, 0, 2, 3, 0, 1]), (19, [4, 0, 2, 3, 0, 1]), (19, [2, 0, 4, 0, 2, 0, 3, 1]), (19, [1, 0, 4, 0, 1]), (19, [1, 2, 0, 4, 3, 0, 1]), (19, [1, 0, 4, 2, 3, 0, 1]), (19, [1, 2, 0, 4, 2, 0, 1]), (19, [4, 4, 2, 3, 1, 1]), (19, [1, 2, 1, 0, 2, 1, 1]), (19, [4, 4, 2, 1, 0, 2, 0, 1]), (19, [2, 3, 1, 2, 1, 0, 2, 1, 1])],
+  #[(7, []), (20, []), (20, [0, 1, 0]), (20, [2, 1, 1, 3, 2, 4, 4, 3]), (20, [4, 4]), (20, [0, 1, 3, 2, 4, 4, 0, 2, 3]), (20, [4, 2, 0, 4, 3]), (20, [4, 3, 0, 2, 4, 2, 4, 4, 2, 3]), (20, [1, 0, 4]), (20, [1, 2, 0, 4, 3]), (20, [3, 0, 4, 2, 4, 4, 0, 2, 3]), (20, [1, 2, 0, 1, 2, 3, 4, 4, 2]), (20, [3, 2, 4, 4, 2, 3]), (20, [3, 1, 2, 4, 2, 4, 4, 2, 3]), (20, [3, 2, 4, 0, 2, 0, 4, 2]), (20, [2, 4, 2, 3, 4, 2, 0, 4, 3, 0, 2])]
 ]
 @[expose] public def pqReps21 : Array (Nat × Nat × Nat) := #[(0, 0, 1), (0, 1, 35), (0, 12, 28), (0, 64, 120), (0, 72, 840), (0, 1024, 16), (0, 1025, 560), (0, 1036, 448), (1, 0, 15), (1, 1, 105), (4, 1, 420), (1, 12, 420), (1, 64, 840), (1, 72, 840), (2, 72, 5040), (8, 64, 960), (8, 72, 6720), (1, 1024, 240), (1, 1025, 1680), (4, 1025, 6720), (1, 1036, 6720)]
 
@@ -853,15 +855,31 @@ private theorem all_21_invariants_distinct :
   have hDiff : ∀ a b : Fin 21, a ≠ b → pqInvs21[a.val]! ≠ pqInvs21[b.val]! := by decide
   exact hDiff i j hij
 
-private theorem fiberTbl_valid :
+private theorem aglGen_bijective :
+    ∀ gi : Fin 5, ∀ x : Fin 16, applyAff (aglGen gi) x.val < 16 ∧
+      ∀ y : Fin 16, applyAff (aglGen gi) x.val = applyAff (aglGen gi) y.val → x = y := by decide
+
+private def applyWordFast (ws : List (Fin 5)) (p q : Nat) : Nat × Nat :=
+  match ws with
+  | [] => (p, q)
+  | gi :: rest => applyWordFast rest (actP (aglGen gi) p) (actQGenFast gi q)
+
+private theorem aglEquiv_of_applyWordFast (ws : List (Fin 5)) (p : Nat) (q : Fin 2048) :
+    AglEquiv (p, q.val) (applyWordFast ws p q.val) := by
+  induction ws generalizing p q with
+  | nil => exact AglEquiv.refl _
+  | cons gi rest ih =>
+    have hQLt : actQGenFast gi q.val < 2048 := actQGenFast_lt2048 gi q
+    have hStep := ih (actP (aglGen gi) p) ⟨actQGenFast gi q.val, hQLt⟩
+    apply AglEquiv.step gi
+    rw [actQGenFast_eq gi q]
+    exact hStep
+
+private theorem fiberWords_valid :
     ∀ (qi : Fin 8) (p : Fin 16),
-      let (oid, (r0, r1, r2, r3), b) := fiberTbl[qi.val]![p.val]!
-      let g : Aff4 := ⟨r0, r1, r2, r3, b⟩
-      let q0 := qReps[qi.val]!
+      let (oid, ws) := fiberWords[qi.val]![p.val]!
       oid < 21 ∧
-      actQ g q0 = q0 ∧
-      (pqReps21[oid]!).2.1 = q0 ∧
-      actP g p.val = (pqReps21[oid]!).1 := by decide +kernel
+      applyWordFast ws p.val (qReps[qi.val]!) = ((pqReps21[oid]!).1, (pqReps21[oid]!).2.1) := by decide +kernel
 
 public theorem q_reaches_rep (p : Fin 16) (q : Fin 2048) :
     ∃ p' : Fin 16, AglEquiv (p.val, q.val) (p'.val, qReps[qOrb q.val]!) := by
@@ -897,15 +915,16 @@ public theorem q_reaches_rep (p : Fin 16) (q : Fin 2048) :
   exact hGen (qDepth q.val) p q (Nat.le_refl _)
 
 /-- **Theorem T5a (`agl42_21_orbit_collapse`)**:
-Finite 21-representative reduction, distinct `agl42Inv` labels on the 21 listed pairs,
-and table-size arithmetic summing to `32,768` across `Fin 16 × Fin 2048`. -/
+Bijectivity of all 5 affine generators `aglGen 0..4` on `Fin 16`, direct `AglEquiv` reachability
+of all `32,768` encoded `(p, q)` pairs to the 21 listed representatives `pqReps21`, distinct
+`agl42Inv` labels on those 21 pairs, and table-size arithmetic summing to `32,768`. -/
 public theorem t5a_agl42_21_orbit_collapse :
+    (∀ gi : Fin 5, ∀ x : Fin 16, applyAff (aglGen gi) x.val < 16 ∧
+      ∀ y : Fin 16, applyAff (aglGen gi) x.val = applyAff (aglGen gi) y.val → x = y) ∧
     (∀ qi : Fin 8, countPow2 (fun q => qOrb q == qi.val) 11 0 = qSizes[qi.val]!) ∧
     (∀ (p : Fin 16) (q : Fin 2048),
-      ∃ (p' : Fin 16) (oid : Fin 21) (g : Aff4),
-        AglEquiv (p.val, q.val) (p'.val, qReps[qOrb q.val]!) ∧
-        actQ g (qReps[qOrb q.val]!) = (pqReps21[oid.val]!).2.1 ∧
-        actP g p'.val = (pqReps21[oid.val]!).1) ∧
+      ∃ oid : Fin 21,
+        AglEquiv (p.val, q.val) ((pqReps21[oid.val]!).1, (pqReps21[oid.val]!).2.1)) ∧
     (∀ i j : Fin 21, i ≠ j →
       agl42Inv (pqReps21[i.val]!).1 (pqReps21[i.val]!).2.1 ≠
       agl42Inv (pqReps21[j.val]!).1 (pqReps21[j.val]!).2.1) ∧
@@ -914,15 +933,20 @@ public theorem t5a_agl42_21_orbit_collapse :
       let qi := qOrb qr
       qSizes[qi]! * (List.finRange 16).countP (fun p => fiberOrb[qi]![p.val]! == oid.val) = sz) ∧
     (((List.finRange 21).map (fun oid => (pqReps21[oid.val]!).2.2)).foldl (· + ·) 0 = 32768) := by
-  refine ⟨qSizes_exact, ?_, all_21_invariants_distinct, pqSizes_exact, pqSizes_sum_32768⟩
+  refine ⟨aglGen_bijective, qSizes_exact, ?_, all_21_invariants_distinct, pqSizes_exact, pqSizes_sum_32768⟩
   intro p q
   obtain ⟨p', hReach⟩ := q_reaches_rep p q
   let qi : Fin 8 := ⟨qOrb q.val, qOrb_lt8 q⟩
-  have hFv := fiberTbl_valid qi p'
-  let entry := fiberTbl[qi.val]![p'.val]!
-  let g : Aff4 := ⟨entry.2.1.1, entry.2.1.2.1, entry.2.1.2.2.1, entry.2.1.2.2.2, entry.2.2⟩
-  refine ⟨p', ⟨entry.1, hFv.1⟩, g, hReach, ?_, hFv.2.2.2⟩
-  exact hFv.2.1.trans hFv.2.2.1.symm
+  have hFw := fiberWords_valid qi p'
+  have hQRepLt : qReps[qi.val]! < 2048 := by
+    have hAll : ∀ i : Fin 8, qReps[i.val]! < 2048 := by decide
+    exact hAll qi
+  generalize hEntry : fiberWords[qi.val]![p'.val]! = entry at hFw
+  rcases entry with ⟨oid, ws⟩
+  have hWordEq : AglEquiv (p'.val, qReps[qi.val]!) ((pqReps21[oid]!).1, (pqReps21[oid]!).2.1) := by
+    rw [← hFw.2]
+    exact aglEquiv_of_applyWordFast ws p'.val ⟨qReps[qi.val]!, hQRepLt⟩
+  exact ⟨⟨oid, hFw.1⟩, AglEquiv.trans hReach hWordEq⟩
 
 /-! ### Part 2: Explicit Derivative-Rank-14 Checks on 7 Listed Quartic Representative Inputs -/
 
@@ -1080,7 +1104,8 @@ private theorem innerBool_basis {n : Nat} (a : Fin n → Bool) (i0 : Fin n) :
   exact hFull
 
 /-- **Theorem T5c (`rank2_stabilizer_hyperplane`)**:
-Universal binary hyperplane lemma for ANY `n : Nat` and ANY two binary vectors `u₁, u₂` differing at `i₀`. -/
+Formalized auxiliary binary linear-algebra lemma for ANY `n : Nat` and ANY two binary vectors
+`u₁, u₂` differing at `i₀` (kernel closure under XOR and coset swap under coordinate flip). -/
 public theorem t5c_rank2_stabilizer_hyperplane {n : Nat}
     (u1 u2 : Fin n → Bool) (i0 : Fin n) (hNe : u1 i0 ≠ u2 i0) :
     let d := xorVec u1 u2

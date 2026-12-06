@@ -30,7 +30,7 @@ Zero-Mathlib Lean 4.35.0 formal proofs and six-language exact verification addre
 
 ## 5-Second Proof Verification (Verbatim Lean 4.35.0 `#print axioms`)
 
-All **20 headline theorems**, **7 non-vacuity witnesses**, and **6 adversarial sharpness refutations** (33 named targets total, backed by an exhaustive `VerifyAllDecls.lean` metaprogram sweep across all **718** `SchurClifford.*` declarations) compile with `lake build --wfail` in pure zero-Mathlib **Lean 4.35.0** with **zero warnings**, **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero `Lean.ofReduceBool`**, and **zero custom axioms**, verified in repository CI via `leanchecker --fresh` and `lake comparator --config comparator.json --paranoid` (see [`docs/statement-fidelity.md`](docs/statement-fidelity.md) for exact paper-to-Lean bridges).
+All **20 headline theorems**, **7 non-vacuity witnesses**, and **6 adversarial sharpness refutations** (33 named targets total, backed by an exhaustive `VerifyAllDecls.lean` metaprogram sweep across all **717** `SchurClifford.*` declarations) compile with `lake build --wfail` in pure zero-Mathlib **Lean 4.35.0** with **zero warnings**, **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero `Lean.ofReduceBool`**, and **zero custom axioms**, verified in repository CI via `leanchecker --fresh` and `lake comparator --config comparator.json --paranoid` (see [`docs/statement-fidelity.md`](docs/statement-fidelity.md) for exact paper-to-Lean bridges).
 
 The block below is verified byte-for-byte against [`results/lean_axioms.txt`](results/lean_axioms.txt) by `python scripts/check_readme_axioms.py` in CI:
 
@@ -91,10 +91,10 @@ The block below is verified byte-for-byte against [`results/lean_axioms.txt`](re
 | Pillar | Frontier Target | Key Verified Results (Exact Formalized Scope) | Lean Module |
 | --- | --- | --- | --- |
 | **I** | OP1(a) qLDPC / HGP Saturation (**partial progress**) | Conditional HGP Schur saturation over **any field $F$**: **first-block** saturation (`T1a`: requires $H_1$ has no zero column and $\ker H_2$ has full coordinate support) and **full both-block** saturation $D * D = F^{n_1 n_2 + r_1 r_2}$ (`T1b`: additionally requires $H_2$ to have full row rank); concrete $\mathrm{HGP}[[13,1,3]]_5$ (`T1c`); 3 sharp hypothesis-drop counterexamples including duplicate rows in $H_2$ breaking full saturation despite both support hypotheses (`T1d`); plus 3 computed LP/BB instances (`12/12`, `15/15`, `26/26` in the 6 exact engines outside Lean; family-level LP/BB saturation remains open). | `Pillar1HGP.lean` |
-| **II** | OP1(b) Schur-Defect Promotion | Universal automatic strict CSS promotion of $A_d(C_X,D)$ over **any commutative ring $R$** (`T2a`), cubic additive-degree $> 2$ criterion $6 F_\alpha^{(3)}(r) \ne 0$ (`T2b`), and separation between trivial $[[4,1,2]]_5$ ($\kappa_3=2, \dim Q_3=0$) and additive-degree-3 $\mathrm{RS}[[10,1,3]]_{11}$ ($\kappa_3=4, \dim Q_3=1$) (`T2c`). | `Pillar2Defect.lean` |
+| **II** | OP1(b) Schur-Defect Promotion | Universal automatic strict CSS promotion of $A_d(C_X,D)$ over **any commutative ring $R$** (`T2a`), cubic additive-degree $> 2$ criterion $6 F_\alpha^{(3)}(r) \ne 0$ (`T2b`), and two concrete separation examples (`T2c`: trivial $[[4,1,2]]_5$ vs. additive-degree-3 $\mathrm{RS}[[10,1,3]]_{11}$; exact engines verify $\kappa_3=2, \dim Q_3=0$ and $\kappa_3=4, \dim Q_3=1$; general paper criterion uses coordinatewise-cube span $D^{\odot 3}$, matching $D^{*3}$ when $\operatorname{char}(F) \notin \{2,3\}$). | `Pillar2Defect.lean` |
 | **III** | OP2 Prime-Power Fields ($\mathbb{F}_8, \mathbb{F}_9$) | **Refutation \#1 (`T3b`):** Explicit $[[12,4,2]]_8$ code with classical rank $12$ yet Frobenius rank $11$, admitting strictly CSS-preserving additive-degree-3 $F(x)=\sum x_i^7$ ($0 / 262{,}144$ CSS violations, $\Delta^3 F \ne 0$, and $\operatorname{Tr}(\Delta^3 F)=1 \ne 0$ for the standard trace character). Universal $\mathbb{F}_8$ Frobenius ceiling requiring **full coordinate support of $C_X$** and $D*D^{(2)}=\mathbb{F}_8^n$ (`T3a`), reverse $\mathbb{F}_8$ separation (`T3c`), and universal $\mathbb{F}_9$ disjunction ceiling requiring **full coordinate support of $C_X$** and $(D*D=\mathbb{F}_9^n) \lor (D*D^{(3)}=\mathbb{F}_9^n)$ with two-way witnesses $(6,5)$ & $(5,8)$ (`T3d`). | `Pillar3PrimePower.lean` |
-| **IV** | OP3/4 Two-Local Escape & Linear-Factor Mode Selection | Conditional general CSS preservation & escape (`T4a`–`T4b`: assuming $Q_{\mathrm{unif}}$ is strictly CSS-preserving and, for `T4a`, $\chi \in C_X^\perp$; exceeding additive degree $2$ or $3$ additionally requires explicit nonvanishing third/fourth-difference witnesses); concrete verified escape on **$Q_3^* = [[64,56,2]]_5$** (`T4a-Q3*`: all **56/56** logical modes $\gamma$ selected in the **linear factor** $\langle \chi_{-\gamma}, x\rangle$ of $F_{\chi_{-\gamma}}(x) = Q_{\mathrm{unif}}(x)\langle \chi_{-\gamma}, x\rangle$, not isolated single-mode action, plus quartic $Q_{\mathrm{unif}}^2$); `T4c` no-go for **coordinatewise trilinear forms** (under full $C_X$ support + Schur-square saturation) and **strictly preserving weighted-square phases** on $Q_3^*$ (forcing uniform weights); sharp contrast with complete 2-local homogeneous cubic rigidity ($\dim Q_3^{(2)}=0$) on $\mathrm{HGP}[[13,1,3]]_5$ (`T4d`). | `Pillar4TwoLocal.lean` |
-| **V** | 4-Qubit $\mathsf{GSC}$ Reduction & $E_6$ $\mathrm{Sp}(6,\mathbb{F}_2)$ | Finite reduction of all $32{,}768$ encoded $(p, q)$ pairs (`T5a`: explicit `aglGen` steps to intermediate $(p', \mathrm{qReps}[\mathrm{qOrb}\ q])$ pairs plus an `Aff4` witness to 21 listed representatives, distinct `agl42Inv` values on the 21 listed pairs, and table-size checks summing to $32{,}768$; full $\mathrm{AGL}(4,2)$ equivalence-class classification is a paper/engine bridge); explicit derivative-rank-14 checks on the **7 listed quartic representative inputs** (`T5b`; orbit-wide rank transport is a paper/engine bridge); arbitrary-$n$ **binary hyperplane lemma** (`T5c`); independent $E_6 \le \mathrm{Sp}(6,\mathbb{F}_2)$ irreducibility (no proper nonzero invariant subspace of $\mathbb{F}_2^6$ via irreducibility of $z^6+z^3+1 \in \mathbb{F}_2[z]$, hence $0/135$ invariant Lagrangians, `T5d`). *Wang–Zhang Conjecture 2 remains open.* | `Pillar5Galois.lean` |
+| **IV** | OP3/4 Two-Local Escape & Linear-Factor Mode Selection | Conditional general CSS preservation & escape (`T4a`–`T4b`: assuming $Q_{\mathrm{unif}}$ is strictly CSS-preserving and, for `T4a`, $\chi \in C_X^\perp$; exceeding additive degree $2$ or $3$ additionally requires explicit nonvanishing third/fourth-difference witnesses); concrete verified escape on **$Q_3^* = [[64,56,2]]_5$** (`T4a-Q3*`: all **56/56** logical modes $\gamma$ selected in the **linear factor** $\langle \chi_{-\gamma}, x\rangle$ of $F_{\chi_{-\gamma}}(x) = Q_{\mathrm{unif}}(x)\langle \chi_{-\gamma}, x\rangle$, not isolated single-mode action, plus quartic $Q_{\mathrm{unif}}^2$); `T4c` no-go showing that under full $C_X$ support + Schur-square saturation, any **coordinatewise trilinear form vanishing on $C_X \times D \times D$** has $\alpha = 0$, and **strictly preserving weighted-square phases** on $Q_3^*$ are uniform; sharp contrast with complete 2-local homogeneous cubic rigidity ($\dim Q_3^{(2)}=0$) on $\mathrm{HGP}[[13,1,3]]_5$ (`T4d`). | `Pillar4TwoLocal.lean` |
+| **V** | 4-Qubit $\mathsf{GSC}$ Reduction & $E_6$ $\mathrm{Sp}(6,\mathbb{F}_2)$ | Finite 21-representative reduction of all $32{,}768$ encoded $(p, q)$ pairs (`T5a`: kernel-verified bijectivity of all 5 affine generators `aglGen` on `Fin 16`, direct `AglEquiv` reachability from every $(p, q)$ to 21 listed representatives, distinct `agl42Inv` values on those 21 pairs, and table-size checks summing to $32{,}768$; full $\mathrm{AGL}(4,2)$ equivalence-class classification is a paper/engine bridge); explicit derivative-rank-14 checks on the **7 listed quartic representative inputs** (`T5b`; orbit-wide rank transport is a paper/engine bridge); formalized auxiliary arbitrary-$n$ **binary linear-algebra hyperplane lemma** (`T5c`); independent $E_6 \le \mathrm{Sp}(6,\mathbb{F}_2)$ irreducibility (no proper nonzero invariant subspace of $\mathbb{F}_2^6$ via irreducibility of $z^6+z^3+1 \in \mathbb{F}_2[z]$, hence $0/135$ invariant Lagrangians, `T5d`). *Wang–Zhang Conjecture 2 remains open.* | `Pillar5Galois.lean` |
 
 ### Visual Overview
 
@@ -143,7 +143,7 @@ pip install -r requirements.lock.txt
 pip install --no-deps -e .
 pytest -v
 
-# 2. Zero-Mathlib Lean 4.35.0 proofs + 33-target & exhaustive 718-decl axiom audit + fresh leanchecker
+# 2. Zero-Mathlib Lean 4.35.0 proofs + 33-target & exhaustive 717-decl axiom audit + fresh leanchecker
 cd lean
 lake build --wfail
 lake build PalomarChallenge
@@ -206,7 +206,7 @@ This file is the single canonical entry point for all AI coding agents (`CLAUDE.
 - **Affiliation Rule:** Always use `Independent Researcher, Spokane, WA, USA`. Never write an LLC or institutional affiliation.
 - **Dual License:** `Apache-2.0` (`LICENSE`) for code/Lean/native/CI; `CC-BY-4.0` (`LICENSE-DOCS`) for manuscript/docs/figures/site (`REUSE.toml`).
 - **Epistemic Integrity:** Never blur verification tiers:
-  1. **Kernel-checked Lean 4 theorems** (`lean/SchurClifford/*.lean`, zero Mathlib, `lake build --wfail`, zero `sorry`/`admit`/`native_decide`, standard axioms only across 33 named targets and 718 exhaustive `VerifyAllDecls.lean` declarations).
+  1. **Kernel-checked Lean 4 theorems** (`lean/SchurClifford/*.lean`, zero Mathlib, `lake build --wfail`, zero `sorry`/`admit`/`native_decide`, standard axioms only across 33 named targets and 717 exhaustive `VerifyAllDecls.lean` declarations).
   2. **Six-way exact algebraic certificates** (Python, Naive Oracle, C11+x86-64 NASM, C++20, safe Rust `#![forbid(unsafe_code)]`, Zig 0.17) sharing SHA-256 `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439`.
   3. **Numerical approximations** (`tsotchke_quantum_bridge.c` QGTL/QRNG, `scripts/run_moonlab_e6.mjs` Moonlab WASM, `eshkol/clifford_ceiling_ad.esk` native `eshkol-run -r` / R7RS AD) — explicitly tagged `"epistemic_tier": "numerical_approximation"`.
   4. **Open problems** — Wang & Zhang Conjecture 2 (`C_k(4) <= GSC(4)`) remains OPEN; `0 / 2,000` Mega-Atlas grand open problems are claimed retired.
@@ -253,7 +253,7 @@ Every mathematical and computational claim in `schur-clifford-frontier` is liste
 
 ## Epistemic Tier Definitions
 
-- **Kernel-checked:** Machine-checked by the Lean 4.35.0 kernel (`lake build --wfail`, zero Mathlib, zero `sorry`/`admit`/`native_decide`, standard axioms only across all 33 named targets and an exhaustive `VerifyAllDecls.lean` sweep of all 718 `SchurClifford.*` declarations) and audited in repository CI via `lake comparator --config comparator.json --paranoid`. See [`docs/statement-fidelity.md`](docs/statement-fidelity.md) for the exact scope and paper-to-Lean bridges of each target.
+- **Kernel-checked:** Machine-checked by the Lean 4.35.0 kernel (`lake build --wfail`, zero Mathlib, zero `sorry`/`admit`/`native_decide`, standard axioms only across all 33 named targets and an exhaustive `VerifyAllDecls.lean` sweep of all 717 `SchurClifford.*` declarations) and audited in repository CI via `lake comparator --config comparator.json --paranoid`. See [`docs/statement-fidelity.md`](docs/statement-fidelity.md) for the exact scope and paper-to-Lean bridges of each target.
 - **Exact computational certificate:** Computed with zero floating-point arithmetic across six independent implementations (Python, independent naive oracle, ISO C11 + x86-64 NASM, ISO C++20, safe Rust `#![forbid(unsafe_code)]`, Zig 0.17) sharing the identical canonical SHA-256 digest `ba16da522768c0c25e89c77dd0874a5025d85f8640dcbc7d674d05aacb6c8439`.
 - **Numerical approximation (`numerical_approximation`):** Float64 diagnostics via vendored QGTL, Quantum RNG, Moonlab 1.2.1 WASM, and native LLVM JIT Eshkol (`eshkol-run v1.3.6-evolve -r`) / R7RS dual-number AD; never imported into any proof.
 - **Open problem:** Explicitly unproved frontier question.
@@ -271,14 +271,14 @@ The verified CSS code $Q_3^*$ over $G = \mathbb{Z}_4^3$ with check set $A = \{1,
 | `T1a`–`T1b` | **Partial progress on OP1(a):** Over any field $F$, `T1a` proves **first-block** HGP Schur saturation assuming (i) $H_1$ has no zero column and (ii) $\ker(H_2)$ has full coordinate support; `T1b` proves **full both-block** saturation $D * D = F^{n_1 n_2 + r_1 r_2}$ additionally assuming (iii) $H_2$ has full row rank. | `lean/SchurClifford/Pillar1HGP.lean` (`t1a_hgp_block1_saturation`, `t1b_hgp_full_saturation`) | Kernel-checked | Exhibiting any field $F$ and $(H_1, H_2)$ satisfying (i)–(ii) failing first-block saturation, or satisfying (i)–(iii) with $\dim(D * D) < n_1 n_2 + r_1 r_2$. |
 | `T1c`–`T1d` | $\mathrm{HGP}[[13,1,3]]_5$ is Schur-saturated (`T1c`), and dropping any single hypothesis of `T1b` breaks full saturation (`T1d`, including `H_dup` where duplicate rows in $H_2$ break full saturation despite both support hypotheses holding). Separately, 3 computed LP/BB instances over $\mathbb{F}_5$ saturate (`12/12`, `15/15`, `26/26` in exact engines outside Lean; family-level LP/BB remains open). | `lean/SchurClifford/Pillar1HGP.lean`, `AdversarialTests.lean`, 6 exact engines | Kernel-checked (`T1c`–`T1d`) + Exact certificate (3 LP/BB instances) | Showing $\dim(D * D) < 13$ for $\mathrm{HGP}[[13,1,3]]_5$, or showing one of `H_zcol`/`H_dup`/`H_id2` still achieves full saturation. |
 | `T2a`–`T2b` | Any $\alpha \in A_d(C_X,D)$ induces a strictly CSS-preserving power phase $F_\alpha^{(d)}$ over any commutative ring $R$ (`T2a`); for $d=3$, a witness $r \in D$ with $6 F_\alpha^{(3)}(r) \ne 0$ certifies $\neg\mathrm{IsDegLe2}(F_\alpha^{(3)}|_D)$ (`T2b`). | `lean/SchurClifford/Pillar2Defect.lean` (`t2a_schur_defect_auto_css`, `t2b_cubic_defect_nonclifford`) | Kernel-checked | Exhibiting $r \in D, c \in C_X$ with $F_\alpha^{(d)}(r+c) \ne F_\alpha^{(d)}(r)$ for $\alpha \in A_d$, or a degree-$\le 2$ decomposition when $6 F_\alpha^{(3)}(r) \ne 0$. |
-| `T2c` | Positive defect $\kappa_3 > 0$ can vanish identically on $D$ ($[[4,1,2]]_5$: $\kappa_3=2, \dim Q_3=0$) or achieve additive degree $> 2$ ($\mathrm{RS}[[10,1,3]]_{11}$: $\kappa_3=4, \dim Q_3=1$, $F_\alpha^{(3)}(x^2)=10 \ne 0 \pmod{11}$). | `lean/SchurClifford/Pillar2Defect.lean` (`t2c_defect_separation`), 6 exact engines | Kernel-checked + Exact certificate | Exhibiting a nonzero cubic phase in $A_3$ on $[[4,1,2]]_5$ or a CSS violation of $\alpha_i=(i+1)^4$ on $\mathrm{RS}[[10,1,3]]_{11}$. |
+| `T2c` | Two concrete separation examples certified in Lean: trivial defect on $[[4,1,2]]_5$ (two explicit vectors in $A_3$, yet $F_\alpha^{(3)}|_D \equiv 0$; exact engines confirm $\kappa_3=2, \dim Q_3=0$) vs. nontrivial additive-degree-$>2$ promotion on $\mathrm{RS}[[10,1,3]]_{11}$ ($F_\alpha^{(3)}(x^2)=10 \ne 0 \pmod{11}$, $\neg\mathrm{IsDegLe2}$; exact engines confirm $\kappa_3=4, \dim Q_3=1$). Separate general paper criterion uses the span of coordinatewise cubes $D^{\odot 3}$ (coinciding with $D^{*3}$ when $\operatorname{char}(F) \notin \{2,3\}$). | `lean/SchurClifford/Pillar2Defect.lean` (`t2c_defect_separation`), 6 exact engines | Kernel-checked + Exact certificate | Exhibiting a nonzero cubic phase in $A_3$ on $[[4,1,2]]_5$ or a CSS violation of $\alpha_i=(i+1)^4$ on $\mathrm{RS}[[10,1,3]]_{11}$. |
 | `T3a` | Over $\mathbb{F}_8$, **full coordinate support of $C_X$** together with Frobenius saturation $D * D^{(2)} = \mathbb{F}_8^n$ forces every strictly CSS-preserving local polynomial phase to satisfy $\alpha_{j,7}=0$ and `IsDegLe2` (saturation alone admits length-1 $C_X=0$ counterexample $x^7$). | `lean/SchurClifford/Pillar3PrimePower.lean` (`t3a_gf8_frobenius_ceiling`) | Kernel-checked | Exhibiting a strictly CSS-preserving local phase on a full-$C_X$-support Frobenius-saturated $\mathbb{F}_8$ code with $\alpha_{j,7} \ne 0$ or $\Delta^3 \ne 0$. |
 | `T3b` | **Refutation \#1:** Explicit $[[12,4,2]]_8$ code has $\dim(D*D)=12$ (classically saturated) yet $\dim(D*D^{(2)})=11$, and $F(x)=\sum x_i^7$ has 0 violations across all $262{,}144$ transitions with $\Delta^3 F \ne 0$ (`¬ IsDegLe2` over $\mathbb{F}_8$; additionally $\operatorname{Tr}_{\mathbb{F}_8/\mathbb{F}_2}(\Delta^3 F) = 1 \ne 0$ for the standard trace character). | `lean/SchurClifford/Pillar3PrimePower.lean` (`t3b_gf8_refutation1`), 6 exact engines, NASM kernel | Kernel-checked + Exact certificate | Finding $(r,c) \in D \times C_X$ with $F(r+c) \ne F(r)$, or showing $\dim(D*D) < 12$, or showing $\Delta^3 F = 0$ identically on $D$. |
 | `T3c`–`T3d` | Reverse $\mathbb{F}_8$ separation ($\mathrm{cyc}_7$: classical $5$, Frobenius $7$); universal $\mathbb{F}_9$ disjunction ceiling requiring **full coordinate support of $C_X$** together with $(D*D=\mathbb{F}_9^n) \lor (D*D^{(3)}=\mathbb{F}_9^n)$ (saturation alone admits length-1 $C_X=0$ counterexample $x^8$), forcing $\alpha_{j,5}=\alpha_{j,7}=\alpha_{j,8}=0$ and `IsDegLe2`, plus two-way $\mathbb{F}_9$ witnesses $(6,5)$ and $(5,8)$. | `lean/SchurClifford/Pillar3PrimePower.lean` (`t3c_gf8_reverse_sep`, `t3d_gf9_disjunction_ceiling`), 6 exact engines | Kernel-checked + Exact certificate | Exhibiting a full-$C_X$-support $\mathbb{F}_9$ code satisfying either disjunct with a strictly CSS-preserving local phase of additive degree $> 2$, or falsifying any witness rank. |
 | `T4a`–`T4b` | **Conditional general criteria:** Assuming $Q_{\mathrm{unif}}$ is strictly CSS-preserving (and $\chi \in C_X^\perp$ for `T4a`), $F_\chi = Q_{\mathrm{unif}}\langle\chi,x\rangle$ (`T4a`) and $Q_{\mathrm{unif}}^2$ (`T4b`) are strictly CSS-preserving; exceeding additive degree $2$ or $3$ additionally requires an explicit nonvanishing third-difference witness (`T4a`) or fourth-difference witness $24 Q_{\mathrm{unif}}(u)^2 \ne 0$ (`T4b`). **Concrete verified escape (`T4a-Q3*`):** On **$Q_3^* = [[64,56,2]]_5$**, all 56/56 logical modes $\gamma$ satisfy strict CSS preservation, `¬ IsDegLe2`, and exact mode selection in the **linear factor** $\langle \chi_{-\gamma}, x\rangle$ (not isolated single-mode action), alongside `¬ IsDegLe3` for $Q_{\mathrm{unif}}^2$. | `lean/SchurClifford/Pillar4TwoLocal.lean` (`t4a_*`, `t4b_*`), 6 exact engines | Kernel-checked + Exact certificate | Exhibiting any logical mode $\gamma \in \mathbb{Z}_4^3 \setminus (A \cup -A)$ where $F_{\chi_{-\gamma}}$ violates strict CSS preservation, collapses to $\Delta^3 = 0$, or fails linear-factor orthogonality on $Q_3^* = [[64,56,2]]_5$. |
 | `T4c`–`T4d` | `T4c`: Under **full coordinate support of $C_X$** and **Schur-square saturation $D*D=F^n$**, any **coordinatewise trilinear form** $\sum_i \alpha_i x_i y_i z_i$ annihilating $C_X \times D \times D$ has $\alpha = 0$; on $Q_3^* = [[64,56,2]]_5$, every **strictly CSS-preserving weighted-square phase** $\sum_g \alpha_g x_g^2$ has uniform weights ($\alpha_g = \alpha_0$). `T4d`: Complete 2-local homogeneous cubic rigidity ($\dim Q_3^{(2)}=0$) on $\mathrm{HGP}[[13,1,3]]_5$. | `lean/SchurClifford/Pillar4TwoLocal.lean` (`t4c_*`, `t4d_hgp13_2local_rigidity`), 6 exact engines | Kernel-checked + Exact certificate | Exhibiting a non-constant strictly preserving weighted-square phase on $Q_3^*$, a nonzero coordinatewise trilinear weight on a full-$C_X$-support Schur-saturated code, or a non-vanishing strictly CSS-preserving 2-local homogeneous cubic on $\mathrm{HGP}[[13,1,3]]_5$. |
-| `T5a`–`T5b` | **Lean-certified finite reduction & representative rank checks:** `T5a` proves that all $32{,}768$ encoded $(p,q)$ pairs reduce via `aglGen` steps to intermediate $(p', \mathrm{qReps}[\mathrm{qOrb}\ q])$ pairs and map via an `Aff4` witness to 21 listed representatives (without formalizing `Aff4` invertibility/generator membership), checks distinct `agl42Inv` values on the 21 listed pairs (without formalizing generator invariance), and verifies table-size formulas summing to $32{,}768$ (without an equivalence-class bijection). `T5b` checks even-weight derivatives and rank-14 right-inverse certificates on **7 explicit quartic representative inputs** plus table sum $16{,}384$ (without orbit-wide rank transport). Full $\mathrm{AGL}(4,2)$ orbit partition and rank transport are verified in the paper and 6 exact engines. | `lean/SchurClifford/Pillar5Galois.lean` (`t5a_*`, `t5b_*`), 6 exact engines | Kernel-checked (finite reduction & 7-input rank) + Exact certificate (full orbit BFS) | Exhibiting a pair $(p,q)$ failing reduction, two listed representatives with equal `agl42Inv`, a quartic representative with derivative rank $< 14$, or a full-BFS orbit discrepancy in the 6 exact engines. |
-| `T5c`–`T5d` | `T5c`: **Universal binary hyperplane lemma** for arbitrary $n$: two binary vectors $u_1, u_2 \in \mathbb{F}_2^n$ differing at coordinate $i_0$ define a linear dot-product hyperplane $\{v : \langle u_1 \oplus u_2, v\rangle = 0\}$ whose two cosets are exchanged by flipping coordinate $i_0$. `T5d`: $E_6 = \langle A, B \rangle \le \mathrm{Sp}(6,\mathbb{F}_2)$ preserves no proper nonzero subspace of $\mathbb{F}_2^6$ (hence $0/135$ Lagrangians) via irreducibility of $z^6+z^3+1 \in \mathbb{F}_2[z]$. | `lean/SchurClifford/Pillar5Galois.lean` (`t5c_*`, `t5d_*`), 6 exact engines | Kernel-checked + Exact certificate | Exhibiting a counterexample to the binary hyperplane lemma, any nonzero proper subspace of $\mathbb{F}_2^6$ invariant under both $A$ and $B$, or a factorization of $z^6+z^3+1$ over $\mathbb{F}_2$. |
+| `T5a`–`T5b` | **Lean-certified direct `AglEquiv` reduction & representative rank checks:** `T5a` certifies bijectivity of all five affine generators `aglGen` on `Fin 16`, proves direct `AglEquiv` reachability from all $32{,}768$ encoded $(p,q)$ pairs to 21 listed representatives (no unverified `Aff4` step), checks distinct `agl42Inv` values on those 21 pairs (without formalizing generator invariance), and verifies table-size formulas summing to $32{,}768$ (without an equivalence-class bijection). `T5b` checks even-weight derivatives and rank-14 right-inverse certificates on **7 explicit quartic representative inputs** plus table sum $16{,}384$ (without orbit-wide rank transport). Full $\mathrm{AGL}(4,2)$ group generation, orbit partition, and rank transport are verified in the paper and 6 exact engines. | `lean/SchurClifford/Pillar5Galois.lean` (`t5a_*`, `t5b_*`), 6 exact engines | Kernel-checked (direct `AglEquiv` reduction & 7-input rank) + Exact certificate (full orbit BFS) | Exhibiting a non-bijective `aglGen`, a pair $(p,q)$ failing `AglEquiv` reduction, two listed representatives with equal `agl42Inv`, a quartic representative with derivative rank $< 14$, or a full-BFS orbit discrepancy in the 6 exact engines. |
+| `T5c`–`T5d` | `T5c`: **Formalized auxiliary binary linear-algebra hyperplane lemma** (not an original mathematical result) for arbitrary $n$: two binary vectors $u_1, u_2 \in \mathbb{F}_2^n$ differing at coordinate $i_0$ define a linear dot-product kernel $\{v : \langle u_1 \oplus u_2, v\rangle = 0\}$ whose two fibers are exchanged by flipping coordinate $i_0$. `T5d`: $E_6 = \langle A, B \rangle \le \mathrm{Sp}(6,\mathbb{F}_2)$ preserves no proper nonzero subspace of $\mathbb{F}_2^6$ (hence $0/135$ Lagrangians) via irreducibility of $z^6+z^3+1 \in \mathbb{F}_2[z]$. | `lean/SchurClifford/Pillar5Galois.lean` (`t5c_*`, `t5d_*`), 6 exact engines | Kernel-checked + Exact certificate | Exhibiting a counterexample to the binary hyperplane lemma, any nonzero proper subspace of $\mathbb{F}_2^6$ invariant under both $A$ and $B$, or a factorization of $z^6+z^3+1$ over $\mathbb{F}_2$. |
 | `Aux-1..3` | Continuous QGTL Fubini-Study / Berry curvature (`err <= 1.11e-16`), 10,000 QRNG trials (`0` failures), Moonlab WASM 3-qubit $E_6$ circuits (`err <= 5.33e-15`), Eshkol AD (`err 8.88e-16`). | `results/tsotchke_quantum_verification.json`, `results/moonlab_e6_verification.json`, `results/eshkol_ad_verification.json` | Numerical approximation | Discrepancy exceeding $10^{-12}$ against closed-form analytic formulas or Pauli conjugation tables. |
 | `OP-1` | Wang & Zhang Conjecture 2 ($\mathcal{C}_k(4) \subseteq \mathsf{GSC}(4)$ for $k \ge 5$) is **NOT** claimed solved. | `paper/main.tex` (Open Problem 7.1), `LIMITATIONS.md` | Open problem | N/A — explicitly recorded as open; claiming closure without proving the remaining 14 non-quartic representatives would falsify our epistemic ledger. |
 
@@ -304,12 +304,12 @@ This document records explicit boundaries of `schur-clifford-frontier` (Build St
 4. **Pillar IV Scope (`Q_3*` Mode Addressability, Conditional Escape, No-Go Classes, and Fault Tolerance):**
    - `T4a`–`T4b` are conditional general CSS-preservation theorems (requiring strict CSS preservation of $Q_{\mathrm{unif}}$, and $\chi \in C_X^\perp$ for `T4a`) whose degree-escape clauses additionally require explicit nonvanishing third/fourth-difference witnesses; these are distinct from the concrete verified escape witnesses on $Q_3^* = [[64,56,2]]_5$ (`T4a-Q3*`).
    - On $Q_3^*$, "56/56 mode addressability" is defined strictly as **mode selection in the linear factor** $\langle \chi_{-\gamma}, x\rangle$ of $F_{\chi_{-\gamma}}(x) = Q_{\mathrm{unif}}(x)\langle \chi_{-\gamma}, x\rangle$, **not** isolated action on a single logical mode (for $\gamma = 0$, $\chi_0$ and $\chi_0 + \chi_2$ share the same $\gamma=0$ linear coordinate yet $F_{\chi_0}(\chi_0) = 1 \ne 2 = F_{\chi_0}(\chi_0 + \chi_2)$ in $\mathbb{F}_5$ because $Q_{\mathrm{unif}}$ varies across modes).
-   - `T4c` restricts specifically to **coordinatewise trilinear forms** (under full $C_X$ support + Schur-square saturation) and **strictly CSS-preserving weighted-square phases** on $Q_3^*$ (forcing uniform weights), not arbitrary physical gate classes.
+   - `T4c` restricts specifically to **coordinatewise trilinear forms vanishing on $C_X \times D \times D$** (under full $C_X$ support + Schur-square saturation, forcing $\alpha = 0$) and **strictly CSS-preserving weighted-square phases** on $Q_3^*$ (forcing uniform weights), not arbitrary physical gate classes.
    - Because 2-local phases couple pairs of physical qudits within a single code block, they are **not** single-site transversal; circuit-level fault tolerance requires flag gadgets, code switching, or multi-block folding beyond Pillar IV.
-5. **Pillar V Formalization Scope & Wang & Zhang Conjecture 2 Open:** In Lean, `T5a` certifies a finite reduction via `aglGen` steps to intermediate $(p', \mathrm{qReps}[\mathrm{qOrb}\ q])$ pairs plus an `Aff4` witness (without formalized invertibility or generator membership), distinct `agl42Inv` values on the 21 listed pairs (without formalized invariance), and table-cardinality arithmetic summing to $32{,}768$ (without an equivalence-class bijection); `T5b` checks derivative rank $14$ on **7 explicit quartic representative inputs** (without formalized orbit-wide rank transport); and `T5c` is an arbitrary-$n$ **binary hyperplane lemma** (without a formalized stabilizer-group reduction). Full $\mathrm{AGL}(4,2)$ orbit partition and rank transport are checked in the paper and 6 exact engines. Wang & Zhang Conjecture 2 ($\mathcal{C}_k(4) \subseteq \mathsf{GSC}(4)$ for $k \ge 5$) remains **OPEN**, because low-degree and cubic cocycles with non-Clifford target corrections $U Z^c U^\dagger \notin \mathcal{C}_2(4)$ remain unresolved.
+5. **Pillar V Formalization Scope & Wang & Zhang Conjecture 2 Open:** In Lean, `T5a` certifies bijectivity of all five affine generators `aglGen` on `Fin 16`, direct `AglEquiv` reachability from all $32{,}768$ encoded $(p, q)$ pairs to the 21 listed representatives (no unverified `Aff4` step), distinct `agl42Inv` values on those 21 pairs (without formalized invariance), and table-cardinality arithmetic summing to $32{,}768$ (without an equivalence-class bijection); `T5b` checks derivative rank $14$ on **7 explicit quartic representative inputs** (without formalized orbit-wide rank transport); and `T5c` is a formalized auxiliary arbitrary-$n$ **binary linear-algebra hyperplane lemma** (not an original mathematical result or stabilizer-group reduction). Showing $\langle\mathrm{aglGen}\rangle = \mathrm{AGL}(4,2)$, full orbit partition, and rank transport are checked in the paper and 6 exact engines. Wang & Zhang Conjecture 2 ($\mathcal{C}_k(4) \subseteq \mathsf{GSC}(4)$ for $k \ge 5$) remains **OPEN**, because low-degree and cubic cocycles with non-Clifford target corrections $U Z^c U^\dagger \notin \mathcal{C}_2(4)$ remain unresolved.
 6. **Mega-Atlas Grand Open Problems:** This work retires **0 of the 2,000** canonical grand open problems in the cross-archive Mega-Atlas (see `docs/mega-atlas-cross-reference.md`).
 7. **General Prime Powers $\mathbb{F}_{p^r}$ ($r \ge 3, p \ge 3$):** Pillar III settles $\mathbb{F}_8$ ($2^3$) and $\mathbb{F}_9$ ($3^2$). Characterizing the minimal Frobenius-saturation ideal for arbitrary prime powers $p^r$ ($r \ge 3, p \ge 3$) is left for future work.
-8. **Bounded Model Checking & TLA+ Scope:** `native/c/cbmc_harness.c` is compiled and executed exhaustively under C11 and ASan/UBSan in CI (and ready for `cbmc -DCBMC`), while `spec/SchurCliffordStateMachine.tla` (+ `.cfg`) models the high-level verification state machine (TLC is not preinstalled on default GitHub runners). Mathematical soundness rests strictly on the zero-Mathlib Lean 4.35.0 kernel proofs (718 declarations swept via `VerifyAllDecls.lean`) and Palomar Comparator, not on bounded checks alone. See `docs/statement-fidelity.md` for all explicit paper-to-Lean bridges.
+8. **Bounded Model Checking & TLA+ Scope:** `native/c/cbmc_harness.c` is compiled and executed exhaustively under C11 and ASan/UBSan in CI (and ready for `cbmc -DCBMC`), while `spec/SchurCliffordStateMachine.tla` (+ `.cfg`) models the high-level verification state machine (TLC is not preinstalled on default GitHub runners). Mathematical soundness rests strictly on the zero-Mathlib Lean 4.35.0 kernel proofs (717 declarations swept via `VerifyAllDecls.lean`) and Palomar Comparator, not on bounded checks alone. See `docs/statement-fidelity.md` for all explicit paper-to-Lean bridges.
 
 ## 3. Real vs. Metaphor (No Anthropomorphic or Inflated Language)
 
@@ -366,7 +366,7 @@ lake env leanchecker --fresh PalomarSolution
 cd ..
 python scripts/check_readme_axioms.py
 ```
-Expected result: zero warnings, zero errors, zero `sorryAx`, zero `Lean.ofReduceBool`, all 33 named targets and all 718 `SchurClifford.*` declarations strictly within `[propext, Classical.choice, Quot.sound]`, and byte-for-byte match against `README.md`.
+Expected result: zero warnings, zero errors, zero `sorryAx`, zero `Lean.ofReduceBool`, all 33 named targets and all 717 `SchurClifford.*` declarations strictly within `[propext, Classical.choice, Quot.sound]`, and byte-for-byte match against `README.md`.
 
 ### 3. Verify 6-Engine Bit-for-Bit Canonical SHA-256 Digest
 ```bash
@@ -431,7 +431,7 @@ project:
     Zero-Mathlib Lean 4.35.0 formalization (15 module-header files, zero warnings under
     lake build --wfail) proving 20 Palomar Comparator headline theorems (T1a-T5d),
     7 non-vacuity witnesses, and 6 adversarial hypothesis-sharpness refutations (33 named
-    audited targets plus an exhaustive VerifyAllDecls.lean sweep across all 718
+    audited targets plus an exhaustive VerifyAllDecls.lean sweep across all 717
     SchurClifford.* declarations strictly within [propext, Classical.choice, Quot.sound],
     zero native_decide). All compared degree bounds (IsDegLe2 / not IsDegLe2 / not IsDegLe3)
     are stated in Lean directly in terms of ring- or field-valued additive polynomial degree;
@@ -445,8 +445,10 @@ project:
     support (T1a), full both-block saturation adding full row rank of H2 (T1b), HGP[[13,1,3]]_5
     (T1c), and 3 sharpness counterexamples including duplicate rows (T1d), plus 3 computed
     LP/BB instances in exact engines outside Lean (family-level LP/BB remains open);
-    (II) universal Schur-defect CSS preservation and additive-degree->2 criterion with
-    [[4,1,2]]_5 vs RS[[10,1,3]]_11 separation (T2a-T2c); (III) F_8 Frobenius additive-degree-2
+    (II) universal Schur-defect CSS preservation and additive-degree->2 criterion (T2a-T2b)
+    plus two concrete separation examples [[4,1,2]]_5 vs RS[[10,1,3]]_11 (T2c), accompanied
+    in the paper by the coordinatewise-cube quotient criterion (coinciding with the threefold
+    Schur product when char F not in {2,3}); (III) F_8 Frobenius additive-degree-2
     ceiling requiring full C_X coordinate support and D*D^(2)=F_8^n (T3a), Refutation #1 on
     [[12,4,2]]_8 with sum x_i^7 (T3b), cyclic-7 reverse separation (T3c), and F_9 disjunction
     ceiling requiring full C_X coordinate support and (D*D=F_9^n or D*D^(3)=F_9^n) with
@@ -455,17 +457,18 @@ project:
     explicit nonvanishing third/fourth difference witnesses (T4a-T4b), concrete verified escape
     on Q_3* = [[64,56,2]]_5 (corrected from [[64,56,3]]_5 due to weight-2 logical
     e_0 + e_{(2,2,2)}) with 56/56 mode selection in the linear factor (T4a-Q3*), vanishing of
-    coordinatewise trilinear forms under full C_X support + Schur-square saturation and
-    uniformity of strictly preserving weighted-square phases on Q_3* (T4c), and HGP13 2-local
-    cubic rigidity (T4d). For Wang & Zhang (arXiv:2610.06402v1): T5a proves a finite reduction
-    of all 32,768 encoded (p, q) pairs via aglGen steps to intermediate (p', qReps[qOrb q])
-    pairs plus an Aff4 witness to 21 listed representatives with distinct agl42Inv values and
-    table-size checks summing to 32,768 (without formalizing Aff4 invertibility/generator
-    membership, agl42Inv invariance, or equivalence-class cardinality transport); T5b checks
-    derivative rank 14 on 7 explicit quartic representative inputs (without orbit-wide rank
-    transport; Conjecture 2 remains OPEN); T5c proves a universal arbitrary-n binary hyperplane
-    lemma. T5d independently certifies E_6 <= Sp(6,F_2) irreducibility of de Silva & Lautsch
-    (arXiv:2609.11903v1) via irreducibility of z^6+z^3+1 over F_2.
+    weights (alpha = 0) for coordinatewise trilinear forms vanishing on C_X x D x D under full
+    C_X support + Schur-square saturation and uniformity of strictly preserving weighted-square
+    phases on Q_3* (T4c), and HGP13 2-local cubic rigidity (T4d). For Wang & Zhang
+    (arXiv:2610.06402v1): T5a certifies bijectivity of all five affine generators aglGen on
+    Fin 16, direct AglEquiv reachability from all 32,768 encoded (p, q) pairs to 21 listed
+    representatives with distinct agl42Inv values, and table-size checks summing to 32,768
+    (without formalizing <aglGen> = AGL(4,2), agl42Inv invariance, or equivalence-class
+    cardinality transport); T5b checks derivative rank 14 on 7 explicit quartic representative
+    inputs (without orbit-wide rank transport; Conjecture 2 remains OPEN); T5c formalizes an
+    auxiliary arbitrary-n binary linear-algebra hyperplane lemma. T5d independently certifies
+    E_6 <= Sp(6,F_2) irreducibility of de Silva & Lautsch (arXiv:2609.11903v1) via
+    irreducibility of z^6+z^3+1 over F_2.
   authors:
     - name: "Alexander Stephen Donahue"
       orcid: "0009-0006-8168-9648"
@@ -503,10 +506,12 @@ sources:
     author_endorsement: "participated"
     note: >-
       Author's independent research preprint (paper/main.tex) accompanying the
-      formalization. Original results formalized here are Pillars I-IV (T1a-T4d) and
-      T5a-T5c; T5d independently proves the E_6 <= Sp(6, F_2) irreducibility theorem of
-      de Silva & Lautsch (arXiv:2609.11903). Includes explicit erratum correcting the
-      verified Q_3* code distance from 3 to 2 ([[64,56,2]]_5).
+      formalization. Original mathematical results formalized here are Pillars I-IV (T1a-T4d)
+      and Pillar V's 21-representative AGL(4,2) reduction and 7-input quartic rank-14 checks
+      (T5a-T5b); T5c is a formalized auxiliary binary linear-algebra hyperplane lemma (not an
+      original mathematical result), and T5d independently proves the E_6 <= Sp(6, F_2)
+      irreducibility theorem of de Silva & Lautsch (arXiv:2609.11903). Includes explicit
+      erratum correcting the verified Q_3* code distance from 3 to 2 ([[64,56,2]]_5).
   - title: "The generalised semi-Clifford conjecture is false"
     authors:
       - "Nadish de Silva"
@@ -542,7 +547,7 @@ status:
   scope: >-
     Zero-Mathlib Lean 4.35.0 proofs of all 20 Palomar Comparator headline theorems
     (T1a-T5d), 7 NonVacuity witnesses, and 6 AdversarialTests refutations (33 named
-    targets plus exhaustive 718-declaration VerifyAllDecls.lean sweep strictly within
+    targets plus exhaustive 717-declaration VerifyAllDecls.lean sweep strictly within
     [propext, Classical.choice, Quot.sound]). Explicit formalization boundaries
     documented in docs/statement-fidelity.md and LIMITATIONS.md: (1) OP1(a) is partial
     progress: T1a proves first-block saturation under H1 no-zero-column + ker(H2) full
@@ -561,15 +566,15 @@ status:
     preservation, chi in C_X^perp, and explicit nonvanishing witnesses, distinct from the
     concrete Q_3* = [[64,56,2]]_5 escape witnesses in T4a-Q3* (where addressability means
     mode selection in the linear factor <chi_{-gamma}, x> rather than isolated single-mode
-    logical action), and T4c applies specifically to coordinatewise trilinear forms under
-    full C_X support + Schur-square saturation and strictly preserving weighted-square
-    phases on Q_3*; (5) T5a certifies a finite reduction via aglGen steps to (p',
-    qReps[qOrb q]) plus an Aff4 witness (without formalized invertibility/generator
-    membership), distinct agl42Inv values on the 21 listed pairs (without formalized
-    invariance), and table-cardinality arithmetic summing to 32,768 (without formalized
-    equivalence-class bijection); T5b checks derivative rank 14 on 7 explicit quartic
-    representative inputs (without formalized orbit-wide rank transport); T5c is an
-    arbitrary-n binary hyperplane lemma; (6) in T5d, deducing 0 invariant Lagrangians from
+    logical action), and T4c applies specifically to coordinatewise trilinear forms vanishing
+    on C_X x D x D (under full C_X support + Schur-square saturation, forcing alpha = 0) and
+    strictly preserving weighted-square phases on Q_3*; (5) T5a certifies bijectivity of all
+    five affine generators aglGen on Fin 16, direct AglEquiv reachability of all 32,768 pairs
+    to the 21 listed representatives, distinct agl42Inv values on the 21 listed pairs (without
+    formalized invariance), and table-cardinality arithmetic summing to 32,768 (without
+    formalized equivalence-class bijection); T5b checks derivative rank 14 on 7 explicit
+    quartic representative inputs (without formalized orbit-wide rank transport); T5c is a
+    formalized auxiliary arbitrary-n binary linear-algebra hyperplane lemma; (6) in T5d, deducing 0 invariant Lagrangians from
     nonexistence of proper nonzero invariant subspaces of F_2^6 and matching <e6A, e6B> to
     de Silva & Lautsch's E_6 is a short paper bridge. Wang & Zhang Conjecture 2 remains
     explicitly OPEN.
@@ -692,15 +697,18 @@ fidelity:
     conclusions use explicit additive characters (omega_p^y over F_p; omega_p^{Tr(beta*y)}
     over F_{p^r}, where ceiling transfers unconditionally and lower bounds require checking
     Tr(beta * Delta^3 F) != 0, verified for beta=1 on T3b's sum x_i^7 outside Lean);
-    (3) in T5a-T5b, Lean certifies generator-step reduction to (p', qReps[qOrb q]), an Aff4
-    witness without formalized invertibility/generator membership, distinct agl42Inv values
-    on the 21 listed pairs without formalized invariance, table-cardinality arithmetic
-    summing to 32,768 without an equivalence-class bijection, and rank-14 checks on 7
-    explicit quartic inputs without formalized orbit-wide rank transport (full AGL(4,2)
-    orbit classification and rank transport are paper/engine bridges); (4) T5c is an
-    arbitrary-n binary hyperplane lemma rather than a formalized stabilizer-group theorem;
-    (5) T5d proves no proper nonzero invariant subspace of F_2^6 under e6A, e6B (hence 0
-    invariant Lagrangians in the paper). Verified Q_3* code parameters are [[64,56,2]]_5
+    (3) in T5a-T5b, Lean certifies bijectivity of all five affine generators aglGen on Fin 16,
+    direct AglEquiv reachability from every (p, q) pair to the 21 listed representatives (no
+    unverified Aff4 step), distinct agl42Inv values on the 21 listed pairs without formalized
+    invariance, table-cardinality arithmetic summing to 32,768 without an equivalence-class
+    bijection, and rank-14 checks on 7 explicit quartic inputs without formalized orbit-wide
+    rank transport (showing <aglGen> = AGL(4,2) and full orbit partition/transport are
+    paper/engine bridges); (4) T5c is a formalized auxiliary binary linear-algebra hyperplane
+    lemma rather than an original mathematical result or stabilizer-group theorem; (5) T5d
+    proves no proper nonzero invariant subspace of F_2^6 under e6A, e6B (hence 0 invariant
+    Lagrangians in the paper); (6) T2c proves two concrete separation examples ([[4,1,2]]_5 vs
+    RS[[10,1,3]]_11), distinct from the paper's general coordinatewise-cube quotient criterion
+    (which equals the threefold Schur-product quotient when char F not in {2,3}). Verified Q_3* code parameters are [[64,56,2]]_5
     (erratum correcting earlier [[64,56,3]]_5 label; weight-2 logical e_0 + e_{(2,2,2)}).
     Auxiliary float64 companions (QGTL/QRNG, Moonlab WASM, Eshkol AD) are explicitly
     quarantined as numerical_approximation outside the Lean proof boundary.
@@ -721,7 +729,7 @@ review:
   status: "self-assessed"
   notes: >-
     Independent research preprint; not externally peer-reviewed. All 33 named targets
-    and all 718 SchurClifford.* declarations depend strictly on [propext,
+    and all 717 SchurClifford.* declarations depend strictly on [propext,
     Classical.choice, Quot.sound]. Repository CI (.github/workflows/ci.yml) runs
     lake build --wfail, leanchecker --fresh, lake check --paranoid, lake comparator
     --config comparator.json --paranoid with live sorry and custom-axiom tamper
@@ -746,7 +754,7 @@ FILE: docs/architecture.md
 |  Core -> Pillar1HGP, Pillar2Defect, Pillar3PrimePower,                  |
 |          Pillar4TwoLocal, Pillar5Galois                                 |
 |  NonVacuity (7 witnesses) | AdversarialTests (6 sharpness refutations)  |
-|  VerifyAxioms (33 targets) | VerifyAllDecls (718 SchurClifford.* decls) |
+|  VerifyAxioms (33 targets) | VerifyAllDecls (717 SchurClifford.* decls) |
 |  PalomarChallenge <-> PalomarSolution -> 6-Kernel Comparator (CI)       |
 +-------------------------------------------------------------------------+
                                    |
@@ -784,12 +792,12 @@ FILE: docs/architecture.md
 
 - `Core.lean`: Zero-Mathlib commutative ring (`CRing`), field (`CField`), Schur product, strict CSS preservation (`StrictCSSPreserving`), discrete 3rd finite difference (`diff3`), `IsDegLe2` obstruction theorem (`not_degLe2_of_diff3_ne_zero`), and binary-tree / divide-and-conquer `checkPow2` / `countPow2` soundness lemmas.
 - `Pillar1HGP.lean`: Conditional HGP Schur saturation (`t1a` first-block under $H_1$ no-zero-column + $\ker H_2$ full support; `t1b` both-block adding $H_2$ full row rank), concrete $\mathrm{HGP}[[13,1,3]]_5$ (`t1c`), and 3 sharp hypothesis-drop counterexamples including duplicate rows (`t1d`).
-- `Pillar2Defect.lean`: Universal Schur-defect auto-CSS (`t2a`), cubic additive-degree-$>2$ criterion (`t2b`), and $[[4,1,2]]_5$ vs. $\mathrm{RS}[[10,1,3]]_{11}$ separation (`t2c`).
+- `Pillar2Defect.lean`: Universal Schur-defect auto-CSS (`t2a`), cubic additive-degree-$>2$ criterion (`t2b`), and two concrete separation examples $[[4,1,2]]_5$ vs. $\mathrm{RS}[[10,1,3]]_{11}$ (`t2c`).
 - `Pillar3PrimePower.lean`: Exact $\mathbb{F}_8$ and $\mathbb{F}_9$ finite fields, universal $\mathbb{F}_8$ Frobenius ceiling requiring full $C_X$ coordinate support (`t3a`), Refutation \#1 $[[12,4,2]]_8$ (`t3b`), reverse $\mathbb{F}_8$ separation (`t3c`), and universal $\mathbb{F}_9$ disjunction ceiling requiring full $C_X$ support with two-way witnesses (`t3d`).
-- `Pillar4TwoLocal.lean`: 4th finite difference (`diff4`), `IsDegLe3` & `not_degLe3_of_diff4_ne_zero`, conditional general 2-local cubic (`t4a`) and quartic (`t4b`) CSS preservation and witness-gated additive-degree escape, concrete verified 56/56 linear-factor mode selection on $Q_3^* = [[64,56,2]]_5$ (`t4a-Q3*`), coordinatewise trilinear & $Q_3^*$ weighted-square uniformity no-go (`t4c`), and 29-term dual tensor rigidity certificate on $\mathrm{HGP}[[13,1,3]]_5$ (`t4d`).
-- `Pillar5Galois.lean`: Finite 21-representative reduction & table verification of all 32,768 encoded $(p,q)$ pairs (`t5a`), explicit derivative-rank-14 checks on 7 quartic representative inputs (`t5b`), universal arbitrary-$n$ binary hyperplane lemma (`t5c`), and $E_6 \le \mathrm{Sp}(6,\mathbb{F}_2)$ irreducibility via $z^6+z^3+1$ (`t5d`).
+- `Pillar4TwoLocal.lean`: 4th finite difference (`diff4`), `IsDegLe3` & `not_degLe3_of_diff4_ne_zero`, conditional general 2-local cubic (`t4a`) and quartic (`t4b`) CSS preservation and witness-gated additive-degree escape, concrete verified 56/56 linear-factor mode selection on $Q_3^* = [[64,56,2]]_5$ (`t4a-Q3*`), vanishing of weights for coordinatewise trilinear forms vanishing on $C_X \times D \times D$ & $Q_3^*$ weighted-square uniformity no-go (`t4c`), and 29-term dual tensor rigidity certificate on $\mathrm{HGP}[[13,1,3]]_5$ (`t4d`).
+- `Pillar5Galois.lean`: Bijective `aglGen` generators on `Fin 16` and direct `AglEquiv` 21-representative reduction of all 32,768 encoded $(p,q)$ pairs (`t5a`), explicit derivative-rank-14 checks on 7 quartic representative inputs (`t5b`), formalized auxiliary arbitrary-$n$ binary linear-algebra hyperplane lemma (`t5c`), and $E_6 \le \mathrm{Sp}(6,\mathbb{F}_2)$ irreducibility via $z^6+z^3+1$ (`t5d`).
 - `NonVacuity.lean` (7 witnesses) & `AdversarialTests.lean` (6 sharpness refutations): Explicit witness habitation and hypothesis-drop refutations.
-- `VerifyAxioms.lean` (33 targets) & `VerifyAllDecls.lean` (718 `SchurClifford.*` declarations): Complete axiom audits.
+- `VerifyAxioms.lean` (33 targets) & `VerifyAllDecls.lean` (717 `SchurClifford.*` declarations): Complete axiom audits.
 - `PalomarChallenge.lean` & `PalomarSolution.lean`: Frozen public interface for six-kernel `lake comparator --config comparator.json --paranoid`.
 
 ## 3. Data & Artifact Flow
@@ -813,7 +821,7 @@ FILE: docs/verification.md
 
 - **Zero-Mathlib Footprint:** No external Lean packages or Mathlib imports (`lean/lakefile.toml` has zero dependencies). Every ring, field, CSS space, finite difference, and finite-field identity is defined from Lean core primitives.
 - **Zero Shortcuts:** Static and test assertions enforce zero `sorry`, zero `admit`, zero `native_decide`, zero `Lean.ofReduceBool`, zero `unsafe`, and zero custom `axiom` declarations.
-- **Axiom Audit:** `lean/VerifyAxioms.lean` runs `#print axioms` on all 33 named targets (20 headline theorems, 7 non-vacuity witnesses, 6 adversarial refutations), and `lean/VerifyAllDecls.lean` exhaustively sweeps all **718** `SchurClifford.*` declarations via `Lean.collectAxioms`. Output is captured in `results/lean_axioms.txt` and embedded verbatim in `README.md` (checked byte-for-byte in CI by `scripts/check_readme_axioms.py`). `lake build --wfail` enforces zero compiler warnings.
+- **Axiom Audit:** `lean/VerifyAxioms.lean` runs `#print axioms` on all 33 named targets (20 headline theorems, 7 non-vacuity witnesses, 6 adversarial refutations), and `lean/VerifyAllDecls.lean` exhaustively sweeps all **717** `SchurClifford.*` declarations via `Lean.collectAxioms`. Output is captured in `results/lean_axioms.txt` and embedded verbatim in `README.md` (checked byte-for-byte in CI by `scripts/check_readme_axioms.py`). `lake build --wfail` enforces zero compiler warnings.
 - **Six Independent Kernels (CI):** GitHub Actions runs `lake check --paranoid` and `lake comparator --config comparator.json --paranoid` inside `bubblewrap`, checking `PalomarChallenge.lean` against `PalomarSolution.lean` via:
   1. `lean` (4.35.0)
   2. `leanchecker-paranoid` (`--fresh`)
@@ -868,7 +876,7 @@ Every headline theorem, non-vacuity witness, adversarial sharpness refutation, a
 | Thm 3.2 (Sharpness) | `T1d` | `t1d_hgp_sharpness` | `Pillar1.t1d_hgp_sharpness_obstructions` | Explicit counterexample pairs dropping (i) (`H_zcol`), (ii) (`H_id2`), or (iii) (`H_dup`, where duplicate rows in `H2` break full saturation even when both support hypotheses hold) |
 | Thm 4.1(a) | `T2a` | `t2a_schur_defect_auto_css` | `Pillar2.t2a_schur_defect_auto_css_promotion` | Arbitrary `CRing R`, arbitrary `n d : Nat`, `1 <= d`, arbitrary `CX <= D`, any `alpha in A_d` → `StrictCSSPreserving` |
 | Thm 4.1(b) | `T2b` | `t2b_cubic_defect_nonclifford` | `Pillar2.t2b_cubic_defect_logical_nonclifford` | Arbitrary `CRing R`, arbitrary `CX <= D`, `alpha in A_3`, witness `r in D` with `6 * F(r) != 0` → `StrictCSSPreserving` ∧ `¬ IsDegLe2` on `D` |
-| Thm 4.2 | `T2c` | `t2c_defect_separation` | `Pillar2.t2c_defect_trivial_vs_nontrivial_separation` | `[[4,1,2]]_5` (two defect vectors in `A_3`, yet `F = 0` on `D`) vs. `RS[[10,1,3]]_11` (`StrictCSSPreserving`, `F(x^2) = 10 != 0`, `¬ IsDegLe2` on `D`) |
+| Thm 4.2 | `T2c` | `t2c_defect_separation` | `Pillar2.t2c_defect_trivial_vs_nontrivial_separation` | Two concrete separation examples: `[[4,1,2]]_5` (two defect vectors in `A_3`, yet `F = 0` on `D`) vs. `RS[[10,1,3]]_11` (`StrictCSSPreserving`, `F(x^2) = 10 != 0`, `¬ IsDegLe2` on `D`). Distinct from the paper's general coordinatewise-cube quotient criterion (Prop. 4.3, matching `D^{*3}` when `char F ∉ {2,3}`) |
 | Thm 5.1 | `T3a` | `t3a_gf8_frobenius_ceiling` | `Pillar3.t3a_gf8_frobenius_schur_ceiling` | Arbitrary `n : Nat`, subspaces `CX, D <= GF8^n` with **full `CX` coordinate support** AND `D * D^(2) = GF8^n` → every strictly CSS-preserving `localPolyPhase8` has `α_{j,7} = 0` and `IsDegLe2` |
 | Thm 5.2(a) | `T3b` | `t3b_gf8_refutation1` | `Pillar3.t3b_gf8_classical_saturated_nonclifford_refutation` | Explicit `[[12,4,2]]_8` code over `GF8`: classical saturated, Frobenius unsaturated, `∑ x_i^7` strictly CSS-preserving and `¬ IsDegLe2` over `GF8` |
 | Thm 5.2(b) | `T3c` | `t3c_gf8_reverse_sep` | `Pillar3.t3c_gf8_reverse_separation_cyc7` | Explicit cyclic length-7 code over `GF8` (full `CX` support via all-ones): classically unsaturated, Frobenius-saturated, every strictly CSS-preserving `localPolyPhase8` satisfies `IsDegLe2` |
@@ -878,12 +886,12 @@ Every headline theorem, non-vacuity witness, adversarial sharpness refutation, a
 | Thm 6.2(a) | `T4a-Q3*` | `t4a_q3_star_56_modes_escape` | `Pillar4.t4a_q3_star_all_56_modes_escape` | Concrete verified escape on `Q3* = [[64,56,2]]_5` (erratum: distance is `2`, not `3`): all 56/56 logical modes `γ` satisfy `StrictCSSPreserving`, `¬ IsDegLe2` on `D`, and exact **linear-factor** mode selection (`⟨χ_{-γ}, χ_γ⟩ = 4`, `⟨χ_{-γ}, χ_δ⟩ = 0` for `δ ≠ γ`), plus `StrictCSSPreserving` ∧ `¬ IsDegLe3` for `Q_unif^2` |
 | Thm 6.2(b) | `T4c` | `t4c_1local_and_3copy_nogo` | `Pillar4.t4c_1local_addressability_and_3copy_ccz_nogo` | Arbitrary `CField F`: under **full `CX` support** and **Schur-square saturation** `D*D=F^n`, any **coordinatewise trilinear form** `∑ α_i x_i y_i z_i` annihilating `CX × D × D` has `α = 0`; on `Q3* = [[64,56,2]]_5`, every **strictly preserving weighted-square phase** `∑ α_g x_g^2` has uniform weights `α_g = α_0` |
 | Thm 6.2(c) | `T4d` | `t4d_hgp13_rigidity` | `Pillar4.t4d_hgp13_2local_cubic_rigidity` | Explicit `HGP[[13,1,3]]_5` over `Fin 5`: every strictly CSS-preserving 2-local homogeneous cubic vanishes identically on `D` (29-term dual tensor cert) |
-| Thm 7.1(a) | `T5a` | `t5a_agl42_collapse_21` | `Pillar5.t5a_agl42_21_orbit_collapse` | Finite reduction on all `32,768` encoded `(p, q)` pairs: `qOrb` bucket counts `qSizes`; `aglGen`-step `AglEquiv` reduction to `(p', qReps[qOrb q])` plus an `Aff4` witness (without formalized invertibility/generator membership) to one of 21 listed pairs `pqReps21`; distinct `agl42Inv` values on those 21 pairs (without formalized generator invariance); table-size arithmetic summing to `32,768` (without formalized equivalence-class bijection) |
+| Thm 7.1(a) | `T5a` | `t5a_agl42_collapse_21` | `Pillar5.t5a_agl42_21_orbit_collapse` | Bijectivity of all 5 affine generators `aglGen` on `Fin 16`, `qOrb` bucket counts `qSizes`, direct `AglEquiv` reachability from all `32,768` encoded `(p, q)` pairs to the 21 listed representatives `pqReps21` (no unverified `Aff4` step), distinct `agl42Inv` values on those 21 pairs (without formalized invariance), and table-size arithmetic summing to `32,768` (without formalized equivalence-class bijection) |
 | Thm 7.1(b) | `T5b` | `t5b_quartic_full_rank_14` | `Pillar5.t5b_quartic_universal_full_rank_14` | Table-size sum `16,384` for the 7 listed quartic entries plus explicit even-weight & 14-row right-inverse derivative-rank-14 checks on those **7 explicit representative inputs** (without formalized orbit-wide rank transport) |
-| Thm 7.2(a) | `T5c` | `t5c_rank2_hyperplane` | `Pillar5.t5c_rank2_stabilizer_hyperplane` | **Binary hyperplane lemma** for arbitrary `n : Nat` and `u1, u2 : Fin n → Bool` with `u1 i0 ≠ u2 i0`: dot-product kernel with `u1 ⊕ u2` is a linear hyperplane whose two cosets are exchanged by flipping coordinate `i0` |
+| Thm 7.2(a) | `T5c` | `t5c_rank2_hyperplane` | `Pillar5.t5c_rank2_stabilizer_hyperplane` | **Formalized auxiliary binary linear-algebra hyperplane lemma** (not an original mathematical result) for arbitrary `n : Nat` and `u1, u2 : Fin n → Bool` with `u1 i0 ≠ u2 i0`: dot-product kernel with `u1 ⊕ u2` is closed under XOR and its two fibers are exchanged by flipping coordinate `i0` |
 | Thm 7.2(b) | `T5d` | `t5d_e6_irreducibility` | `Pillar5.t5d_e6_sp6_f2_irreducibility` | Explicit `e6A`, `e6B ∈ Sp(6, F2)`: `ord(B)=12`, `M^6+M^3+I=0`, `z^6+z^3+1` irreducible, NO proper nonzero invariant subspace of `F_2^6` |
 
-## Non-Vacuity & Adversarial Refutation Targets (13 Targets + Exhaustive 718-Decl Sweep)
+## Non-Vacuity & Adversarial Refutation Targets (13 Targets + Exhaustive 717-Decl Sweep)
 
 ### Non-Vacuity Witnesses (7 Targets — `SchurClifford.NonVacuity.*`)
 - `SchurClifford.NonVacuity.nv_pillar1_hgp_hypotheses_inhabited` (Pillar I: HGP hypotheses (i)–(iii) inhabited)
@@ -903,15 +911,15 @@ Every headline theorem, non-vacuity witness, adversarial sharpness refutation, a
 - `SchurClifford.AdversarialTests.adv_e6_lagrangian_invariance_refuted`
 
 ### Exhaustive Environment Sweep (`lean/VerifyAllDecls.lean`)
-- `Lean.collectAxioms` verifies all **718** `SchurClifford.*` declarations in the compiled environment strictly within `[propext, Classical.choice, Quot.sound]`.
+- `Lean.collectAxioms` verifies all **717** `SchurClifford.*` declarations in the compiled environment strictly within `[propext, Classical.choice, Quot.sound]`.
 
 ## Paper-to-Lean Formalization Bridges (Explicitly Disclosed)
 
 1. **Exact Numerical Subspace Dimensions & Partial OP1(a) LP/BB Instances (`T1`–`T3`):** The compared Lean theorems certify full vs. non-saturation (`∀ w, InSchurProd ... w` vs. `¬ ∀ w, ...`) and explicit witness/vanishing properties; exact intermediate subspace dimensions (`κ_3 = 2, 4`, classical/Frobenius ranks `11, 5, 6, 8`) and the 3 computed LP/BB instances (`12/12`, `15/15`, `26/26`) are established in `paper/main.tex` and the 6 exact native engines outside Lean. Family-level LP/BB Schur saturation remains open.
 2. **Additive Polynomial Degree vs. Physical Clifford Hierarchy (`T2`–`T4`):** Lean proves `StrictCSSPreserving` and ring/field-valued additive degree (`IsDegLe2` / `¬ IsDegLe2` / `¬ IsDegLe3`). Transferring to physical Clifford levels requires specifying the additive character: over prime fields $\mathbb{F}_p$, $\psi(y)=\omega_p^y$ is injective so additive degree $\le k$ matches physical Clifford level $\le k$ bidirectionally on $D$; over prime-power fields $\mathbb{F}_{p^r}$ ($r \ge 2$) with trace phase $\psi_\beta(y)=\omega_p^{\operatorname{Tr}(\beta y)}$, `IsDegLe2` unconditionally implies physical Clifford level $\le 2$ for every $\beta$ (by additivity of $\operatorname{Tr}$), whereas exceeding physical level $2$ additionally requires $\operatorname{Tr}(\beta \Delta^3 F) \ne 0$ (e.g., over $\mathbb{F}_8 = \mathbb{F}_2[a]/(a^3+a+1)$, $a \cdot x^7$ has additive degree $3$ yet $\operatorname{Tr}(a \cdot x^7) \equiv 0$ since $\operatorname{Tr}(a)=0$; for `T3b`'s $F(x)=\sum x_i^7$, $x_i^7 \in \mathbb{F}_2$ and $\operatorname{Tr}(1)=1$ yield $\operatorname{Tr}(\Delta^3 F)=1 \ne 0$ at $\beta=1$, a paper/engine bridge outside Lean).
-3. **`Q_3*` Distance Erratum & Linear-Factor Mode Selection (`T4a-Q3*`, `T4c`):** The verified code $Q_3^*$ has exact parameters `[[64, 56, 2]]_5` (weight-2 logical $e_0 + e_{(2,2,2)} \in D \setminus C_X$; no weight-1 logical). Mode addressability in `T4a-Q3*` means exact mode selection in the **linear factor** $\langle \chi_{-\gamma}, x\rangle$ of $F_{\chi_{-\gamma}}(x) = Q_{\mathrm{unif}}(x)\langle \chi_{-\gamma}, x\rangle$, not isolated single-mode action (since $Q_{\mathrm{unif}}$ couples across modes: e.g., $F_{\chi_0}(\chi_0)=1 \ne 2 = F_{\chi_0}(\chi_0+\chi_2)$). `T4c` applies to coordinatewise trilinear forms (under full $C_X$ support + Schur-square saturation) and strictly preserving weighted-square phases on $Q_3^*$.
-4. **Finite Reduction vs. Full `AGL(4,2)` Orbit Classification & Rank Transport (`T5a`–`T5b`):** In Lean, `T5a` proves `aglGen`-step reduction to `(p', qReps[qOrb q])` plus an `Aff4` witness (without formalizing invertibility or generator membership of that `Aff4` witness), distinct `agl42Inv` values on the 21 listed pairs (without formalizing `aglGen`-invariance), and table-cardinality arithmetic summing to `32,768` (without formalizing that table buckets equal `AglEquiv` equivalence classes); `T5b` checks derivative rank 14 on 7 explicit quartic representative inputs (without formalizing orbit-wide rank transport). Showing `⟨aglGen⟩ = AGL(4,2)`, verifying full BFS orbit equivalence/invariance/cardinalities and orbit-wide rank transport, and matching bitmask encodings to Wang & Zhang's four-qubit Galois cocycles are paper/engine bridges.
-5. **Binary Hyperplane Lemma (`T5c`):** `T5c` proves the elementary binary hyperplane lemma over $\mathbb{F}_2^n$ (kept under identifier `t5c_rank2_hyperplane` for comparator compatibility); any stabilizer-group interpretation is external prose context, not formalized inside Lean.
+3. **`Q_3*` Distance Erratum & Linear-Factor Mode Selection (`T4a-Q3*`, `T4c`):** The verified code $Q_3^*$ has exact parameters `[[64, 56, 2]]_5` (weight-2 logical $e_0 + e_{(2,2,2)} \in D \setminus C_X$; no weight-1 logical). Mode addressability in `T4a-Q3*` means exact mode selection in the **linear factor** $\langle \chi_{-\gamma}, x\rangle$ of $F_{\chi_{-\gamma}}(x) = Q_{\mathrm{unif}}(x)\langle \chi_{-\gamma}, x\rangle$, not isolated single-mode action (since $Q_{\mathrm{unif}}$ couples across modes: e.g., $F_{\chi_0}(\chi_0)=1 \ne 2 = F_{\chi_0}(\chi_0+\chi_2)$). `T4c` applies to coordinatewise trilinear forms vanishing on $C_X \times D \times D$ (under full $C_X$ support + Schur-square saturation, forcing $\alpha = 0$) and strictly preserving weighted-square phases on $Q_3^*$.
+4. **Direct `AglEquiv` Reduction vs. Full `AGL(4,2)` Orbit Classification & Rank Transport (`T5a`–`T5b`):** In Lean, `T5a` proves bijectivity of all five affine generators `aglGen` on `Fin 16`, direct `AglEquiv` reachability from every `(p, q)` pair to the 21 listed representatives `pqReps21` (no unverified `Aff4` witness), distinct `agl42Inv` values on the 21 listed pairs (without formalizing `aglGen`-invariance), and table-cardinality arithmetic summing to `32,768` (without formalizing that table buckets equal `AglEquiv` equivalence classes); `T5b` checks derivative rank 14 on 7 explicit quartic representative inputs (without formalizing orbit-wide rank transport). Showing `⟨aglGen⟩ = AGL(4,2)`, verifying full BFS orbit equivalence/invariance/cardinalities and orbit-wide rank transport, and matching bitmask encodings to Wang & Zhang's four-qubit Galois cocycles are paper/engine bridges.
+5. **Formalized Auxiliary Binary Hyperplane Lemma (`T5c`):** `T5c` formalizes an auxiliary binary linear-algebra lemma over $\mathbb{F}_2^n$ (not an original mathematical result; kept under identifier `t5c_rank2_hyperplane` for comparator compatibility); any stabilizer-group interpretation is external prose context, not formalized inside Lean.
 6. **Lagrangian Corollaries & `E_6` Identification (`T5d`):** Lean proves `e6A`, `e6B` preserve `symp6`, `ord(e6B) = 12`, `e6M^6 + e6M^3 + I = 0`, `z^6 + z^3 + 1` is irreducible over `𝔽_2`, and no proper nonzero subspace of `𝔽_2^6` is invariant under both `e6A` and `e6B`; deducing `0/135` invariant Lagrangians (since every Lagrangian is a 3D proper subspace) and identifying `⟨e6A, e6B⟩` with de Silva & Lautsch's `E_6` image is the paper bridge.
 
 ## Non-Proof / Open Boundaries
@@ -939,7 +947,7 @@ FILE: docs/threat-model.md
 
 | Threat | Attack Vector | Mitigation in Repository |
 | --- | --- | --- |
-| Proof smuggling / axiom injection | Hidden `axiom`, `sorry`, `Lean.ofReduceBool`, or altered statement in `Solution.lean` | Six-kernel `lake comparator --config comparator.json --paranoid` inside `bubblewrap`; `VerifyAxioms.lean` (33 named targets) + exhaustive `VerifyAllDecls.lean` sweep (718 `SchurClifford.*` decls) + byte-for-byte `README.md` check (`scripts/check_readme_axioms.py`); dual live CI `sorry` & custom-`axiom` tamper rejection tests; `NonVacuity.lean` (7) & `AdversarialTests.lean` (6). |
+| Proof smuggling / axiom injection | Hidden `axiom`, `sorry`, `Lean.ofReduceBool`, or altered statement in `Solution.lean` | Six-kernel `lake comparator --config comparator.json --paranoid` inside `bubblewrap`; `VerifyAxioms.lean` (33 named targets) + exhaustive `VerifyAllDecls.lean` sweep (717 `SchurClifford.*` decls) + byte-for-byte `README.md` check (`scripts/check_readme_axioms.py`); dual live CI `sorry` & custom-`axiom` tamper rejection tests; `NonVacuity.lean` (7) & `AdversarialTests.lean` (6). |
 | Prose-to-proof drift | Paper claiming a stronger theorem than the Lean statement | Mandatory line-by-line `docs/statement-fidelity.md`, `CLAIMS.md`, `ERRATA.md`, and `LIMITATIONS.md`; red-team review (`docs/reviews/red-team-review.md`). |
 | Native C / ASM memory corruption or UB | Out-of-bounds access, integer overflow, ABI register clobbering in `native/c/` or `native/asm/` | `-std=c11 -Wall -Wextra -Werror`, dual-ABI Win64/SysV NASM checks tested on both Ubuntu & Windows CI, 100k fuzz harness (`fuzz_schur.c` + libFuzzer entry point), CI `-fsanitize=address,undefined` on C11/fuzz/`cbmc_harness`, plus cross-check against safe Rust (`#![forbid(unsafe_code)]`, `#![deny(clippy::all)]`) and Zig `ReleaseSafe`. |
 | Numerical confusion / floating-point contamination | Float64 rounding errors leaking into exact algebraic theorems | Strict epistemic quarantine: QGTL, QRNG, Moonlab WASM, and native Eshkol (`eshkol-run -r`) AD are isolated under `"epistemic_tier": "numerical_approximation"` and never touch Lean proofs or the 6-engine canonical SHA-256 digest. |

@@ -18,6 +18,7 @@ import pathlib
 import re
 import subprocess
 import sys
+from collections.abc import Callable
 from urllib.parse import unquote
 
 import jsonschema
@@ -224,6 +225,88 @@ def test_gf8_trace_phase_character_distinction() -> None:
     )
     assert diff3 == 1
     assert tr8(diff3) == 1
+
+
+def test_char3_cubic_defect_counterexample_and_diff4_identity() -> None:
+    """Verify (1) over F_3, affine-linear D on F_3^2 with constant C_X has
+    dim(D*D*D) > dim(C_X*D*D) yet r^{odot 3} = r in D forces F_alpha^{(3)}|_D == 0
+    for every alpha in A_3; and (2) the corrected 4th-difference identity
+    Delta^4 f(u,v,w,z) = Delta^3 f(u+z,v,w) - Delta^3 f(u,v,w) - Delta^3 f(z,v,w)
+    vanishes on f(x) = x^3 over F_5 at (0,1,1,1), whereas omitting -Delta^3 f(z,v,w) gives 1."""
+    # (1) Characteristic-3 counterexample over F_3^2 (9 points)
+    pts = [(x, y) for x in range(3) for y in range(3)]
+    d_basis = [
+        [1 for _ in pts],
+        [x for x, _ in pts],
+        [y for _, y in pts],
+    ]
+    cx_dd = [
+        [(u[i] * v[i]) % 3 for i in range(9)]
+        for u in d_basis
+        for v in d_basis
+    ]
+    ddd = [
+        [(u[i] * v[i] * w[i]) % 3 for i in range(9)]
+        for u in d_basis
+        for v in d_basis
+        for w in d_basis
+    ]
+    # Exact rank mod 3 via Gaussian elimination
+    def rank_mod3(rows: list[list[int]]) -> int:
+        mat = [r[:] for r in rows]
+        r_idx = 0
+        for col in range(9):
+            piv = next((i for i in range(r_idx, len(mat)) if mat[i][col] % 3 != 0), None)
+            if piv is None:
+                continue
+            mat[r_idx], mat[piv] = mat[piv], mat[r_idx]
+            inv = 1 if mat[r_idx][col] % 3 == 1 else 2
+            mat[r_idx] = [(v * inv) % 3 for v in mat[r_idx]]
+            for i in range(len(mat)):
+                if i != r_idx and mat[i][col] % 3 != 0:
+                    f = mat[i][col] % 3
+                    mat[i] = [(mat[i][j] - f * mat[r_idx][j]) % 3 for j in range(9)]
+            r_idx += 1
+        return r_idx
+
+    assert rank_mod3(cx_dd) == 6
+    assert rank_mod3(ddd) == 8  # includes x^2*y outside deg<=2
+    # Yet every coordinatewise cube of any r in D equals r itself (t^3 == t mod 3)
+    cubes = []
+    for a in range(3):
+        for b in range(3):
+            for c in range(3):
+                r = [(a + b * x + c * y) % 3 for x, y in pts]
+                r3 = [pow(t, 3, 3) for t in r]
+                assert r3 == r
+                cubes.append(r3)
+    assert rank_mod3(cubes) == 3
+    assert rank_mod3(cx_dd + cubes) == rank_mod3(cx_dd)
+
+    # (2) 4th-difference identity on f(x) = x^3 over F_5 at (u,v,w,z) = (0,1,1,1)
+    def f3(x: int) -> int:
+        return pow(x % 5, 3, 5)
+
+    def d3(fn: Callable[[int], int], u: int, v: int, w: int) -> int:
+        return (
+            fn(u + v + w)
+            - fn(u + v)
+            - fn(u + w)
+            - fn(v + w)
+            + fn(u)
+            + fn(v)
+            + fn(w)
+            - fn(0)
+        ) % 5
+
+    u, v, w, z = 0, 1, 1, 1
+    # Uncorrected expression omits -d3(f3, z, v, w) and yields 1 != 0
+    assert (d3(f3, u + z, v, w) - d3(f3, u, v, w)) % 5 == 1
+    # Corrected expression matches d3(x -> f(x+z) - f(x), u, v, w) == 0
+    d4_iter = d3(lambda x: (f3(x + z) - f3(x)) % 5, u, v, w)
+    d4_expanded = (d3(f3, u + z, v, w) - d3(f3, u, v, w) - d3(f3, z, v, w)) % 5
+    assert d4_iter == 0
+    assert d4_expanded == 0
 
 
 # ---------------------------------------------------------------------------

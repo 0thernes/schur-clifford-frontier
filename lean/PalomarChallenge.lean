@@ -554,7 +554,6 @@ public structure Aff4 where
   | 2 => ⟨3, 2, 4, 8, 0⟩
   | 3 => ⟨1, 2, 4, 8, 1⟩
   | 4 => ⟨8, 1, 2, 4, 0⟩
-@[expose] public def qReps : Array Nat := #[0, 1, 12, 64, 72, 1024, 1025, 1036]
 @[expose] public def qSizes : Array Nat := #[1, 35, 28, 120, 840, 16, 560, 448]
 @[expose] public def qOrbChunk : Nat → Nat
   | 0 => 1682925976781698038602490841775980424450304302205620228680
@@ -856,12 +855,12 @@ def T4d_HGP13Rigidity : Prop :=
     StrictCSSPreserving hgp13_CX hgp13_D (twoLocalCubic a b) →
     ∀ r : Fin 13 → Fin 5, hgp13_D.mem r → twoLocalCubic a b r = rZero
 def T5a_AGL42Collapse21 : Prop :=
+  (∀ gi : Fin 5, ∀ x : Fin 16, applyAff (aglGen gi) x.val < 16 ∧
+    ∀ y : Fin 16, applyAff (aglGen gi) x.val = applyAff (aglGen gi) y.val → x = y) ∧
   (∀ qi : Fin 8, countPow2 (fun q => qOrb q == qi.val) 11 0 = qSizes[qi.val]!) ∧
   (∀ (p : Fin 16) (q : Fin 2048),
-    ∃ (p' : Fin 16) (oid : Fin 21) (g : Aff4),
-      AglEquiv (p.val, q.val) (p'.val, qReps[qOrb q.val]!) ∧
-      actQ g (qReps[qOrb q.val]!) = (pqReps21[oid.val]!).2.1 ∧
-      actP g p'.val = (pqReps21[oid.val]!).1) ∧
+    ∃ oid : Fin 21,
+      AglEquiv (p.val, q.val) ((pqReps21[oid.val]!).1, (pqReps21[oid.val]!).2.1)) ∧
   (∀ i j : Fin 21, i ≠ j →
     agl42Inv (pqReps21[i.val]!).1 (pqReps21[i.val]!).2.1 ≠
     agl42Inv (pqReps21[j.val]!).1 (pqReps21[j.val]!).2.1) ∧

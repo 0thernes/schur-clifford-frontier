@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-05T04:23:48Z",
+  "timestamp_utc": "2026-12-06T11:39:28Z",
   "targets": {
     "data/MANIFEST.sha256": {
       "sha256": "86af832f7de755171a5f2620883c90480f950e3a87edfc301450f0b20fb5f782",
@@ -9,19 +9,19 @@
       },
       "verify_ots": {
         "ok": true,
-        "detail": "OTS v1 digest matches SHA-256 (740 bytes)"
+        "detail": "OTS v1 digest matches SHA-256 (600 bytes)"
       },
       "negative_tamper_rejected": true
     },
     "MANIFEST.sha256": {
-      "sha256": "a1c17578fd012780db1eba3663b7bbd8f84ccc699d6f0bc84deb127a44f1415e",
+      "sha256": "f376cd5ae7cf3ba2577c4d92f34f5bbb42b5dd9a6b9c3c2d4fc37f0ee7c71e96",
       "verify_tsr": {
         "ok": true,
         "detail": "RFC 3161 SHA-256 imprint AND OpenSSL X.509 signature verified (CAfile=ca-bundle.crt)"
       },
       "verify_ots": {
         "ok": true,
-        "detail": "OTS v1 digest matches SHA-256 (635 bytes)"
+        "detail": "OTS v1 digest matches SHA-256 (670 bytes)"
       },
       "negative_tamper_rejected": true
     }
